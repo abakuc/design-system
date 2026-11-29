@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0 — unreleased candidate
+## 0.1.0 — 2026-11-29
 
 - Extract Abakuc-authored typography from the Starbase candidate into an independent
   build-time package. Existing consumers are not migrated by this workload.
