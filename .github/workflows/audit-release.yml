@@ -26,13 +26,17 @@ jobs:
           [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
           mkdir evidence
           gh api orgs/abakuc/packages/npm/design-system > evidence/package.json
-          jq -e '.visibility == "private" and .repository.full_name == "abakuc/design-system"' evidence/package.json
+          # The Packages API omits repository for this npm package. Verify namespace
+          # here, then the repository declaration in the checksum-verified archive.
+          jq -e '.visibility == "private" and .owner.login == "abakuc" and .name == "design-system" and .package_type == "npm"' evidence/package.json
           gh api orgs/abakuc/packages/npm/design-system/versions > evidence/versions.json
           jq -e --arg version "$VERSION" 'any(.[]; .name == $version)' evidence/versions.json
           npm pack "@abakuc/design-system@$VERSION" --ignore-scripts --json > evidence/npm.json
           gh release download "v$VERSION" --repo "$GITHUB_REPOSITORY" --pattern checksums.sha256 --dir evidence
           grep "  abakuc-design-system-$VERSION.tgz$" evidence/checksums.sha256 > evidence/npm.sha256
           sha256sum --check evidence/npm.sha256
+          tar -xOf "abakuc-design-system-$VERSION.tgz" package/package.json > evidence/npm-package.json
+          jq -e '.repository.url == "https://github.com/abakuc/design-system.git" and .name == "@abakuc/design-system"' evidence/npm-package.json
       - name: Retain read-only publication receipt
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
