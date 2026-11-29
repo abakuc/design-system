@@ -1,5 +1,6 @@
 """Compare published catalogue bytes and headers with the exact downloaded artifact."""
 import hashlib
+import difflib
 from pathlib import Path
 import sys
 import time
@@ -20,7 +21,10 @@ for origin in sys.argv[1:]:
             try:
                 with urlopen(Request(origin + '/' + route, headers={'Cache-Control': 'no-cache', 'User-Agent': 'Abakuc-Catalogue-Verification/1.0'}), timeout=30) as response:
                     body = response.read()
-                    assert body == path.read_bytes(), f'Byte mismatch: {route}'
+                    if body != path.read_bytes():
+                        if attempt == 11 and path.suffix == '.html':
+                            print(''.join(difflib.unified_diff(path.read_text().splitlines(True), body.decode('utf-8', errors='replace').splitlines(True))), flush=True)
+                        raise AssertionError(f'Byte mismatch: {route or "/"}')
                     assert response.headers.get('X-Content-Type-Options') == 'nosniff'
                     assert "font-src 'self'" in response.headers.get('Content-Security-Policy', '')
                     if path.suffix == '.woff2':
