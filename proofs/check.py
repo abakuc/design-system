@@ -8,6 +8,8 @@ for key in ('docs','tools','output'):setattr(a,key,getattr(a,key).resolve())
 if a.output.exists():raise SystemExit('Evidence output must be new')
 for name,digest in json.loads((ROOT/'proofs/dependencies.lock.json').read_text())['files'].items():
     if sha(a.docs/name)!=digest:raise ValueError('shared checker pin mismatch: '+name)
+for name,digest in json.loads((ROOT/'contracts.lock.json').read_text())['files'].items():
+    if sha(a.docs/name)!=digest:raise ValueError('shared lifecycle pin mismatch: '+name)
 sys.path.insert(0,str(a.docs/'proofs/portable'));sys.path.insert(0,str(ROOT/'scripts'))
 from gate import compile_case,proof
 from prepare import verify_tools
