@@ -1,0 +1,42 @@
+name: Audit published package visibility and bytes
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Exact published package version
+        required: true
+        type: string
+permissions:
+  contents: read
+  packages: read
+jobs:
+  readback:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+          registry-url: https://npm.pkg.github.com
+      - name: Read back private package and exact published tarball
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          mkdir evidence
+          gh api orgs/abakuc/packages/npm/design-system > evidence/package.json
+          jq -e '.visibility == "private" and .repository.full_name == "abakuc/design-system"' evidence/package.json
+          gh api orgs/abakuc/packages/npm/design-system/versions > evidence/versions.json
+          jq -e --arg version "$VERSION" 'any(.[]; .name == $version)' evidence/versions.json
+          npm pack "@abakuc/design-system@$VERSION" --ignore-scripts --json > evidence/npm.json
+          gh release download "v$VERSION" --repo "$GITHUB_REPOSITORY" --pattern checksums.sha256 --dir evidence
+          grep "  abakuc-design-system-$VERSION.tgz$" evidence/checksums.sha256 > evidence/npm.sha256
+          sha256sum --check evidence/npm.sha256
+      - name: Retain read-only publication receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: package-readback-${{ inputs.version }}
+          path: evidence/
+          if-no-files-found: error
