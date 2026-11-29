@@ -18,7 +18,7 @@ for origin in sys.argv[1:]:
             route = ''
         for attempt in range(12):
             try:
-                with urlopen(Request(origin + '/' + route, headers={'Cache-Control': 'no-cache'}), timeout=30) as response:
+                with urlopen(Request(origin + '/' + route, headers={'Cache-Control': 'no-cache', 'User-Agent': 'Abakuc-Catalogue-Verification/1.0'}), timeout=30) as response:
                     body = response.read()
                     assert body == path.read_bytes(), f'Byte mismatch: {route}'
                     assert response.headers.get('X-Content-Type-Options') == 'nosniff'
@@ -31,4 +31,4 @@ for origin in sys.argv[1:]:
                 if attempt == 11:
                     raise
                 time.sleep(5)
-        print(origin, route or '/', hashlib.sha256(body).hexdigest())
+        print(origin, route or '/', hashlib.sha256(body).hexdigest(), flush=True)
