@@ -1,0 +1,14 @@
+{
+  "repository": "https://github.com/abakuc/docs",
+  "commit": "f11362e2a27b361a2243162a35641cd92736f664",
+  "files": {
+    "proofs/portable/compiler.py": "sha256:f015f8f5bc327f7a70a89efac6c84a85d9a2da46d97d479f693386bf5f2adbd6",
+    "proofs/portable/container_entry.py": "sha256:e58eda228cdde20ef43d3761035993d77450f6d3e71fd4f0ea30d7e7299a3901",
+    "proofs/portable/gate.py": "sha256:c1e824aeba6a0a3408b2a971e29bad8a4c24ce30a21b25c2743aaab57ba67d40",
+    "proofs/portable/kernel-build.lock.json": "sha256:5a303439243926c161cd2f8e75802eb1f3ca6ff448dea53941414741eda2ca41",
+    "proofs/portable/prepare.py": "sha256:b89de872b64b29b62a803c16895174b76b8d8a09631b5ff2170734329ce0cfb4",
+    "proofs/portable/process.py": "sha256:7b0a6189073b28443cc9c1224eb9677bcda20f00427494cd24afad81853ac4b0",
+    "proofs/portable/reference.py": "sha256:542456774ad5b67a4ef4af567bb69c910d87f19dff0ec4b867b47611e29f6eb7",
+    "proofs/portable/toolchain.lock.json": "sha256:22b3ac648fd62dca57b38857ab79f98041b208d1645b6ebbafc44aaae4551162"
+  }
+}

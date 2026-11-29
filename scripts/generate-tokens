@@ -1,0 +1,5 @@
+#!/usr/bin/env python3
+from design_system import ROOT,verify_fonts,font_css,token_css
+lock=verify_fonts()
+(ROOT/'typography/fonts.css').write_text(font_css(lock))
+(ROOT/'typography/tokens.css').write_text(token_css())

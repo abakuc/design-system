@@ -1,0 +1,63 @@
+# Abakuc design system
+
+Private, versioned presentation foundations for Abakuc. v0.1.0 implements typography:
+Katagami Sans for interfaces, Mono for machine/financial values and Text for prose.
+This repository has no dependency on Vinculum, Holodeck or any consuming application.
+Colours/themes, spacing/geometry, primitives and agent enforcement are future releases.
+
+## Build and verify
+
+Python 3.12+ is sufficient for offline source checks, generation, builds and packaging.
+Font transformation is an explicit update operation using its separately pinned tools.
+
+```sh
+make verify
+make pack
+npm ci
+npx playwright install chromium
+npm run test:browser
+make preview
+```
+
+`dist/` contains `abakuc.css`, `typography.css`, `tokens.css`, `tokens.json`, eight
+content-hashed WOFF2 files, the provenance manifest, licences, a file manifest and
+checksums. CSS font URLs are relative: copy the whole dist tree into each application's
+own deployment, at any prefix. There is no runtime central CDN or application startup
+fetch. Serif/Round are optional fallback roles, with no Katagami assets loaded.
+The initial core coverage is Latin/Greek/Cyrillic/symbols; other scripts use OS fallback.
+
+## Pinned consumption (Workload B)
+
+After an approved 0.1.0 release exists, configure `@abakuc:registry=https://npm.pkg.github.com`
+and authenticate with a read-packages credential or an authorised Actions GITHUB_TOKEN:
+
+```sh
+npm install --save-exact @abakuc/design-system@0.1.0
+```
+
+Copy `node_modules/@abakuc/design-system/dist/` intact into a versioned application
+asset directory and link `abakuc.css`. `typography.css` is the same aggregate in v0.1.0;
+`tokens.css` is available for consumers that only need tokens. No install lifecycle
+scripts or runtime dependencies exist. Verify the manifest/checksums before adoption.
+For non-npm applications, use the matching GitHub release ZIP and its published hash;
+it contains the identical dist bytes. `make pack` prepares both locally without publishing.
+
+Applications retain ownership of domain logic, authentication, financial calculations,
+E2E tests and deployment approvals. Their existing colour/layout styles are not migrated
+by this release. Rollback pins the previous package and redeploys the entire prior app
+artifact. Do not replace CSS without the matching fonts. See docs/ADOPTION.md.
+
+## Preview and release boundaries
+
+`make preview` serves the standalone catalogue on localhost:8030. `preview-dist/`
+is separate from the distributable package. The requested design.abakuc.com audience
+is existing authenticated Abakuc organisation members. Hosting activation must preserve
+that membership check and deny direct pages.dev access; see docs/HOSTING.md.
+No external hosting is implied by building or uploading a private Actions artifact.
+
+The Allium models express bounded role selection and release admission only. They
+are checked against the Python reducer; a protected ARM64 BendTT proof is separate
+from enumeration and from browser evidence. `proofs/README.md` records prerequisites.
+Release is manual, version/tag bound and requires an exact reviewed manifest digest
+plus passing verification/proof jobs. Never infer approval from a tag or a label.
+The bootstrap review basis is self-reviewed automation, not independent approval.

@@ -1,0 +1,48 @@
+name: Publish reviewed design-system package
+on:
+  workflow_dispatch:
+    inputs:
+      reviewed_manifest_sha256:
+        description: SHA256 of the exact reviewed dist/manifest.json (dispatch on its version tag)
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  verify:
+    uses: ./.github/workflows/verify.yml
+    secrets: inherit
+  publish:
+    needs: verify
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      packages: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+          registry-url: https://npm.pkg.github.com
+      - run: make verify pack
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: proof-${{ github.sha }}
+          path: proof-evidence
+      - name: Bind review and proof to this candidate
+        env:
+          REVIEWED_MANIFEST: ${{ inputs.reviewed_manifest_sha256 }}
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: python3 scripts/admit-release.py --reviewed-manifest "$REVIEWED_MANIFEST" --tag "$RELEASE_TAG" --proof proof-evidence/evidence/proof/result.json
+      - name: Publish the pinned private npm package
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npm publish artifacts/abakuc-design-system-*.tgz --registry=https://npm.pkg.github.com --access=restricted --ignore-scripts
+      - name: Publish identical assets for non-npm consumers
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: gh release create "$RELEASE_TAG" artifacts/*.zip artifacts/*.tgz artifacts/checksums.sha256 --verify-tag --title "$RELEASE_TAG" --notes-file CHANGELOG.md

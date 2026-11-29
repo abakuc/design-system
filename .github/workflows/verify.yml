@@ -1,0 +1,68 @@
+name: Verify design system
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  workflow_call:
+    secrets:
+      DEPLOY_KEY_DOCS:
+        required: true
+permissions:
+  contents: read
+jobs:
+  implementation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: make verify pack
+      - run: python3 scripts/check-package.py
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:browser
+      - name: Retain candidate and browser evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: implementation-${{ github.sha }}
+          path: |
+            artifacts/
+            test-results/
+          if-no-files-found: error
+  finite-proof:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: workspace/design-system
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: abakuc/docs
+          ref: f11362e2a27b361a2243162a35641cd92736f664
+          path: workspace/docs
+          ssh-key: ${{ secrets.DEPLOY_KEY_DOCS }}
+          persist-credentials: false
+      - name: Prepare pinned checker and reproduce kernel
+        run: |
+          docker pull python:3.12-slim@sha256:a6e34c598f2467ed0e9a8d349809fcd8b5c603269512df273a0bb1784edc11b1
+          python3 workspace/docs/proofs/portable/prepare.py --platform linux-arm64 --destination tools --cache tool-cache
+          python3 workspace/docs/ci/build-kernel.py --tools tools --work kernel-build --output kernel
+      - name: Prove models and negative controls in isolation
+        run: python3 workspace/design-system/proofs/run.py --docs workspace/docs --tools tools --kernel kernel/bendtt --output evidence/proof
+      - name: Retain proof inputs, tool identities and results
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: proof-${{ github.sha }}
+          path: |
+            evidence/proof/
+            kernel-build/kernel-build.log
+          if-no-files-found: error

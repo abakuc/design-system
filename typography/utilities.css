@@ -1,0 +1,7 @@
+.type-heading { font-family: var(--font-heading); font-weight: var(--weight-semibold); line-height: var(--leading-tight); }
+.type-documentation { font-family: var(--font-documentation); font-size: var(--text-md); line-height: var(--leading-readable); }
+.type-code, .type-machine { font-family: var(--font-code); font-variant-ligatures: none; }
+.type-financial { font-family: var(--font-financial); font-variant-numeric: tabular-nums lining-nums; font-variant-ligatures: none; white-space: nowrap; text-align: end; }
+.type-telemetry { font-family: var(--font-telemetry); font-variant-numeric: tabular-nums; font-variant-ligatures: none; }
+.type-terminal { font-family: var(--font-terminal); line-height: var(--leading-terminal); font-variant-ligatures: none; letter-spacing: 0; white-space: pre; overflow: auto; }
+.type-editorial { font-family: var(--font-editorial); line-height: var(--leading-readable); }

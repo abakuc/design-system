@@ -1,0 +1,20 @@
+name: Build private catalogue preview artifact
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  catalogue:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: make verify && python3 scripts/build-preview.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: private-catalogue-${{ github.sha }}
+          path: preview-dist/
+          if-no-files-found: error
+      # Deliberately no Pages deploy: organisation-member SSO must protect both
+      # design.abakuc.com and direct pages.dev before activation. See docs/HOSTING.md.

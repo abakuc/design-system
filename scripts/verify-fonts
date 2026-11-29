@@ -1,0 +1,3 @@
+#!/usr/bin/env python3
+from design_system import verify
+print('Verified',len(verify()['assets']),'font faces offline')

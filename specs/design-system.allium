@@ -1,0 +1,35 @@
+-- allium: 3
+-- Finite release decision. Flags abstract external checks and exact review binding.
+-- A true flag is not evidence of authentication or actual test execution.
+enum Flag { no | yes }
+enum Stage { candidate | admitted }
+entity Release {
+    stage: Stage
+    current: Flag
+    verified: Flag
+    reviewed: Flag
+}
+given { release: Release }
+rule Admit {
+    when: Admit(current, verified, reviewed)
+    requires: current = yes
+    requires: verified = yes
+    requires: reviewed = yes
+    ensures: release.stage = admitted
+    ensures: release.current = current
+    ensures: release.verified = verified
+    ensures: release.reviewed = reviewed
+}
+invariant AdmittedCurrent { release.stage != admitted or release.current = yes }
+invariant AdmittedVerified { release.stage != admitted or release.verified = yes }
+invariant AdmittedReviewed { release.stage != admitted or release.reviewed = yes }
+surface Distribution {
+    facing view: Release
+    exposes:
+        view.stage
+        view.current
+        view.verified
+        view.reviewed
+    provides:
+        Admit(current: Flag, verified: Flag, reviewed: Flag)
+}

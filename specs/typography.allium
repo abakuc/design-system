@@ -1,0 +1,38 @@
+-- allium: 3
+-- Finite role admission only. Pinned represents an externally verified artifact.
+-- This does not prove font bytes, Unicode shaping, accessibility or rendering.
+enum Flag { no | yes }
+enum Role { interface | machine | documentation }
+enum Family { sans | mono | text }
+entity Selection {
+    selected: Flag
+    role: Role
+    family: Family
+    pinned: Flag
+}
+given { selection: Selection }
+rule Select {
+    when: Select(role, family, pinned)
+    requires: pinned = yes
+    requires: (role = interface and family = sans) or (role = machine and family = mono) or (role = documentation and family = text)
+    ensures: selection.selected = yes
+    ensures: selection.role = role
+    ensures: selection.family = family
+    ensures: selection.pinned = pinned
+}
+invariant SelectedArtifactPinned {
+    selection.selected != yes or selection.pinned = yes
+}
+invariant SelectedRoleMatches {
+    selection.selected != yes or (selection.role = interface and selection.family = sans) or (selection.role = machine and selection.family = mono) or (selection.role = documentation and selection.family = text)
+}
+surface Typography {
+    facing view: Selection
+    exposes:
+        view.selected
+        view.role
+        view.family
+        view.pinned
+    provides:
+        Select(role: Role, family: Family, pinned: Flag)
+}
