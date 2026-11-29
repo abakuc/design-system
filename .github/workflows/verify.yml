@@ -1,9 +1,14 @@
 name: Verify design system
 on:
   push:
+    branches: ["**"]
   pull_request:
   workflow_dispatch:
   workflow_call:
+    inputs:
+      source_sha:
+        required: false
+        type: string
     secrets:
       DEPLOY_KEY_DOCS:
         required: true
@@ -16,6 +21,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
+          ref: ${{ inputs.source_sha || github.sha }}
           persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
@@ -30,7 +36,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: implementation-${{ github.sha }}
+          name: implementation-${{ inputs.source_sha || github.sha }}
           path: |
             artifacts/
             test-results/
@@ -42,6 +48,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           path: workspace/design-system
+          ref: ${{ inputs.source_sha || github.sha }}
           persist-credentials: false
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -61,7 +68,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: proof-${{ github.sha }}
+          name: proof-${{ inputs.source_sha || github.sha }}
           path: |
             evidence/proof/
             kernel-build/kernel-build.log

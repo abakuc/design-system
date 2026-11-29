@@ -26,7 +26,9 @@ Do not publish to the public npm registry: publishConfig binds npm.pkg.github.co
 restricted access. GitHub's first publication defaults private; verify package visibility.
 
 Release workflow: create the exact version tag only after reviewing the candidate;
-dispatch release.yml on that tag with SHA256(dist/manifest.json). Full verification
+dispatch release.yml from main with version_tag and SHA256(dist/manifest.json).
+The workflow resolves that tag once and verifies the immutable source commit, then
+rechecks the tag binding before publication. Workflow repairs never move source tags. Full verification
 and pinned ARM64 model proof must pass first. The review input is an operator attestation
 bound to the manifest, not independent review. Failed or partial publication requires
 reconciliation; never overwrite a published version or silently retry under a new tag.
