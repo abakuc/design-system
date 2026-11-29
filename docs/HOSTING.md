@@ -1,30 +1,49 @@
-# Internal catalogue activation
+# Public catalogue hosting
 
-Requested project: `abakuc-design-system`; hostname: `design.abakuc.com`.
-Audience, explicitly chosen by the owner: **existing authenticated Abakuc organisation
-members**. This is not equivalent to a matching email domain or any logged-in user.
-Infrastructure remains owned by `abakuc/infra`; no competing Pages/DNS resources are
-silently provisioned from this package repository.
+The owner authorised a public static catalogue at **https://design.abakuc.com**.
+This supersedes the earlier organisation-member-only proposal. Both the custom domain
+and Pages domains are intentionally public. There is no login, membership integration,
+identity proxy, API, Worker or customer data in this site. The GitHub repository,
+package registry, Actions artifacts and proof evidence remain private.
 
-The local preview and private Actions artifact are implemented. Public deployment
-is not activated. Discovery found that current native and portal sessions use
-`__Host-abakuc_native` / `__Host-abakuc_session`, with no Domain attribute. A session
-on abakuc.com is therefore not a session on design.abakuc.com. The current Starbase
-identity proxy explicitly permits only https://abakuc.com. Reusing that proxy on a
-new hostname, weakening its origin check, or sharing a Domain cookie would change
-identity/security contracts and does not solve organisation-member authorisation.
+## Ownership
 
-A separate, reviewed identity/infra integration must provide an authenticated
-cross-origin sign-in handoff plus current Abakuc organisation membership enforcement,
-or a Cloudflare Access identity integration that faithfully enforces that membership.
-Protect both the custom hostname and the Pages default/preview domains. Deny anonymous,
-nonmember, revoked and expired sessions; verify refresh/revocation and direct-origin
-bypass tests before enabling the deploy workflow. No fabricated identity endpoint or
-email allowlist is used as a substitute. No new Worker is required for asset delivery;
-an eventual authentication gateway is a separate security capability.
+- `abakuc/infra`: Pulumi prod stack owns Direct Upload project `abakuc-design-system`,
+  custom domain and DNS. No Git-connected Pages builds or runtime service bindings.
+- `abakuc/design-system`: source, build, tests, verified artifact and deployment CI.
+- Consumers: pin package releases and bundle assets in their own deployments.
+  The catalogue is not an application runtime font CDN.
 
-After that integration, infra creates the Direct Upload Pages project and domain.
-The deployment workflow should publish the exact verified preview-dist artifact,
-under an exact candidate approval. Package consumers still bundle assets locally;
-the catalogue is never a runtime font CDN. Current preview.yml only uploads a private
-Actions artifact and cannot accidentally expose the catalogue publicly.
+`preview-dist/` is an explicit export: specimen HTML/CSS/JS and generated package assets
+with licences/provenance. Source, tests, proofs, credentials and private execution data
+are never copied into it. All examples are illustrative. Hashed fonts have immutable
+cache headers; HTML and other mutable files revalidate. CSP permits same-origin assets.
+
+## Deploy and verify
+
+Provision via infra's documented `make preview` / `make up` procedure first. Configure
+Actions secrets `ABAKUC_CF_API_TOKEN` and `ABAKUC_CF_ACCOUNT_ID` using the existing Abakuc
+credential convention. A dedicated account-scoped Pages Edit token is preferred; DNS
+and Pulumi state access are unnecessary for this workflow.
+
+Review the exact main commit and dispatch `preview.yml` with `reviewed_source_sha`
+matching it. Admission rejects another branch or digest. Reusable verification runs
+unit/package/browser checks and pinned finite proofs. The deploy job downloads the
+successful verification job's immutable catalogue artifact from the same workflow run;
+it does not rebuild. It confirms the infra-owned project before Direct Upload and
+checks every public file against the downloaded artifact on both production origins,
+including CSP, MIME and immutable font caching. Production deployments are serialized.
+This is owner-authorised, self-reviewed bootstrap automation, not independent review.
+
+## Rollback and maintenance
+
+Keep the prior successful deployment ID and workflow run. Roll back the Pages production
+deployment to that ID through Cloudflare's deployment rollback control, then run
+`check-live.py` against the corresponding downloaded catalogue artifact. Roll back all
+files together; do not overwrite individual font assets. Infrastructure resources remain
+in infra and need no change for a content rollback. A later source correction can be
+reviewed and dispatched through the same pipeline. Package releases are independent;
+this hosting change does not move or republish v0.1.0.
+
+Live deployment evidence and limitations are recorded outside source control. Browser
+and finite checks do not constitute complete WCAG certification or proof of rendering.

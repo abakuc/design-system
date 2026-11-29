@@ -21,4 +21,4 @@ without an explicit reuse/provenance decision. Preserve existing uncommitted wor
 
 Design-system dependencies flow outward only. Never import Vinculum, Holodeck,
 Alcove or application domain code. Implement typography only in v0.1.0. Application
-adoption is a separate workload. Do not publish an unauthenticated internal preview.
+adoption is a separate workload. The owner has authorised the public static catalogue at design.abakuc.com. Keep private source, evidence and credentials out of the published tree.

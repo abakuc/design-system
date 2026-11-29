@@ -50,10 +50,10 @@ artifact. Do not replace CSS without the matching fonts. See docs/ADOPTION.md.
 ## Preview and release boundaries
 
 `make preview` serves the standalone catalogue on localhost:8030. `preview-dist/`
-is separate from the distributable package. The requested design.abakuc.com audience
-is existing authenticated Abakuc organisation members. Hosting activation must preserve
-that membership check and deny direct pages.dev access; see docs/HOSTING.md.
-No external hosting is implied by building or uploading a private Actions artifact.
+is separate from the distributable package. The public catalogue is hosted on
+Cloudflare Pages at https://design.abakuc.com. Infrastructure resources belong to
+`abakuc/infra`; this repository verifies and deploys the exact static artifact.
+The repository and GitHub package remain private. See docs/HOSTING.md.
 
 The Allium models express bounded role selection and release admission only. They
 are checked against the Python reducer; a protected ARM64 BendTT proof is separate

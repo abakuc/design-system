@@ -1,20 +1,56 @@
-name: Build private catalogue preview artifact
+name: Deploy public design catalogue
 on:
   workflow_dispatch:
+    inputs:
+      reviewed_source_sha:
+        description: Exact main commit reviewed for public catalogue deployment
+        required: true
+        type: string
 permissions:
   contents: read
+concurrency:
+  group: public-catalogue-production
+  cancel-in-progress: false
 jobs:
-  catalogue:
+  admit:
     runs-on: ubuntu-24.04
+    steps:
+      - name: Bind deployment to reviewed main candidate
+        env:
+          REVIEWED: ${{ inputs.reviewed_source_sha }}
+        run: |
+          test "$GITHUB_REF" = refs/heads/main
+          test "$REVIEWED" = "$GITHUB_SHA"
+  verify:
+    needs: admit
+    uses: ./.github/workflows/verify.yml
+    with:
+      source_sha: ${{ github.sha }}
+    secrets: inherit
+  deploy:
+    needs: verify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
+          ref: ${{ github.sha }}
           persist-credentials: false
-      - run: make verify && python3 scripts/build-preview.py
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
-          name: private-catalogue-${{ github.sha }}
+          node-version: '24'
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: catalogue-${{ github.sha }}
           path: preview-dist/
-          if-no-files-found: error
-      # Deliberately no Pages deploy: organisation-member SSO must protect both
-      # design.abakuc.com and direct pages.dev before activation. See docs/HOSTING.md.
+      - name: Publish verified artifact to infrastructure-owned project
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.ABAKUC_CF_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.ABAKUC_CF_ACCOUNT_ID }}
+        run: |
+          node scripts/check-pages-project.mjs
+          npx --no-install wrangler pages deploy preview-dist --project-name abakuc-design-system --branch main --commit-hash "$GITHUB_SHA"
+      - name: Verify public bytes and security headers
+        run: python3 scripts/check-live.py https://design.abakuc.com https://abakuc-design-system.pages.dev

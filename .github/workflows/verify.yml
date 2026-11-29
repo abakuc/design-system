@@ -32,6 +32,12 @@ jobs:
       - run: python3 scripts/check-package.py
       - run: npx playwright install --with-deps chromium
       - run: npm run test:browser
+      - name: Retain verified public catalogue
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: catalogue-${{ inputs.source_sha || github.sha }}
+          path: preview-dist/
+          if-no-files-found: error
       - name: Retain candidate and browser evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
