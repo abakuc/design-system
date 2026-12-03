@@ -1,0 +1,39 @@
+name: Runtime ownership law
+on:
+  pull_request:
+  push:
+    branches: [main]
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+permissions:
+  contents: read
+jobs:
+  no-new-python:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      # The register and checker are pinned; bump this commit together with any change
+      # that removes Python (abakuc/docs specs/runtime-ownership.txt).
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: abakuc/docs
+          ref: 961ee8d9ecfeec7d794910cc59155f79ce14eff2
+          path: .runtime-law
+          ssh-key: ${{ secrets.DEPLOY_KEY_DOCS }}
+          persist-credentials: false
+      - name: Move the pinned register out of the checked tree
+        run: mv .runtime-law "$RUNNER_TEMP/runtime-law"
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16
+        with:
+          go-version: "1.27.4"
+          cache: false
+      - name: Refuse Python the component register does not list
+        working-directory: ${{ runner.temp }}/runtime-law/tools/lawcheck
+        env:
+          GOWORK: "off"
+          GOPROXY: "off"
+        run: go run . -register ../../config/component-register.json -repo design-system -root "$GITHUB_WORKSPACE"
