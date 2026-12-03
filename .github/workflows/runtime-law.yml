@@ -21,7 +21,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: abakuc/docs
-          ref: 012413da554f09b87a43feabe60949facf619e3a
+          ref: 961ee8d9ecfeec7d794910cc59155f79ce14eff2
           path: .runtime-law
           ssh-key: ${{ secrets.DEPLOY_KEY_DOCS }}
           persist-credentials: false
