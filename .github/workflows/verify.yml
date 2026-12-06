@@ -27,9 +27,13 @@ jobs:
         with:
           node-version: '24'
           cache: npm
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16
+        with:
+          go-version: "1.27.4"
+          cache: false
       - run: npm ci --ignore-scripts
       - run: make verify pack
-      - run: python3 scripts/check-package.py
+      - run: GOWORK=off go run ./cmd/design-system check-package
       - run: npx playwright install --with-deps chromium
       - run: npm run test:browser
       - name: Retain verified public catalogue

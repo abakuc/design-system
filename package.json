@@ -17,10 +17,10 @@
     "access": "restricted"
   },
   "scripts": {
-    "build": "python3 scripts/build.py",
-    "test": "python3 -m unittest discover -s tests/unit -v",
+    "build": "GOWORK=off go run ./cmd/design-system build",
+    "test": "GOWORK=off go test ./...",
     "verify": "npm run build && npm test",
-    "test:browser": "python3 scripts/build-preview.py && playwright test"
+    "test:browser": "GOWORK=off go run ./cmd/design-system build-preview && playwright test"
   },
   "engines": {
     "node": ">=24"

@@ -24,7 +24,8 @@ grapheme shaping, multilingual OS fallback and mathematical typesetting are not 
 by cmap/advance equality. MathML retains dedicated mathematical fonts.
 
 The finite models abstract approved role selection and release facts. They cannot
-establish the truth of verification/review flags. scripts/policy.py enforces the
-same decisions; source verification and release admission independently derive facts.
+establish the truth of verification/review flags. internal/designsystem/policy.go (and the
+retained scripts/policy.py) enforces the same decisions; source verification and release
+admission independently derive facts.
 The preview's local colours/layout are explicitly specimen-only, not future colour,
 spacing or geometry contracts. No empty future token files imply approved values.

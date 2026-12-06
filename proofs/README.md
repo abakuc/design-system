@@ -5,7 +5,10 @@ verified-input flag. `specs/design-system.allium` models release admission under
 current/verified/review-bound flags. These flags represent external checks; the
 models do not prove hashes, identities, bytes, accessibility, glyphs or browser
 rendering. `scripts/policy.py` is compared with every compiled transition, including
-rejected inputs. Guard-removal controls must disagree with that reducer.
+rejected inputs. Guard-removal controls must disagree with that reducer. The Go reducer
+the build and release commands use (internal/designsystem/policy.go) is held by `go test`
+to the same transitions and controls, compiled by this checker and frozen in
+comparison/design-system-build/corpus/models.
 
 Use the canonical Abakuc docs portable checker pinned in dependencies.lock.json.
 It is a development verification dependency only; application packages contain no

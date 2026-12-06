@@ -39,8 +39,8 @@ This is owner-authorised, self-reviewed bootstrap automation, not independent re
 
 Keep the prior successful deployment ID and workflow run. Roll back the Pages production
 deployment to that ID through Cloudflare's deployment rollback control, then run
-`check-live.py` against the corresponding downloaded catalogue artifact. Roll back all
-files together; do not overwrite individual font assets. Infrastructure resources remain
+`go run ./cmd/design-system check-live` against the corresponding downloaded catalogue
+artifact. Roll back all files together; do not overwrite individual font assets. Infrastructure resources remain
 in infra and need no change for a content rollback. A later source correction can be
 reviewed and dispatched through the same pipeline. Package releases are independent;
 this hosting change does not move or republish v0.1.0.

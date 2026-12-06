@@ -1,0 +1,36 @@
+name: Python and Go comparison
+# Runtime ownership migration of design-system-build (abakuc/docs
+# specs/runtime-ownership.txt): the retained Python scripts are the reference and the
+# Go command the candidate. Remove this workflow when the Python is retired.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16
+        with:
+          go-version: "1.27.4"
+          cache: false
+      - name: Compare on the frozen corpus with negative controls
+        run: make compare PYTHON=/usr/bin/python3 COMPARE_WORK="$RUNNER_TEMP/comparison"
+      - name: Retain the comparison record
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: comparison-${{ github.sha }}
+          path: ${{ runner.temp }}/comparison/record.json
+          if-no-files-found: error

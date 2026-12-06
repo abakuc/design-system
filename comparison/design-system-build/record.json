@@ -1,0 +1,370 @@
+{
+  "candidate_computed_at": "0d29dc159d6f941edf4db49d24d7c71f3fed603e",
+  "candidate_digest": "sha256:5e1bd751a25294122aff723b7e2b658fcf92e634cd8947e81194e73cb4dd30e9",
+  "candidate_files": [
+    "cmd/design-system/args.go",
+    "cmd/design-system/main.go",
+    "go.mod",
+    "internal/archive/archive.go",
+    "internal/designsystem/admit.go",
+    "internal/designsystem/build.go",
+    "internal/designsystem/checklive.go",
+    "internal/designsystem/designsystem_test.go",
+    "internal/designsystem/files.go",
+    "internal/designsystem/fonts.go",
+    "internal/designsystem/pack.go",
+    "internal/designsystem/policy.go",
+    "internal/difflib/difflib.go",
+    "internal/difflib/difflib_test.go",
+    "internal/pyerr/pyerr.go",
+    "internal/pyjson/pyjson.go",
+    "internal/zdeflate/deflate.go",
+    "internal/zdeflate/deflate_test.go",
+    "internal/zdeflate/testdata/vectors.json"
+  ],
+  "case_ids": [
+    "state-python-ref",
+    "state-v0.1.0",
+    "state-initial",
+    "state-subdirectory",
+    "state-rebuild-over-stale",
+    "artifacts-subdirectory",
+    "build-only",
+    "verify-unsupported-lock",
+    "verify-schema-true",
+    "verify-schema-float",
+    "verify-license",
+    "verify-unpinned-commit",
+    "verify-commit-int",
+    "verify-identity",
+    "verify-ofl-digest",
+    "verify-stylesheet-digest",
+    "verify-unsafe-upstream",
+    "verify-upstream-corrupt",
+    "verify-upstream-bytes-float",
+    "verify-duplicate-source",
+    "verify-unsafe-asset",
+    "verify-unknown-source",
+    "verify-style-mismatch",
+    "verify-weights",
+    "verify-weights-float",
+    "verify-unicode-range",
+    "verify-source-hash",
+    "verify-transformation-script",
+    "verify-transformation-digest",
+    "verify-partition",
+    "verify-untransformed-modified",
+    "verify-duplicate-face",
+    "verify-asset-corrupt",
+    "verify-asset-short",
+    "verify-unrecorded-asset",
+    "verify-missing-asset",
+    "verify-missing-ofl",
+    "verify-missing-assets-dir",
+    "verify-missing-key",
+    "verify-asset-not-object",
+    "verify-assets-object",
+    "verify-lock-not-json",
+    "verify-lock-duplicate-key",
+    "verify-lock-bom",
+    "verify-lock-nan",
+    "verify-fonts-css-stale",
+    "verify-tokens-css-stale",
+    "crlf-sources",
+    "cr-only-source",
+    "invalid-utf8-css",
+    "invalid-utf8-tokens",
+    "tokens-schema",
+    "tokens-missing-required",
+    "tokens-cycle",
+    "tokens-wrong-role",
+    "tokens-unknown-family",
+    "tokens-bad-name",
+    "tokens-url",
+    "tokens-semicolon",
+    "tokens-at",
+    "tokens-newline",
+    "tokens-non-string",
+    "tokens-required-non-string",
+    "tokens-added",
+    "tokens-unicode",
+    "tokens-unresolved-alias",
+    "tokens-duplicate-key",
+    "package-version",
+    "package-version-int",
+    "package-unicode",
+    "package-numbers",
+    "package-nested",
+    "package-dependencies",
+    "package-empty-dependencies",
+    "package-missing-name",
+    "package-duplicate-key",
+    "package-no-scripts",
+    "seeded-large-readme",
+    "seeded-binary-license",
+    "seeded-mixed-utilities",
+    "seeded-mixed-fallbacks",
+    "empty-inputs",
+    "specimen-changes",
+    "specimen-missing",
+    "missing-license-file",
+    "check-package-pack-fails",
+    "admit-ok",
+    "admit-equals-forms",
+    "admit-denied-tag",
+    "admit-uppercase-digest",
+    "admit-wrong-digest",
+    "admit-conformance-only",
+    "admit-checker-mismatch",
+    "admit-model-mismatch",
+    "admit-no-models",
+    "admit-models-list",
+    "admit-proof-list",
+    "admit-proof-missing",
+    "admit-proof-not-json",
+    "admit-proof-crlf-duplicate",
+    "admit-version-int",
+    "admit-not-built",
+    "admit-args-none",
+    "admit-args-missing-value",
+    "admit-args-option-as-value",
+    "admit-args-unknown",
+    "admit-args-unknown-equals",
+    "admit-args-extra",
+    "admit-args-dashes",
+    "admit-args-negative",
+    "admit-args-repeat",
+    "admit-args-help",
+    "live-ok",
+    "live-no-origins",
+    "live-unapproved-origin",
+    "live-transient",
+    "live-html-mismatch",
+    "live-html-crlf-invalid-utf8",
+    "live-css-mismatch",
+    "live-missing-nosniff",
+    "live-duplicate-nosniff",
+    "live-csp-without-font-src",
+    "live-woff2-type",
+    "live-woff2-type-params",
+    "live-missing-immutable",
+    "live-404",
+    "live-no-artifact",
+    "live-from-subdirectory"
+  ],
+  "cases": 128,
+  "component": "design-system-build",
+  "corpus_digest": "sha256:e08033d80bca9356aa289649ab4996e55fd1798fd17ea79c8b74dbdb4121dbd7",
+  "corpus_files": [
+    "comparison/design-system-build/corpus/cases.json",
+    "comparison/design-system-build/corpus/models/design-system-mutant-0/ir.json",
+    "comparison/design-system-build/corpus/models/design-system-mutant-1/ir.json",
+    "comparison/design-system-build/corpus/models/design-system-mutant-2/ir.json",
+    "comparison/design-system-build/corpus/models/design-system/ir.json",
+    "comparison/design-system-build/corpus/models/typography-mutant-0/ir.json",
+    "comparison/design-system-build/corpus/models/typography-mutant-1/ir.json",
+    "comparison/design-system-build/corpus/models/typography/ir.json"
+  ],
+  "differed": 0,
+  "differences": [],
+  "matched": 128,
+  "negative_controls": [
+    {
+      "id": "zip-level-9",
+      "kind": "candidate source mutant",
+      "change": "internal/archive/archive.go: zdeflate.Deflate(e.Data, 6) -\u003e zdeflate.Deflate(e.Data, 9)",
+      "cases": [
+        "state-python-ref"
+      ],
+      "caught": true,
+      "differences_found": 4
+    },
+    {
+      "id": "deflate-chain",
+      "kind": "candidate source mutant",
+      "change": "internal/zdeflate/deflate.go: chainLength \u003e\u003e= 2 -\u003e chainLength \u003e\u003e= 3",
+      "cases": [
+        "seeded-large-readme"
+      ],
+      "caught": true,
+      "differences_found": 4
+    },
+    {
+      "id": "tar-mode",
+      "kind": "candidate source mutant",
+      "change": "internal/designsystem/pack.go: Data: data, Mode: 0o644 -\u003e Data: data, Mode: 0o664",
+      "cases": [
+        "state-python-ref"
+      ],
+      "caught": true,
+      "differences_found": 4
+    },
+    {
+      "id": "manifest-self-entry",
+      "kind": "candidate source mutant",
+      "change": "internal/designsystem/build.go: \tfiles.Set(\"manifest.json\", Sha(readBytes(manifestPath)))\n -\u003e ",
+      "cases": [
+        "state-python-ref"
+      ],
+      "caught": true,
+      "differences_found": 8
+    },
+    {
+      "id": "ensure-ascii",
+      "kind": "candidate source mutant",
+      "change": "internal/pyjson/pyjson.go: case r \u003e= ' ' \u0026\u0026 r \u003c= '~': -\u003e case r \u003e= ' ' \u0026\u0026 r \u003c 0x80 || r \u003e 0x7f \u0026\u0026 r \u003c 0x100:",
+      "cases": [
+        "package-unicode"
+      ],
+      "caught": true,
+      "differences_found": 8
+    },
+    {
+      "id": "float-repr",
+      "kind": "candidate source mutant",
+      "change": "internal/pyjson/pyjson.go: if -4 \u003c decpt \u0026\u0026 decpt \u003c= 16 { -\u003e if -4 \u003c decpt \u0026\u0026 decpt \u003c= 17 {",
+      "cases": [
+        "package-numbers"
+      ],
+      "caught": true,
+      "differences_found": 4
+    },
+    {
+      "id": "mono-weight",
+      "kind": "candidate source mutant",
+      "change": "internal/designsystem/fonts.go: \t\t\ttop = 700\n -\u003e \t\t\ttop = 900\n",
+      "cases": [
+        "state-python-ref"
+      ],
+      "caught": true,
+      "differences_found": 68
+    },
+    {
+      "id": "universal-newlines",
+      "kind": "candidate source mutant",
+      "change": "internal/designsystem/files.go: \treturn strings.ReplaceAll(s, \"\\r\", \"\\n\")\n -\u003e \treturn s\n",
+      "cases": [
+        "cr-only-source"
+      ],
+      "caught": true,
+      "differences_found": 5
+    },
+    {
+      "id": "family-role",
+      "kind": "candidate source mutant",
+      "change": "internal/designsystem/policy.go: \"documentation\": \"text\" -\u003e \"documentation\": \"sans\"",
+      "cases": [
+        "state-python-ref"
+      ],
+      "caught": true,
+      "differences_found": 68
+    },
+    {
+      "id": "checker-binding",
+      "kind": "candidate source mutant",
+      "change": "internal/designsystem/admit.go: pyjson.Equal(get(proof, \"checker_sha256\"), digest(\"proofs/check.py\")) -\u003e true",
+      "cases": [
+        "admit-checker-mismatch"
+      ],
+      "caught": true,
+      "differences_found": 3
+    },
+    {
+      "id": "required-order",
+      "kind": "candidate source mutant",
+      "change": "cmd/design-system/args.go: for _, o := range options {\n\t\tif _, ok := values[o.dest]; !ok { -\u003e for i := len(options) - 1; i \u003e= 0; i-- {\n\t\to := options[i]\n\t\tif _, ok := values[o.dest]; !ok {",
+      "cases": [
+        "admit-args-none"
+      ],
+      "caught": true,
+      "differences_found": 1
+    },
+    {
+      "id": "accept-encoding",
+      "kind": "candidate source mutant",
+      "change": "internal/designsystem/checklive.go: req.Header.Set(\"Accept-Encoding\", \"identity\") -\u003e req.Header.Set(\"Accept-Encoding\", \"gzip\")",
+      "cases": [
+        "live-ok"
+      ],
+      "caught": true,
+      "differences_found": 1
+    },
+    {
+      "id": "tamper-file",
+      "kind": "observation channel",
+      "change": "flip the digest of one file in the Go tree snapshot",
+      "cases": [
+        "state-python-ref"
+      ],
+      "caught": true,
+      "differences_found": 1
+    },
+    {
+      "id": "tamper-stderr",
+      "kind": "observation channel",
+      "change": "append a line to the last step's Go stderr",
+      "cases": [
+        "verify-unsupported-lock"
+      ],
+      "caught": true,
+      "differences_found": 1
+    },
+    {
+      "id": "tamper-exit",
+      "kind": "observation channel",
+      "change": "change the last step's Go exit status",
+      "cases": [
+        "admit-denied-tag"
+      ],
+      "caught": true,
+      "differences_found": 1
+    },
+    {
+      "id": "tamper-requests",
+      "kind": "observation channel",
+      "change": "drop the last request the Go run sent",
+      "cases": [
+        "live-ok"
+      ],
+      "caught": true,
+      "differences_found": 1
+    }
+  ],
+  "negative_controls_caught": "16/16",
+  "normalisations": [
+    "A Python traceback is compared by its final line; the Go command prints only that line.",
+    "json.decoder.JSONDecodeError and UnicodeDecodeError are compared by class: their messages differ between CPython versions and decoders.",
+    "subprocess.CalledProcessError (check-package when pack fails) is compared by class: the message names the interpreter or binary.",
+    "argparse errors are compared by their 'error:' line; the usage lines name the program (admit-release.py vs design-system admit-release). --help is compared from its options section.",
+    "check-live requests are compared by method, host, target, Connection: close and the sorted header lines the origin received."
+  ],
+  "outside_domain": [
+    "scripts/fetch-fonts, scripts/qualify-fonts.py and typography/katagami/subset-origin.py: not ported (no live caller; proposed for withdrawal).",
+    "proofs/check.py and proofs/run.py: another component's port; admit-release reads proofs/check.py only as bytes.",
+    "check-package.py's 'archive bytes changed' and 'archive mismatch' ValueErrors: reachable only if files change between its two pack runs.",
+    "Lone UTF-16 surrogates in JSON strings, unhashable dict keys and other TypeErrors whose messages differ between CPython versions.",
+    "Alias chains deep enough to hit Python's recursion limit.",
+    "Combined short flags (-hx), '--' between an option and its value, and argparse --help text beyond the options section.",
+    "check-live redirects, socket timeouts, TLS and DNS failures (URLError text is platform dependent); only status, body and header variations are mocked.",
+    "Archives needing ZIP64 or tar names over 255 bytes; symlinks in the trees.",
+    "Locales other than UTF-8 and a umask other than the runner's (both implementations create files 0666 \u0026 ~umask)."
+  ],
+  "python_files": [
+    "scripts/admit-release.py",
+    "scripts/build-preview.py",
+    "scripts/build.py",
+    "scripts/check-live.py",
+    "scripts/check-package.py",
+    "scripts/design_system.py",
+    "scripts/generate-tokens",
+    "scripts/pack.py",
+    "scripts/policy.py",
+    "scripts/verify-fonts",
+    "tests/unit/test_design_system.py"
+  ],
+  "python_ref": "a9bf939b66be1249b44977b30dd29f9fdece876f",
+  "tools": {
+    "go": "go1.27.1",
+    "python": "Python 3.14.4 (/usr/bin/python3)"
+  }
+}
