@@ -83,9 +83,9 @@ var sourceMutants = []sourceMutant{
 	{"ensure-ascii", "internal/pyjson/pyjson.go", "case r >= ' ' && r <= '~':", "case r >= ' ' && r < 0x80 || r > 0x7f && r < 0x100:", []string{"package-unicode"}},
 	{"float-repr", "internal/pyjson/pyjson.go", "if -4 < decpt && decpt <= 16 {", "if -4 < decpt && decpt <= 17 {", []string{"package-numbers"}},
 	{"mono-weight", "internal/designsystem/fonts.go", "\t\t\ttop = 700\n", "\t\t\ttop = 900\n", []string{"state-python-ref"}},
-	{"universal-newlines", "internal/designsystem/files.go", "\treturn strings.ReplaceAll(s, \"\\r\", \"\\n\")\n", "\treturn s\n", []string{"crlf-sources"}},
+	{"universal-newlines", "internal/designsystem/files.go", "\treturn strings.ReplaceAll(s, \"\\r\", \"\\n\")\n", "\treturn s\n", []string{"cr-only-source"}},
 	{"family-role", "internal/designsystem/policy.go", "\"documentation\": \"text\"", "\"documentation\": \"sans\"", []string{"state-python-ref"}},
-	{"digest-case", "internal/designsystem/admit.go", "`^[a-f0-9]{64}$`", "`^[a-fA-F0-9]{64}$`", []string{"admit-uppercase-digest"}},
+	{"checker-binding", "internal/designsystem/admit.go", "pyjson.Equal(get(proof, \"checker_sha256\"), digest(\"proofs/check.py\"))", "true", []string{"admit-checker-mismatch"}},
 	{"required-order", "cmd/design-system/args.go", "for _, o := range options {\n\t\tif _, ok := values[o.dest]; !ok {", "for i := len(options) - 1; i >= 0; i-- {\n\t\to := options[i]\n\t\tif _, ok := values[o.dest]; !ok {", []string{"admit-args-none"}},
 	{"accept-encoding", "internal/designsystem/checklive.go", "req.Header.Set(\"Accept-Encoding\", \"identity\")", "req.Header.Set(\"Accept-Encoding\", \"gzip\")", []string{"live-ok"}},
 }
