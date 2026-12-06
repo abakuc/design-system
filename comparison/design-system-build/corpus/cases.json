@@ -1,0 +1,3006 @@
+{
+  "cases": [
+    {
+      "id": "state-python-ref",
+      "note": "repository at the Python reference commit",
+      "steps": [
+        {
+          "cmd": "verify-fonts"
+        },
+        {
+          "cmd": "build"
+        },
+        {
+          "cmd": "build-preview"
+        },
+        {
+          "cmd": "pack"
+        },
+        {
+          "cmd": "check-package"
+        },
+        {
+          "cmd": "generate-tokens"
+        },
+        {
+          "cmd": "verify-fonts"
+        }
+      ]
+    },
+    {
+      "id": "state-v0.1.0",
+      "inputs": "9b6de527b42b527ac3c422ea044707c7c93d4d48",
+      "note": "inputs at tag v0.1.0 (the published release) with the reference scripts",
+      "steps": [
+        {
+          "cmd": "verify-fonts"
+        },
+        {
+          "cmd": "build"
+        },
+        {
+          "cmd": "build-preview"
+        },
+        {
+          "cmd": "pack"
+        },
+        {
+          "cmd": "check-package"
+        }
+      ]
+    },
+    {
+      "id": "state-initial",
+      "inputs": "dcc74d05af186e2486b691ea842dffcbb77ee714",
+      "note": "inputs at the first commit with the reference scripts",
+      "steps": [
+        {
+          "cmd": "verify-fonts"
+        },
+        {
+          "cmd": "build"
+        },
+        {
+          "cmd": "build-preview"
+        },
+        {
+          "cmd": "pack"
+        },
+        {
+          "cmd": "check-package"
+        }
+      ]
+    },
+    {
+      "id": "state-subdirectory",
+      "note": "commands run from typography/ (root found from the script path / go.mod)",
+      "steps": [
+        {
+          "cmd": "verify-fonts",
+          "cwd": "typography"
+        },
+        {
+          "cmd": "build",
+          "cwd": "typography"
+        },
+        {
+          "cmd": "pack",
+          "cwd": "typography/katagami"
+        }
+      ]
+    },
+    {
+      "id": "state-rebuild-over-stale",
+      "mutations": [
+        {
+          "op": "write",
+          "path": "dist/stale.txt",
+          "text": "old\n"
+        },
+        {
+          "op": "write",
+          "path": "dist/fonts/old.woff2",
+          "text": "x"
+        },
+        {
+          "op": "write",
+          "path": "preview-dist/old.html",
+          "text": "x"
+        },
+        {
+          "op": "write",
+          "path": "artifacts/design-system-0.0.9.zip",
+          "text": "old zip"
+        },
+        {
+          "op": "write",
+          "path": "artifacts/abakuc-design-system-0.0.9.tgz",
+          "text": "old tgz"
+        },
+        {
+          "op": "write",
+          "path": "artifacts/notes.txt",
+          "text": "kept"
+        }
+      ],
+      "note": "dist, preview-dist and artifacts already hold stale files",
+      "steps": [
+        {
+          "cmd": "build"
+        },
+        {
+          "cmd": "build-preview"
+        },
+        {
+          "cmd": "pack"
+        },
+        {
+          "cmd": "check-package"
+        }
+      ]
+    },
+    {
+      "id": "artifacts-subdirectory",
+      "mutations": [
+        {
+          "op": "mkdir",
+          "path": "artifacts/sub"
+        }
+      ],
+      "note": "artifacts/ holds a directory: check-package reads every entry",
+      "steps": [
+        {
+          "cmd": "pack"
+        },
+        {
+          "cmd": "check-package"
+        }
+      ]
+    },
+    {
+      "id": "build-only",
+      "note": "build.py prints the manifest including manifest.json",
+      "steps": [
+        {
+          "cmd": "build"
+        }
+      ]
+    },
+    {
+      "id": "verify-unsupported-lock",
+      "mutations": [
+        {
+          "op": "json_set",
+          "path": "typography/katagami/fonts.lock.json",
+          "pointer": [
+            "schema_version"
+          ],
+          "raw": "2"
+        }
+      ],
+      "note": "schema_version 2",
+      "steps": [
+        {
+          "cmd": "verify-fonts"
+        },
+        {
+          "cmd": "build"
+        }
+      ]
+    },
+    {
+      "id": "verify-schema-true",
+      "mutations": [
+        {
+          "op": "json_set",
+          "path": "typography/katagami/fonts.lock.json",
+          "pointer": [
+            "schema_version"
+          ],
+          "raw": "true"
+        }
+      ],
+      "note": "schema_version true equals 1 in Python",
+      "steps": [
+        {
+          "cmd": "verify-fonts"
+        },
+        {
+          "cmd": "build"
+        }
+      ]
+    },
+    {
+      "id": "verify-schema-float",
+      "mutations": [
+        {
+          "op": "json_set",
+          "path": "typography/katagami/fonts.lock.json",
+          "pointer": [
+            "schema_version"
+          ],
+          "raw": "1.0"
+        }
+      ],
+      "note": "schema_version 1.0",
+      "steps": [
+        {
+          "cmd": "verify-fonts"
+        },
+        {
+          "cmd": "build"
+        }
+      ]
+    },
+    {
+      "id": "verify-license",
+      "mutations": [
+        {
+          "op": "json_set",
+          "path": "typography/katagami/fonts.lock.json",
+          "pointer": [
+            "license"
+          ],
+          "raw": "\"MIT\""
+        }
+      ],
+      "note": "licence MIT",
+      "steps": [
+        {
+          "cmd": "verify-fonts"
+        },
+        {
+          "cmd": "build"
+        }
+      ]
+    },
+    {
+      "id": "verify-unpinned-commit",
+      "mutations": [
+        {
+          "op": "json_set",
+          "path": "typography/katagami/fonts.lock.json",
+          "pointer": [
+            "commit"
+          ],
+          "raw": "\"2CFB37FCABD101FAA0F35519007BAA2CFA19E023\""
+        }
+      ],
+      "note": "upper-case commit",
+      "steps": [
+        {
+          "cmd": "verify-fonts"
+        },
+        {
+          "cmd": "build"
+        }
+      ]
+    },
+    {
+      "id": "verify-commit-int",
+      "mutations": [
+        {
+          "op": "json_set",
+          "path": "typography/katagami/fonts.lock.json",
+          "pointer": [
+            "commit"
+          ],
+          "raw": "12"
+        }
+      ],
+      "note": "commit is a number: TypeError from re.fullmatch",
+      "steps": [
+        {
+          "cmd": "verify-fonts"
+        },
+        {
+          "cmd": "build"
+        }
+      ]
+    },
+    {
+      "id": "verify-identity",
+      "mutations": [
+        {
+          "op": "json_set",
+          "path": "typography/katagami/upstream.lock.json",
+          "pointer": [
+            "repository"
+          ],
+          "raw": "\"https://example.invalid/K\""
+        }
+      ],
+      "note": "repository differs from upstream lock",
+      "steps": [
+        {
+          "cmd": "verify-fonts"
+        },
+        {
+          "cmd": "build"
+        }
+      ]
+    },
+    {
+      "id": "verify-ofl-digest",
+      "mutations": [
+        {
+          "op": "append",
+          "path": "typography/katagami/OFL.txt",
+          "text": "\n"
+        }
+      ],
+      "note": "OFL.txt changed",
+      "steps": [
+        {
+          "cmd": "verify-fonts"
+        },
+        {
+          "cmd": "build"
+        }
+      ]
+    },
+    {
+      "id": "verify-stylesheet-digest",
+      "mutations": [
+        {
+          "op": "append",
+          "path": "typography/katagami/upstream.css",
+          "text": "/* */"
+        }
+      ],
+      "note": "upstream.css changed",
+      "steps": [
+        {
+          "cmd": "verify-fonts"
+        },
+        {
+          "cmd": "build"
+        }
+      ]
+    },
+    {
+      "id": "verify-unsafe-upstream",
+      "mutations": [
+        {
+          "op": "json_set",
+          "path": "typography/katagami/upstream.lock.json",
+          "pointer": [
+            "assets",
+            0,
+            "filename"
+          ],
+          "raw": "\"../KatagamiSans.8c3225bf17769f944ce5b859222ca8ff9202e06dd37f7dae2b456a3c5bdbfb93.woff2\""
+        }
+      ],
+      "note": "upstream filename escapes the directory",
+      "steps": [
+        {
+          "cmd": "verify-fonts"
+        },
+        {
+          "cmd": "build"
+        }
+      ]
+    },
+    {
+      "id": "verify-upstream-corrupt",
+      "mutations": [
+        {
+          "op": "append",
+          "path": "typography/katagami/upstream/KatagamiSans.8c3225bf17769f944ce5b859222ca8ff9202e06dd37f7dae2b456a3c5bdbfb93.woff2",
+          "text": "x"
+        }
+      ],
+      "note": "upstream bytes changed",
+      "steps": [
+        {
+          "cmd": "verify-fonts"
+        },
+        {
+          "cmd": "build"
+        }
+      ]
+    },
+    {
+      "id": "verify-upstream-bytes-float",
+      "mutations": [
+        {
+          "op": "json_set",
+          "path": "typography/katagami/upstream.lock.json",
+          "pointer": [
+            "assets",
+            0,
+            "bytes"
+          ],
+          "raw": "292432.0"
+        }
+      ],
+      "note": "bytes as 292432.0 equals the length",
+      "steps": [
+        {
+          "cmd": "verify-fonts"
+        },
+        {
+          "cmd": "build"
+        }
+      ]
+    },
+    {
+      "id": "verify-duplicate-source",
+      "mutations": [
+        {
+          "op": "json_set",
+          "path": "typography/katagami/upstream.lock.json",
+          "pointer": [
+            "assets",
+            1,
+            "source"
+          ],
+          "raw": "\"https://katagami.kevinliu.studio/fonts/KatagamiSans.woff2?v=8c3225bf17\""
+        }
+      ],
+      "note": "two upstream entries share a source",
+      "steps": [
+        {
+          "cmd": "verify-fonts"
+        },
+        {
+          "cmd": "build"
+        }
+      ]
+    },
+    {
+      "id": "verify-unsafe-asset",
+      "mutations": [
+        {
+          "op": "json_set",
+          "path": "typography/katagami/fonts.lock.json",
+          "pointer": [
+            "assets",
+            0,
+            "filename"
+          ],
+          "raw": "\"x.woff2\""
+        }
+      ],
+      "note": "asset filename not allowed",
+      "steps": [
+        {
+          "cmd": "verify-fonts"
+        },
+        {
+          "cmd": "build"
+        }
+      ]
+    },
+    {
+      "id": "verify-unknown-source",
+      "mutations": [
+        {
+          "op": "json_set",
+          "path": "typography/katagami/fonts.lock.json",
+          "pointer": [
+            "assets",
+            2,
+            "source"
+          ],
+          "raw": "\"https://example.invalid/x.woff2\""
+        }
+      ],
+      "note": "asset source not in upstream",
+      "steps": [
+        {
+          "cmd": "verify-fonts"
+        },
+        {
+          "cmd": "build"
+        }
+      ]
+    },
+    {
+      "id": "verify-style-mismatch",
+      "mutations": [
+        {
+          "op": "json_set",
+          "path": "typography/katagami/fonts.lock.json",
+          "pointer": [
+            "assets",
+            2,
+            "style"
+          ],
+          "raw": "\"normal\""
+        }
+      ],
+      "note": "asset style differs from upstream",
+      "steps": [
+        {
+          "cmd": "verify-fonts"
+        },
+        {
+          "cmd": "build"
+        }
+      ]
+    },
+    {
+      "id": "verify-weights",
+      "mutations": [
+        {
+          "op": "json_set",
+          "path": "typography/katagami/fonts.lock.json",
+          "pointer": [
+            "assets",
+            0,
+            "weight"
+          ],
+          "raw": "[100, 1000]"
+        },
+        {
+          "op": "json_set",
+          "path": "typography/katagami/upstream.lock.json",
+          "pointer": [
+            "assets",
+            0,
+            "weight"
+          ],
+          "raw": "[100, 1000]"
+        }
+      ],
+      "note": "weight [100, 1000]",
+      "steps": [
+        {
+          "cmd": "verify-fonts"
+        },
+        {
+          "cmd": "build"
+        }
+      ]
+    },
+    {
+      "id": "verify-weights-float",
+      "mutations": [
+        {
+          "op": "json_set",
+          "path": "typography/katagami/fonts.lock.json",
+          "pointer": [
+            "assets",
+            3,
+            "weight"
+          ],
+          "raw": "[100.0, 900]"
+        }
+      ],
+      "note": "weight [100.0, 900] passes verify_fonts; font_css prints 100.0 so the CSS is stale",
+      "steps": [
+        {
+          "cmd": "verify-fonts"
+        },
+        {
+          "cmd": "build"
+        }
+      ]
+    },
+    {
+      "id": "verify-unicode-range",
+      "mutations": [
+        {
+          "op": "json_set",
+          "path": "typography/katagami/fonts.lock.json",
+          "pointer": [
+            "assets",
+            3,
+            "unicode_range"
+          ],
+          "raw": "\"U+0-ff\""
+        }
+      ],
+      "note": "lower-case range",
+      "steps": [
+        {
+          "cmd": "verify-fonts"
+        },
+        {
+          "cmd": "build"
+        }
+      ]
+    },
+    {
+      "id": "verify-source-hash",
+      "mutations": [
+        {
+          "op": "json_set",
+          "path": "typography/katagami/fonts.lock.json",
+          "pointer": [
+            "assets",
+            0,
+            "source_sha256"
+          ],
+          "raw": "\"00\""
+        }
+      ],
+      "note": "source_sha256 differs",
+      "steps": [
+        {
+          "cmd": "verify-fonts"
+        },
+        {
+          "cmd": "build"
+        }
+      ]
+    },
+    {
+      "id": "verify-transformation-script",
+      "mutations": [
+        {
+          "op": "append",
+          "path": "typography/katagami/subset-origin.py",
+          "text": "\n"
+        }
+      ],
+      "note": "subset-origin.py changed",
+      "steps": [
+        {
+          "cmd": "verify-fonts"
+        },
+        {
+          "cmd": "build"
+        }
+      ]
+    },
+    {
+      "id": "verify-transformation-digest",
+      "mutations": [
+        {
+          "op": "json_set",
+          "path": "typography/katagami/fonts.lock.json",
+          "pointer": [
+            "assets",
+            1,
+            "transformation",
+            "script_sha256"
+          ],
+          "raw": "\"00\""
+        }
+      ],
+      "note": "script_sha256 differs",
+      "steps": [
+        {
+          "cmd": "verify-fonts"
+        },
+        {
+          "cmd": "build"
+        }
+      ]
+    },
+    {
+      "id": "verify-partition",
+      "mutations": [
+        {
+          "op": "json_set",
+          "path": "typography/katagami/fonts.lock.json",
+          "pointer": [
+            "assets",
+            1,
+            "transformation",
+            "partition"
+          ],
+          "raw": "\"other\""
+        }
+      ],
+      "note": "unknown partition",
+      "steps": [
+        {
+          "cmd": "verify-fonts"
+        },
+        {
+          "cmd": "build"
+        }
+      ]
+    },
+    {
+      "id": "verify-untransformed-modified",
+      "mutations": [
+        {
+          "op": "json_set",
+          "path": "typography/katagami/fonts.lock.json",
+          "pointer": [
+            "assets",
+            0,
+            "transformation"
+          ],
+          "raw": "null"
+        }
+      ],
+      "note": "transformation null on a subset face",
+      "steps": [
+        {
+          "cmd": "verify-fonts"
+        },
+        {
+          "cmd": "build"
+        }
+      ]
+    },
+    {
+      "id": "verify-duplicate-face",
+      "mutations": [
+        {
+          "op": "json_set",
+          "path": "typography/katagami/fonts.lock.json",
+          "pointer": [
+            "assets",
+            1
+          ],
+          "raw": "{\"filename\":\"KatagamiSans-common.55b81f596c95fc76a1aaff676b387b237ea668ff5f7113ee2fa1e0def9e7316d.woff2\",\"source\":\"https://katagami.kevinliu.studio/fonts/KatagamiSans.woff2?v=8c3225bf17\",\"family\":\"Katagami Sans\",\"style\":\"normal\",\"weight\":[100,900],\"unicode_range\":\"U+0\",\"sha256\":\"55b81f596c95fc76a1aaff676b387b237ea668ff5f7113ee2fa1e0def9e7316d\",\"bytes\":77192,\"transformation\":{\"script_sha256\":\"d939e79dc1b524855b66f024433f30b96a70709fc534634dffe31f73902e88ea\",\"partition\":\"common\"},\"source_sha256\":\"8c3225bf17769f944ce5b859222ca8ff9202e06dd37f7dae2b456a3c5bdbfb93\"}"
+        }
+      ],
+      "note": "a face listed twice",
+      "steps": [
+        {
+          "cmd": "verify-fonts"
+        },
+        {
+          "cmd": "build"
+        }
+      ]
+    },
+    {
+      "id": "verify-asset-corrupt",
+      "mutations": [
+        {
+          "op": "write",
+          "path": "typography/katagami/assets/KatagamiSans-common.55b81f596c95fc76a1aaff676b387b237ea668ff5f7113ee2fa1e0def9e7316d.woff2",
+          "text": "bad"
+        }
+      ],
+      "note": "asset bytes changed",
+      "steps": [
+        {
+          "cmd": "verify-fonts"
+        },
+        {
+          "cmd": "build"
+        }
+      ]
+    },
+    {
+      "id": "verify-asset-short",
+      "mutations": [
+        {
+          "op": "write",
+          "path": "typography/katagami/assets/KatagamiText.97f6787dd33cfb1bce5bbc0589748e200c49f02fee708eafc2b1e30d797cb39e.woff2",
+          "text": "nope"
+        },
+        {
+          "op": "json_set",
+          "path": "typography/katagami/fonts.lock.json",
+          "pointer": [
+            "assets",
+            3,
+            "sha256"
+          ],
+          "raw": "\"5b0a3eb0b4d1a1c4b8b0d5d7a0d6f6e5a2b0e3b5c6c3d2a1f0e9d8c7b6a59483\""
+        }
+      ],
+      "note": "an untransformed face replaced and its lock digest changed (source hash check fires first)",
+      "steps": [
+        {
+          "cmd": "verify-fonts"
+        },
+        {
+          "cmd": "build"
+        }
+      ]
+    },
+    {
+      "id": "verify-unrecorded-asset",
+      "mutations": [
+        {
+          "op": "write",
+          "path": "typography/katagami/assets/extra.woff2",
+          "text": "x"
+        }
+      ],
+      "note": "extra file in assets/",
+      "steps": [
+        {
+          "cmd": "verify-fonts"
+        },
+        {
+          "cmd": "build"
+        }
+      ]
+    },
+    {
+      "id": "verify-missing-asset",
+      "mutations": [
+        {
+          "op": "delete",
+          "path": "typography/katagami/assets/KatagamiText.97f6787dd33cfb1bce5bbc0589748e200c49f02fee708eafc2b1e30d797cb39e.woff2"
+        }
+      ],
+      "note": "asset file deleted",
+      "steps": [
+        {
+          "cmd": "verify-fonts"
+        },
+        {
+          "cmd": "build"
+        }
+      ]
+    },
+    {
+      "id": "verify-missing-ofl",
+      "mutations": [
+        {
+          "op": "delete",
+          "path": "typography/katagami/OFL.txt"
+        }
+      ],
+      "note": "OFL.txt deleted",
+      "steps": [
+        {
+          "cmd": "verify-fonts"
+        },
+        {
+          "cmd": "build"
+        }
+      ]
+    },
+    {
+      "id": "verify-missing-assets-dir",
+      "mutations": [
+        {
+          "op": "delete",
+          "path": "typography/katagami/assets"
+        }
+      ],
+      "note": "assets/ deleted",
+      "steps": [
+        {
+          "cmd": "verify-fonts"
+        },
+        {
+          "cmd": "build"
+        }
+      ]
+    },
+    {
+      "id": "verify-missing-key",
+      "mutations": [
+        {
+          "op": "json_del",
+          "path": "typography/katagami/fonts.lock.json",
+          "pointer": [
+            "license"
+          ]
+        }
+      ],
+      "note": "lock without license",
+      "steps": [
+        {
+          "cmd": "verify-fonts"
+        },
+        {
+          "cmd": "build"
+        }
+      ]
+    },
+    {
+      "id": "verify-asset-not-object",
+      "mutations": [
+        {
+          "op": "json_set",
+          "path": "typography/katagami/fonts.lock.json",
+          "pointer": [
+            "assets",
+            0
+          ],
+          "raw": "\"KatagamiSans\""
+        }
+      ],
+      "note": "an asset entry is a string",
+      "steps": [
+        {
+          "cmd": "verify-fonts"
+        },
+        {
+          "cmd": "build"
+        }
+      ]
+    },
+    {
+      "id": "verify-assets-object",
+      "mutations": [
+        {
+          "op": "json_set",
+          "path": "typography/katagami/fonts.lock.json",
+          "pointer": [
+            "assets"
+          ],
+          "raw": "{\"a\": 1}"
+        }
+      ],
+      "note": "assets is an object (iterates its keys)",
+      "steps": [
+        {
+          "cmd": "verify-fonts"
+        },
+        {
+          "cmd": "build"
+        }
+      ]
+    },
+    {
+      "id": "verify-lock-not-json",
+      "mutations": [
+        {
+          "op": "write",
+          "path": "typography/katagami/fonts.lock.json",
+          "text": "{\"schema_version\": 1,"
+        }
+      ],
+      "note": "lock is not JSON",
+      "steps": [
+        {
+          "cmd": "verify-fonts"
+        },
+        {
+          "cmd": "build"
+        }
+      ]
+    },
+    {
+      "id": "verify-lock-duplicate-key",
+      "mutations": [
+        {
+          "new": "\"schema_version\": 1,\n  \"license\": \"x\",",
+          "old": "\"schema_version\": 1,",
+          "op": "replace",
+          "path": "typography/katagami/fonts.lock.json"
+        }
+      ],
+      "note": "duplicate key rejected by read_json",
+      "steps": [
+        {
+          "cmd": "verify-fonts"
+        },
+        {
+          "cmd": "build"
+        }
+      ]
+    },
+    {
+      "id": "verify-lock-bom",
+      "mutations": [
+        {
+          "new": "﻿{\n  \"schema_version\"",
+          "old": "{\n  \"schema_version\"",
+          "op": "replace",
+          "path": "typography/katagami/fonts.lock.json"
+        }
+      ],
+      "note": "UTF-8 BOM",
+      "steps": [
+        {
+          "cmd": "verify-fonts"
+        },
+        {
+          "cmd": "build"
+        }
+      ]
+    },
+    {
+      "id": "verify-lock-nan",
+      "mutations": [
+        {
+          "op": "json_set",
+          "path": "typography/katagami/fonts.lock.json",
+          "pointer": [
+            "extra"
+          ],
+          "raw": "[NaN, Infinity, -Infinity, 123456789012345678901234567890, 1e400, -0.0]"
+        }
+      ],
+      "note": "NaN and big numbers are accepted by json.loads",
+      "steps": [
+        {
+          "cmd": "verify-fonts"
+        },
+        {
+          "cmd": "build"
+        }
+      ]
+    },
+    {
+      "id": "verify-fonts-css-stale",
+      "mutations": [
+        {
+          "op": "append",
+          "path": "typography/fonts.css",
+          "text": "/* x */\n"
+        }
+      ],
+      "note": "fonts.css edited",
+      "steps": [
+        {
+          "cmd": "verify-fonts"
+        },
+        {
+          "cmd": "build"
+        }
+      ]
+    },
+    {
+      "id": "verify-tokens-css-stale",
+      "mutations": [
+        {
+          "op": "append",
+          "path": "typography/tokens.css",
+          "text": "\n"
+        }
+      ],
+      "note": "tokens.css edited",
+      "steps": [
+        {
+          "cmd": "verify-fonts"
+        },
+        {
+          "cmd": "build"
+        }
+      ]
+    },
+    {
+      "id": "crlf-sources",
+      "mutations": [
+        {
+          "op": "crlf",
+          "path": "typography/fonts.css"
+        },
+        {
+          "op": "crlf",
+          "path": "typography/tokens.css"
+        },
+        {
+          "op": "crlf",
+          "path": "typography/utilities.css"
+        },
+        {
+          "op": "crlf",
+          "path": "tokens/typography.json"
+        }
+      ],
+      "note": "CRLF in generated and hand-written CSS and the token JSON",
+      "steps": [
+        {
+          "cmd": "verify-fonts"
+        },
+        {
+          "cmd": "build"
+        },
+        {
+          "cmd": "build-preview"
+        },
+        {
+          "cmd": "pack"
+        },
+        {
+          "cmd": "check-package"
+        }
+      ]
+    },
+    {
+      "id": "cr-only-source",
+      "mutations": [
+        {
+          "op": "cr",
+          "path": "typography/utilities.css"
+        }
+      ],
+      "note": "bare CR line ends in utilities.css",
+      "steps": [
+        {
+          "cmd": "build"
+        }
+      ]
+    },
+    {
+      "id": "invalid-utf8-css",
+      "mutations": [
+        {
+          "b64": "LyogZm9vIP8gKi8K",
+          "op": "write",
+          "path": "typography/utilities.css"
+        }
+      ],
+      "note": "utilities.css is not UTF-8",
+      "steps": [
+        {
+          "cmd": "build"
+        }
+      ]
+    },
+    {
+      "id": "invalid-utf8-tokens",
+      "mutations": [
+        {
+          "b64": "eyJzY2hlbWFfdmVyc2lvbiI6IDH/fQ==",
+          "op": "write",
+          "path": "tokens/typography.json"
+        }
+      ],
+      "note": "tokens.json is not UTF-8",
+      "steps": [
+        {
+          "cmd": "verify-fonts"
+        }
+      ]
+    },
+    {
+      "id": "tokens-schema",
+      "mutations": [
+        {
+          "op": "json_set",
+          "path": "tokens/typography.json",
+          "pointer": [
+            "schema_version"
+          ],
+          "raw": "2"
+        }
+      ],
+      "note": "schema_version 2",
+      "steps": [
+        {
+          "cmd": "verify-fonts"
+        },
+        {
+          "cmd": "generate-tokens"
+        },
+        {
+          "cmd": "verify-fonts"
+        }
+      ]
+    },
+    {
+      "id": "tokens-missing-required",
+      "mutations": [
+        {
+          "op": "json_del",
+          "path": "tokens/typography.json",
+          "pointer": [
+            "tokens",
+            "font-editorial"
+          ]
+        }
+      ],
+      "note": "font-editorial missing",
+      "steps": [
+        {
+          "cmd": "verify-fonts"
+        },
+        {
+          "cmd": "generate-tokens"
+        },
+        {
+          "cmd": "verify-fonts"
+        }
+      ]
+    },
+    {
+      "id": "tokens-cycle",
+      "mutations": [
+        {
+          "op": "json_set",
+          "path": "tokens/typography.json",
+          "pointer": [
+            "tokens",
+            "font-serif"
+          ],
+          "raw": "\"var(--font-editorial)\""
+        }
+      ],
+      "note": "alias cycle",
+      "steps": [
+        {
+          "cmd": "verify-fonts"
+        },
+        {
+          "cmd": "generate-tokens"
+        },
+        {
+          "cmd": "verify-fonts"
+        }
+      ]
+    },
+    {
+      "id": "tokens-wrong-role",
+      "mutations": [
+        {
+          "op": "json_set",
+          "path": "tokens/typography.json",
+          "pointer": [
+            "tokens",
+            "font-interface"
+          ],
+          "raw": "\"var(--font-mono)\""
+        }
+      ],
+      "note": "interface aliased to mono",
+      "steps": [
+        {
+          "cmd": "verify-fonts"
+        },
+        {
+          "cmd": "generate-tokens"
+        },
+        {
+          "cmd": "verify-fonts"
+        }
+      ]
+    },
+    {
+      "id": "tokens-unknown-family",
+      "mutations": [
+        {
+          "op": "json_set",
+          "path": "tokens/typography.json",
+          "pointer": [
+            "tokens",
+            "font-heading"
+          ],
+          "raw": "\"Inter, sans-serif\""
+        }
+      ],
+      "note": "heading uses an unpinned family",
+      "steps": [
+        {
+          "cmd": "verify-fonts"
+        },
+        {
+          "cmd": "generate-tokens"
+        },
+        {
+          "cmd": "verify-fonts"
+        }
+      ]
+    },
+    {
+      "id": "tokens-bad-name",
+      "mutations": [
+        {
+          "op": "json_set",
+          "path": "tokens/typography.json",
+          "pointer": [
+            "tokens",
+            "Bad"
+          ],
+          "raw": "\"1\""
+        }
+      ],
+      "note": "upper-case token name",
+      "steps": [
+        {
+          "cmd": "verify-fonts"
+        },
+        {
+          "cmd": "generate-tokens"
+        },
+        {
+          "cmd": "verify-fonts"
+        }
+      ]
+    },
+    {
+      "id": "tokens-url",
+      "mutations": [
+        {
+          "op": "json_set",
+          "path": "tokens/typography.json",
+          "pointer": [
+            "tokens",
+            "x-bg"
+          ],
+          "raw": "\"url(x)\""
+        }
+      ],
+      "note": "token value with url(",
+      "steps": [
+        {
+          "cmd": "verify-fonts"
+        },
+        {
+          "cmd": "generate-tokens"
+        },
+        {
+          "cmd": "verify-fonts"
+        }
+      ]
+    },
+    {
+      "id": "tokens-semicolon",
+      "mutations": [
+        {
+          "op": "json_set",
+          "path": "tokens/typography.json",
+          "pointer": [
+            "tokens",
+            "x-a"
+          ],
+          "raw": "\"1;2\""
+        }
+      ],
+      "note": "token value with ;",
+      "steps": [
+        {
+          "cmd": "verify-fonts"
+        },
+        {
+          "cmd": "generate-tokens"
+        },
+        {
+          "cmd": "verify-fonts"
+        }
+      ]
+    },
+    {
+      "id": "tokens-at",
+      "mutations": [
+        {
+          "op": "json_set",
+          "path": "tokens/typography.json",
+          "pointer": [
+            "tokens",
+            "x-a"
+          ],
+          "raw": "\"@x\""
+        }
+      ],
+      "note": "token value with @",
+      "steps": [
+        {
+          "cmd": "verify-fonts"
+        },
+        {
+          "cmd": "generate-tokens"
+        },
+        {
+          "cmd": "verify-fonts"
+        }
+      ]
+    },
+    {
+      "id": "tokens-newline",
+      "mutations": [
+        {
+          "op": "json_set",
+          "path": "tokens/typography.json",
+          "pointer": [
+            "tokens",
+            "x-a"
+          ],
+          "raw": "\"a\\nb\""
+        }
+      ],
+      "note": "token value with a newline",
+      "steps": [
+        {
+          "cmd": "verify-fonts"
+        },
+        {
+          "cmd": "generate-tokens"
+        },
+        {
+          "cmd": "verify-fonts"
+        }
+      ]
+    },
+    {
+      "id": "tokens-non-string",
+      "mutations": [
+        {
+          "op": "json_set",
+          "path": "tokens/typography.json",
+          "pointer": [
+            "tokens",
+            "x-a"
+          ],
+          "raw": "12"
+        }
+      ],
+      "note": "a non-required token is a number",
+      "steps": [
+        {
+          "cmd": "verify-fonts"
+        },
+        {
+          "cmd": "generate-tokens"
+        },
+        {
+          "cmd": "verify-fonts"
+        }
+      ]
+    },
+    {
+      "id": "tokens-required-non-string",
+      "mutations": [
+        {
+          "op": "json_set",
+          "path": "tokens/typography.json",
+          "pointer": [
+            "tokens",
+            "font-editorial"
+          ],
+          "raw": "12"
+        }
+      ],
+      "note": "a required token is a number: TypeError from re.fullmatch",
+      "steps": [
+        {
+          "cmd": "verify-fonts"
+        },
+        {
+          "cmd": "generate-tokens"
+        },
+        {
+          "cmd": "verify-fonts"
+        }
+      ]
+    },
+    {
+      "id": "tokens-added",
+      "mutations": [
+        {
+          "op": "json_set",
+          "path": "tokens/typography.json",
+          "pointer": [
+            "tokens",
+            "space-1"
+          ],
+          "raw": "\".25rem\""
+        }
+      ],
+      "note": "new valid token: CSS stale until generate-tokens",
+      "steps": [
+        {
+          "cmd": "verify-fonts"
+        },
+        {
+          "cmd": "generate-tokens"
+        },
+        {
+          "cmd": "verify-fonts"
+        }
+      ]
+    },
+    {
+      "id": "tokens-unicode",
+      "mutations": [
+        {
+          "op": "json_set",
+          "path": "tokens/typography.json",
+          "pointer": [
+            "tokens",
+            "font-sans"
+          ],
+          "raw": "\"\\u2003 \\\"Katagami Sans\\\" , système-ui, 中文\""
+        },
+        {
+          "op": "json_set",
+          "path": "tokens/typography.json",
+          "pointer": [
+            "tokens",
+            "x-arrow"
+          ],
+          "raw": "\"→\""
+        }
+      ],
+      "note": "non-ASCII values, whitespace around the family name",
+      "steps": [
+        {
+          "cmd": "verify-fonts"
+        },
+        {
+          "cmd": "generate-tokens"
+        },
+        {
+          "cmd": "verify-fonts"
+        }
+      ]
+    },
+    {
+      "id": "tokens-unresolved-alias",
+      "mutations": [
+        {
+          "op": "json_set",
+          "path": "tokens/typography.json",
+          "pointer": [
+            "tokens",
+            "x-a"
+          ],
+          "raw": "\"var(--nope)\""
+        }
+      ],
+      "note": "an alias names a missing token",
+      "steps": [
+        {
+          "cmd": "verify-fonts"
+        },
+        {
+          "cmd": "generate-tokens"
+        },
+        {
+          "cmd": "verify-fonts"
+        }
+      ]
+    },
+    {
+      "id": "tokens-duplicate-key",
+      "mutations": [
+        {
+          "new": "\"text-xs\": \".75rem\",\n    \"text-xs\": \".7rem\",",
+          "old": "\"text-xs\": \".75rem\",",
+          "op": "replace",
+          "path": "tokens/typography.json"
+        }
+      ],
+      "note": "duplicate key",
+      "steps": [
+        {
+          "cmd": "verify-fonts"
+        },
+        {
+          "cmd": "generate-tokens"
+        },
+        {
+          "cmd": "verify-fonts"
+        }
+      ]
+    },
+    {
+      "id": "package-version",
+      "mutations": [
+        {
+          "op": "json_set",
+          "path": "package.json",
+          "pointer": [
+            "version"
+          ],
+          "raw": "\"0.2.0\""
+        }
+      ],
+      "note": "version 0.2.0",
+      "steps": [
+        {
+          "cmd": "build"
+        },
+        {
+          "cmd": "pack"
+        },
+        {
+          "cmd": "check-package"
+        }
+      ]
+    },
+    {
+      "id": "package-version-int",
+      "mutations": [
+        {
+          "op": "json_set",
+          "path": "package.json",
+          "pointer": [
+            "version"
+          ],
+          "raw": "2"
+        }
+      ],
+      "note": "version is a number",
+      "steps": [
+        {
+          "cmd": "build"
+        },
+        {
+          "cmd": "pack"
+        },
+        {
+          "cmd": "check-package"
+        }
+      ]
+    },
+    {
+      "id": "package-unicode",
+      "mutations": [
+        {
+          "op": "json_set",
+          "path": "package.json",
+          "pointer": [
+            "description"
+          ],
+          "raw": "\"désign → 中文 \\ud83d\\ude00 \\u0001 \\\"q\\\" \\\\ \\t\""
+        },
+        {
+          "op": "json_set",
+          "path": "package.json",
+          "pointer": [
+            "name"
+          ],
+          "raw": "\"@abakuc/désign\""
+        }
+      ],
+      "note": "non-ASCII and escaped strings in package.json",
+      "steps": [
+        {
+          "cmd": "build"
+        },
+        {
+          "cmd": "pack"
+        },
+        {
+          "cmd": "check-package"
+        }
+      ]
+    },
+    {
+      "id": "package-numbers",
+      "mutations": [
+        {
+          "op": "json_set",
+          "path": "package.json",
+          "pointer": [
+            "x"
+          ],
+          "raw": "[1e16, 1e15, 0.1, 100.0, -0.0, 1e-7, 0.0001, 1.5e300, 12345678901234567890, true, null, {}, []]"
+        }
+      ],
+      "note": "numbers in package.json",
+      "steps": [
+        {
+          "cmd": "build"
+        },
+        {
+          "cmd": "pack"
+        },
+        {
+          "cmd": "check-package"
+        }
+      ]
+    },
+    {
+      "id": "package-nested",
+      "mutations": [
+        {
+          "op": "json_set",
+          "path": "package.json",
+          "pointer": [
+            "exports",
+            "./a"
+          ],
+          "raw": "{\"z\": 1, \"a\": {\"y\": [], \"b\": 2}}"
+        }
+      ],
+      "note": "nested objects are sorted in the tarball",
+      "steps": [
+        {
+          "cmd": "build"
+        },
+        {
+          "cmd": "pack"
+        },
+        {
+          "cmd": "check-package"
+        }
+      ]
+    },
+    {
+      "id": "package-dependencies",
+      "mutations": [
+        {
+          "op": "json_set",
+          "path": "package.json",
+          "pointer": [
+            "dependencies"
+          ],
+          "raw": "{\"left-pad\": \"1.0.0\"}"
+        }
+      ],
+      "note": "runtime dependencies are refused",
+      "steps": [
+        {
+          "cmd": "build"
+        },
+        {
+          "cmd": "pack"
+        },
+        {
+          "cmd": "check-package"
+        }
+      ]
+    },
+    {
+      "id": "package-empty-dependencies",
+      "mutations": [
+        {
+          "op": "json_set",
+          "path": "package.json",
+          "pointer": [
+            "dependencies"
+          ],
+          "raw": "{}"
+        }
+      ],
+      "note": "empty dependencies are allowed",
+      "steps": [
+        {
+          "cmd": "build"
+        },
+        {
+          "cmd": "pack"
+        },
+        {
+          "cmd": "check-package"
+        }
+      ]
+    },
+    {
+      "id": "package-missing-name",
+      "mutations": [
+        {
+          "op": "json_del",
+          "path": "package.json",
+          "pointer": [
+            "name"
+          ]
+        }
+      ],
+      "note": "no name: KeyError in build",
+      "steps": [
+        {
+          "cmd": "build"
+        },
+        {
+          "cmd": "pack"
+        },
+        {
+          "cmd": "check-package"
+        }
+      ]
+    },
+    {
+      "id": "package-duplicate-key",
+      "mutations": [
+        {
+          "new": "\"license\": \"x\",\n  \"license\":",
+          "old": "\"license\":",
+          "op": "replace",
+          "path": "package.json"
+        }
+      ],
+      "note": "duplicate key: read_json refuses",
+      "steps": [
+        {
+          "cmd": "build"
+        },
+        {
+          "cmd": "pack"
+        },
+        {
+          "cmd": "check-package"
+        }
+      ]
+    },
+    {
+      "id": "package-no-scripts",
+      "mutations": [
+        {
+          "op": "json_del",
+          "path": "package.json",
+          "pointer": [
+            "scripts"
+          ]
+        }
+      ],
+      "note": "no scripts field",
+      "steps": [
+        {
+          "cmd": "build"
+        },
+        {
+          "cmd": "pack"
+        },
+        {
+          "cmd": "check-package"
+        }
+      ]
+    },
+    {
+      "id": "seeded-large-readme",
+      "mutations": [
+        {
+          "kind": "text",
+          "op": "seeded",
+          "path": "README.md",
+          "seed": 11,
+          "size": 1048576
+        }
+      ],
+      "note": "1 MiB generated README in the tarball",
+      "steps": [
+        {
+          "cmd": "pack"
+        },
+        {
+          "cmd": "check-package"
+        }
+      ]
+    },
+    {
+      "id": "seeded-binary-license",
+      "mutations": [
+        {
+          "kind": "binary",
+          "op": "seeded",
+          "path": "LICENSE",
+          "seed": 12,
+          "size": 300000
+        }
+      ],
+      "note": "300 KiB random LICENSE in both archives",
+      "steps": [
+        {
+          "cmd": "pack"
+        }
+      ]
+    },
+    {
+      "id": "seeded-mixed-utilities",
+      "mutations": [
+        {
+          "kind": "text",
+          "op": "seeded",
+          "path": "typography/utilities.css",
+          "seed": 13,
+          "size": 400000
+        }
+      ],
+      "note": "400 KiB mixed CSS in abakuc.css",
+      "steps": [
+        {
+          "cmd": "build-preview"
+        },
+        {
+          "cmd": "pack"
+        },
+        {
+          "cmd": "check-package"
+        }
+      ]
+    },
+    {
+      "id": "seeded-mixed-fallbacks",
+      "mutations": [
+        {
+          "kind": "mixed",
+          "op": "seeded",
+          "path": "typography/fallbacks.css",
+          "seed": 14,
+          "size": 70000
+        }
+      ],
+      "note": "mixed binary/text fallbacks.css (not UTF-8)",
+      "steps": [
+        {
+          "cmd": "build"
+        }
+      ]
+    },
+    {
+      "id": "empty-inputs",
+      "mutations": [
+        {
+          "op": "write",
+          "path": "LICENSE",
+          "text": ""
+        },
+        {
+          "op": "write",
+          "path": "README.md",
+          "text": ""
+        },
+        {
+          "op": "write",
+          "path": "typography/utilities.css",
+          "text": ""
+        }
+      ],
+      "note": "empty LICENSE, README and utilities.css",
+      "steps": [
+        {
+          "cmd": "pack"
+        },
+        {
+          "cmd": "check-package"
+        }
+      ]
+    },
+    {
+      "id": "specimen-changes",
+      "mutations": [
+        {
+          "op": "append",
+          "path": "specimens/typography/index.html",
+          "text": "<!-- é -->\n"
+        },
+        {
+          "op": "write",
+          "path": "specimens/typography/index.js",
+          "text": ""
+        }
+      ],
+      "note": "edited specimen files",
+      "steps": [
+        {
+          "cmd": "build-preview"
+        }
+      ]
+    },
+    {
+      "id": "specimen-missing",
+      "mutations": [
+        {
+          "op": "delete",
+          "path": "specimens/typography/index.js"
+        }
+      ],
+      "note": "specimen file missing",
+      "steps": [
+        {
+          "cmd": "build-preview"
+        }
+      ]
+    },
+    {
+      "id": "missing-license-file",
+      "mutations": [
+        {
+          "op": "delete",
+          "path": "LICENSE"
+        }
+      ],
+      "note": "LICENSE missing",
+      "steps": [
+        {
+          "cmd": "build"
+        }
+      ]
+    },
+    {
+      "id": "check-package-pack-fails",
+      "mutations": [
+        {
+          "op": "append",
+          "path": "typography/fonts.css",
+          "text": "x"
+        }
+      ],
+      "note": "pack fails inside check-package",
+      "steps": [
+        {
+          "cmd": "check-package"
+        }
+      ]
+    },
+    {
+      "id": "admit-ok",
+      "mutations": [
+        {
+          "op": "proof",
+          "path": "proof/result.json",
+          "status": "checked"
+        }
+      ],
+      "note": "exact candidate admitted",
+      "steps": [
+        {
+          "cmd": "build"
+        },
+        {
+          "args": [
+            "--reviewed-manifest",
+            "{{sha:dist/manifest.json}}",
+            "--tag",
+            "v0.1.0",
+            "--proof",
+            "proof/result.json"
+          ],
+          "cmd": "admit-release"
+        }
+      ]
+    },
+    {
+      "id": "admit-equals-forms",
+      "mutations": [
+        {
+          "op": "proof",
+          "path": "proof/result.json",
+          "status": "checked"
+        }
+      ],
+      "note": "--opt=value and abbreviated options",
+      "steps": [
+        {
+          "cmd": "build"
+        },
+        {
+          "args": [
+            "--rev={{sha:dist/manifest.json}}",
+            "--t",
+            "v0.1.0",
+            "--proof=proof/result.json"
+          ],
+          "cmd": "admit-release"
+        }
+      ]
+    },
+    {
+      "id": "admit-denied-tag",
+      "mutations": [
+        {
+          "op": "proof",
+          "path": "proof/result.json",
+          "status": "checked"
+        }
+      ],
+      "note": "tag does not name the version",
+      "steps": [
+        {
+          "cmd": "build"
+        },
+        {
+          "args": [
+            "--reviewed-manifest",
+            "{{sha:dist/manifest.json}}",
+            "--tag",
+            "v0.1.1",
+            "--proof",
+            "proof/result.json"
+          ],
+          "cmd": "admit-release"
+        }
+      ]
+    },
+    {
+      "id": "admit-uppercase-digest",
+      "mutations": [
+        {
+          "op": "proof",
+          "path": "proof/result.json",
+          "status": "checked"
+        }
+      ],
+      "note": "digest must be lower-case hex",
+      "steps": [
+        {
+          "cmd": "build"
+        },
+        {
+          "args": [
+            "--reviewed-manifest",
+            "ABCDEF0000000000000000000000000000000000000000000000000000000000",
+            "--tag",
+            "v0.1.0",
+            "--proof",
+            "proof/result.json"
+          ],
+          "cmd": "admit-release"
+        }
+      ]
+    },
+    {
+      "id": "admit-wrong-digest",
+      "mutations": [
+        {
+          "op": "proof",
+          "path": "proof/result.json",
+          "status": "checked"
+        }
+      ],
+      "note": "digest of another manifest",
+      "steps": [
+        {
+          "cmd": "build"
+        },
+        {
+          "args": [
+            "--reviewed-manifest",
+            "0000000000000000000000000000000000000000000000000000000000000000",
+            "--tag",
+            "v0.1.0",
+            "--proof",
+            "proof/result.json"
+          ],
+          "cmd": "admit-release"
+        }
+      ]
+    },
+    {
+      "id": "admit-conformance-only",
+      "mutations": [
+        {
+          "op": "proof",
+          "path": "proof/result.json",
+          "status": "conformance-only"
+        }
+      ],
+      "note": "proof is conformance-only",
+      "steps": [
+        {
+          "cmd": "build"
+        },
+        {
+          "args": [
+            "--reviewed-manifest",
+            "{{sha:dist/manifest.json}}",
+            "--tag",
+            "v0.1.0",
+            "--proof",
+            "proof/result.json"
+          ],
+          "cmd": "admit-release"
+        }
+      ]
+    },
+    {
+      "id": "admit-checker-mismatch",
+      "mutations": [
+        {
+          "op": "proof",
+          "path": "proof/result.json",
+          "status": "checked"
+        },
+        {
+          "op": "append",
+          "path": "proofs/check.py",
+          "text": "\n"
+        }
+      ],
+      "note": "proof was made by another checker",
+      "steps": [
+        {
+          "cmd": "build"
+        },
+        {
+          "args": [
+            "--reviewed-manifest",
+            "{{sha:dist/manifest.json}}",
+            "--tag",
+            "v0.1.0",
+            "--proof",
+            "proof/result.json"
+          ],
+          "cmd": "admit-release"
+        }
+      ]
+    },
+    {
+      "id": "admit-model-mismatch",
+      "mutations": [
+        {
+          "op": "proof",
+          "path": "proof/result.json",
+          "status": "checked"
+        },
+        {
+          "op": "append",
+          "path": "specs/typography.allium",
+          "text": "\n"
+        }
+      ],
+      "note": "a model source changed after the proof",
+      "steps": [
+        {
+          "cmd": "build"
+        },
+        {
+          "args": [
+            "--reviewed-manifest",
+            "{{sha:dist/manifest.json}}",
+            "--tag",
+            "v0.1.0",
+            "--proof",
+            "proof/result.json"
+          ],
+          "cmd": "admit-release"
+        }
+      ]
+    },
+    {
+      "id": "admit-no-models",
+      "mutations": [
+        {
+          "op": "proof",
+          "path": "proof/result.json",
+          "status": "checked"
+        },
+        {
+          "op": "json_del",
+          "path": "proof/result.json",
+          "pointer": [
+            "models"
+          ]
+        }
+      ],
+      "note": "proof without models",
+      "steps": [
+        {
+          "cmd": "build"
+        },
+        {
+          "args": [
+            "--reviewed-manifest",
+            "{{sha:dist/manifest.json}}",
+            "--tag",
+            "v0.1.0",
+            "--proof",
+            "proof/result.json"
+          ],
+          "cmd": "admit-release"
+        }
+      ]
+    },
+    {
+      "id": "admit-models-list",
+      "mutations": [
+        {
+          "op": "proof",
+          "path": "proof/result.json",
+          "status": "conformance-only"
+        },
+        {
+          "op": "json_set",
+          "path": "proof/result.json",
+          "pointer": [
+            "models"
+          ],
+          "raw": "[]"
+        }
+      ],
+      "note": "models is a list: AttributeError",
+      "steps": [
+        {
+          "cmd": "build"
+        },
+        {
+          "args": [
+            "--reviewed-manifest",
+            "{{sha:dist/manifest.json}}",
+            "--tag",
+            "v0.1.0",
+            "--proof",
+            "proof/result.json"
+          ],
+          "cmd": "admit-release"
+        }
+      ]
+    },
+    {
+      "id": "admit-proof-list",
+      "mutations": [
+        {
+          "op": "write",
+          "path": "proof/result.json",
+          "text": "[]"
+        }
+      ],
+      "note": "proof is a list: AttributeError",
+      "steps": [
+        {
+          "cmd": "build"
+        },
+        {
+          "args": [
+            "--reviewed-manifest",
+            "{{sha:dist/manifest.json}}",
+            "--tag",
+            "v0.1.0",
+            "--proof",
+            "proof/result.json"
+          ],
+          "cmd": "admit-release"
+        }
+      ]
+    },
+    {
+      "id": "admit-proof-missing",
+      "note": "proof file missing",
+      "steps": [
+        {
+          "cmd": "build"
+        },
+        {
+          "args": [
+            "--reviewed-manifest",
+            "{{sha:dist/manifest.json}}",
+            "--tag",
+            "v0.1.0",
+            "--proof",
+            "proof/result.json"
+          ],
+          "cmd": "admit-release"
+        }
+      ]
+    },
+    {
+      "id": "admit-proof-not-json",
+      "mutations": [
+        {
+          "op": "write",
+          "path": "proof/result.json",
+          "text": "{"
+        }
+      ],
+      "note": "proof is not JSON",
+      "steps": [
+        {
+          "cmd": "build"
+        },
+        {
+          "args": [
+            "--reviewed-manifest",
+            "{{sha:dist/manifest.json}}",
+            "--tag",
+            "v0.1.0",
+            "--proof",
+            "proof/result.json"
+          ],
+          "cmd": "admit-release"
+        }
+      ]
+    },
+    {
+      "id": "admit-proof-crlf-duplicate",
+      "mutations": [
+        {
+          "op": "proof",
+          "path": "proof/result.json",
+          "status": "failed"
+        },
+        {
+          "new": "\"status\": \"failed\",\n  \"status\": \"checked\",",
+          "old": "\"status\": \"failed\",",
+          "op": "replace",
+          "path": "proof/result.json"
+        },
+        {
+          "op": "crlf",
+          "path": "proof/result.json"
+        }
+      ],
+      "note": "CRLF proof whose duplicate status key ends checked",
+      "steps": [
+        {
+          "cmd": "build"
+        },
+        {
+          "args": [
+            "--reviewed-manifest",
+            "{{sha:dist/manifest.json}}",
+            "--tag",
+            "v0.1.0",
+            "--proof",
+            "proof/result.json"
+          ],
+          "cmd": "admit-release"
+        }
+      ]
+    },
+    {
+      "id": "admit-version-int",
+      "mutations": [
+        {
+          "op": "proof",
+          "path": "proof/result.json",
+          "status": "checked"
+        },
+        {
+          "op": "json_set",
+          "path": "package.json",
+          "pointer": [
+            "version"
+          ],
+          "raw": "1"
+        }
+      ],
+      "note": "version is a number: TypeError",
+      "steps": [
+        {
+          "cmd": "build"
+        },
+        {
+          "args": [
+            "--reviewed-manifest",
+            "{{sha:dist/manifest.json}}",
+            "--tag",
+            "v0.1.0",
+            "--proof",
+            "proof/result.json"
+          ],
+          "cmd": "admit-release"
+        }
+      ]
+    },
+    {
+      "id": "admit-not-built",
+      "mutations": [
+        {
+          "op": "proof",
+          "path": "proof/result.json",
+          "status": "checked"
+        }
+      ],
+      "note": "dist/manifest.json missing",
+      "steps": [
+        {
+          "args": [
+            "--reviewed-manifest",
+            "x",
+            "--tag",
+            "v0.1.0",
+            "--proof",
+            "proof/result.json"
+          ],
+          "cmd": "admit-release"
+        }
+      ]
+    },
+    {
+      "id": "admit-args-none",
+      "note": "no arguments",
+      "steps": [
+        {
+          "cmd": "admit-release"
+        }
+      ]
+    },
+    {
+      "id": "admit-args-missing-value",
+      "note": "--tag without a value",
+      "steps": [
+        {
+          "args": [
+            "--tag"
+          ],
+          "cmd": "admit-release"
+        }
+      ]
+    },
+    {
+      "id": "admit-args-option-as-value",
+      "note": "a value that looks like an option",
+      "steps": [
+        {
+          "args": [
+            "--tag",
+            "v1",
+            "--proof"
+          ],
+          "cmd": "admit-release"
+        }
+      ]
+    },
+    {
+      "id": "admit-args-unknown",
+      "note": "unknown option",
+      "steps": [
+        {
+          "args": [
+            "--reviewed-manifest",
+            "x",
+            "--tag",
+            "v",
+            "--proof",
+            "p",
+            "--zzz"
+          ],
+          "cmd": "admit-release"
+        }
+      ]
+    },
+    {
+      "id": "admit-args-unknown-equals",
+      "note": "unknown --opt=value",
+      "steps": [
+        {
+          "args": [
+            "--x=1",
+            "--reviewed-manifest",
+            "x",
+            "--tag",
+            "v",
+            "--proof",
+            "p"
+          ],
+          "cmd": "admit-release"
+        }
+      ]
+    },
+    {
+      "id": "admit-args-extra",
+      "note": "extra positional",
+      "steps": [
+        {
+          "args": [
+            "--reviewed-manifest",
+            "x",
+            "--tag",
+            "v",
+            "b",
+            "--proof",
+            "p"
+          ],
+          "cmd": "admit-release"
+        }
+      ]
+    },
+    {
+      "id": "admit-args-dashes",
+      "note": "-- ends options",
+      "steps": [
+        {
+          "args": [
+            "--tag",
+            "v",
+            "--",
+            "--proof"
+          ],
+          "cmd": "admit-release"
+        }
+      ]
+    },
+    {
+      "id": "admit-args-negative",
+      "note": "a negative number is a value",
+      "steps": [
+        {
+          "args": [
+            "--tag",
+            "-1",
+            "--proof",
+            "missing.json",
+            "--reviewed-manifest",
+            "y"
+          ],
+          "cmd": "admit-release"
+        }
+      ]
+    },
+    {
+      "id": "admit-args-repeat",
+      "note": "a repeated option keeps the last value",
+      "steps": [
+        {
+          "args": [
+            "--tag",
+            "a",
+            "--tag",
+            "v0.1.0",
+            "--proof",
+            "missing.json",
+            "--reviewed-manifest",
+            "y"
+          ],
+          "cmd": "admit-release"
+        }
+      ]
+    },
+    {
+      "id": "admit-args-help",
+      "note": "--help",
+      "steps": [
+        {
+          "args": [
+            "--tag",
+            "x",
+            "--help"
+          ],
+          "cmd": "admit-release",
+          "help": true
+        }
+      ]
+    },
+    {
+      "id": "live-ok",
+      "live": {
+        "rules": null
+      },
+      "note": "both origins serve the exact artifact",
+      "steps": [
+        {
+          "cmd": "build-preview"
+        },
+        {
+          "args": [
+            "https://design.abakuc.com",
+            "https://abakuc-design-system.pages.dev"
+          ],
+          "cmd": "check-live"
+        }
+      ]
+    },
+    {
+      "id": "live-no-origins",
+      "live": {
+        "rules": null
+      },
+      "note": "no origin arguments",
+      "steps": [
+        {
+          "cmd": "build-preview"
+        },
+        {
+          "cmd": "check-live"
+        }
+      ]
+    },
+    {
+      "id": "live-unapproved-origin",
+      "live": {
+        "rules": null
+      },
+      "note": "origin not approved",
+      "steps": [
+        {
+          "cmd": "build-preview"
+        },
+        {
+          "args": [
+            "https://design.abakuc.com",
+            "https://evil.example"
+          ],
+          "cmd": "check-live"
+        }
+      ]
+    },
+    {
+      "id": "live-transient",
+      "live": {
+        "rules": [
+          {
+            "fail_first": 2,
+            "host": "design.abakuc.com",
+            "path": "/index.css"
+          }
+        ]
+      },
+      "note": "two 503s, then the exact bytes",
+      "steps": [
+        {
+          "cmd": "build-preview"
+        },
+        {
+          "args": [
+            "https://design.abakuc.com",
+            "https://abakuc-design-system.pages.dev"
+          ],
+          "cmd": "check-live"
+        }
+      ]
+    },
+    {
+      "id": "live-html-mismatch",
+      "live": {
+        "rules": [
+          {
+            "body_replace": [
+              "<title>",
+              "<title>Changed "
+            ],
+            "host": "design.abakuc.com",
+            "path": "/"
+          }
+        ]
+      },
+      "note": "index.html differs: diff printed on the last attempt",
+      "steps": [
+        {
+          "cmd": "build-preview"
+        },
+        {
+          "args": [
+            "https://design.abakuc.com",
+            "https://abakuc-design-system.pages.dev"
+          ],
+          "cmd": "check-live"
+        }
+      ]
+    },
+    {
+      "id": "live-html-crlf-invalid-utf8",
+      "live": {
+        "rules": [
+          {
+            "body_b64": "PCFkb2N0eXBlIGh0bWw+DQo8cD7igkEg/yDwn5ggZW5kPC9wPg0K",
+            "host": "design.abakuc.com",
+            "path": "/"
+          }
+        ]
+      },
+      "note": "served HTML has CRLF and invalid UTF-8",
+      "steps": [
+        {
+          "cmd": "build-preview"
+        },
+        {
+          "args": [
+            "https://design.abakuc.com",
+            "https://abakuc-design-system.pages.dev"
+          ],
+          "cmd": "check-live"
+        }
+      ]
+    },
+    {
+      "id": "live-css-mismatch",
+      "live": {
+        "rules": [
+          {
+            "body": "body{}",
+            "host": "abakuc-design-system.pages.dev",
+            "path": "/index.css"
+          }
+        ]
+      },
+      "note": "a CSS file differs (no diff printed)",
+      "steps": [
+        {
+          "cmd": "build-preview"
+        },
+        {
+          "args": [
+            "https://design.abakuc.com",
+            "https://abakuc-design-system.pages.dev"
+          ],
+          "cmd": "check-live"
+        }
+      ]
+    },
+    {
+      "id": "live-missing-nosniff",
+      "live": {
+        "rules": [
+          {
+            "drop": [
+              "X-Content-Type-Options"
+            ],
+            "path": "/index.js"
+          }
+        ]
+      },
+      "note": "X-Content-Type-Options missing",
+      "steps": [
+        {
+          "cmd": "build-preview"
+        },
+        {
+          "args": [
+            "https://design.abakuc.com",
+            "https://abakuc-design-system.pages.dev"
+          ],
+          "cmd": "check-live"
+        }
+      ]
+    },
+    {
+      "id": "live-duplicate-nosniff",
+      "live": {
+        "rules": [
+          {
+            "add": [
+              [
+                "X-Content-Type-Options",
+                "other"
+              ]
+            ],
+            "path": "/index.js"
+          }
+        ]
+      },
+      "note": "first header value wins",
+      "steps": [
+        {
+          "cmd": "build-preview"
+        },
+        {
+          "args": [
+            "https://design.abakuc.com",
+            "https://abakuc-design-system.pages.dev"
+          ],
+          "cmd": "check-live"
+        }
+      ]
+    },
+    {
+      "id": "live-csp-without-font-src",
+      "live": {
+        "rules": [
+          {
+            "path": "/index.css",
+            "set": [
+              [
+                "Content-Security-Policy",
+                "default-src 'none'"
+              ]
+            ]
+          }
+        ]
+      },
+      "note": "CSP lacks font-src 'self'",
+      "steps": [
+        {
+          "cmd": "build-preview"
+        },
+        {
+          "args": [
+            "https://design.abakuc.com",
+            "https://abakuc-design-system.pages.dev"
+          ],
+          "cmd": "check-live"
+        }
+      ]
+    },
+    {
+      "id": "live-woff2-type",
+      "live": {
+        "rules": [
+          {
+            "path": "*.woff2",
+            "set": [
+              [
+                "Content-Type",
+                "application/octet-stream"
+              ]
+            ]
+          }
+        ]
+      },
+      "note": "font served as application/octet-stream",
+      "steps": [
+        {
+          "cmd": "build-preview"
+        },
+        {
+          "args": [
+            "https://design.abakuc.com",
+            "https://abakuc-design-system.pages.dev"
+          ],
+          "cmd": "check-live"
+        }
+      ]
+    },
+    {
+      "id": "live-woff2-type-params",
+      "live": {
+        "rules": [
+          {
+            "path": "*.woff2",
+            "set": [
+              [
+                "Content-Type",
+                " FONT/WOFF2 ; q=1"
+              ]
+            ]
+          }
+        ]
+      },
+      "note": "FONT/WOFF2 with parameters is accepted",
+      "steps": [
+        {
+          "cmd": "build-preview"
+        },
+        {
+          "args": [
+            "https://design.abakuc.com",
+            "https://abakuc-design-system.pages.dev"
+          ],
+          "cmd": "check-live"
+        }
+      ]
+    },
+    {
+      "id": "live-missing-immutable",
+      "live": {
+        "rules": [
+          {
+            "path": "*.woff2",
+            "set": [
+              [
+                "Cache-Control",
+                "public, max-age=60"
+              ]
+            ]
+          }
+        ]
+      },
+      "note": "font Cache-Control without immutable",
+      "steps": [
+        {
+          "cmd": "build-preview"
+        },
+        {
+          "args": [
+            "https://design.abakuc.com",
+            "https://abakuc-design-system.pages.dev"
+          ],
+          "cmd": "check-live"
+        }
+      ]
+    },
+    {
+      "id": "live-404",
+      "live": {
+        "rules": [
+          {
+            "body": "gone",
+            "host": "abakuc-design-system.pages.dev",
+            "path": "/assets/tokens.json",
+            "status": 404
+          }
+        ]
+      },
+      "note": "a JSON file is missing",
+      "steps": [
+        {
+          "cmd": "build-preview"
+        },
+        {
+          "args": [
+            "https://design.abakuc.com",
+            "https://abakuc-design-system.pages.dev"
+          ],
+          "cmd": "check-live"
+        }
+      ]
+    },
+    {
+      "id": "live-no-artifact",
+      "live": {},
+      "note": "no preview-dist",
+      "steps": [
+        {
+          "args": [
+            "https://design.abakuc.com",
+            "https://abakuc-design-system.pages.dev"
+          ],
+          "cmd": "check-live"
+        }
+      ]
+    },
+    {
+      "id": "live-from-subdirectory",
+      "live": {},
+      "note": "check-live reads ./preview-dist relative to the working directory",
+      "steps": [
+        {
+          "cmd": "build-preview"
+        },
+        {
+          "args": [
+            "https://design.abakuc.com",
+            "https://abakuc-design-system.pages.dev"
+          ],
+          "cmd": "check-live",
+          "cwd": "typography"
+        }
+      ]
+    }
+  ],
+  "outside_domain": [
+    "scripts/fetch-fonts, scripts/qualify-fonts.py and typography/katagami/subset-origin.py: not ported (no live caller; proposed for withdrawal).",
+    "proofs/check.py and proofs/run.py: another component's port; admit-release reads proofs/check.py only as bytes.",
+    "check-package.py's 'archive bytes changed' and 'archive mismatch' ValueErrors: reachable only if files change between its two pack runs.",
+    "Lone UTF-16 surrogates in JSON strings, unhashable dict keys and other TypeErrors whose messages differ between CPython versions.",
+    "Alias chains deep enough to hit Python's recursion limit.",
+    "Combined short flags (-hx), '--' between an option and its value, and argparse --help text beyond the options section.",
+    "check-live redirects, socket timeouts, TLS and DNS failures (URLError text is platform dependent); only status, body and header variations are mocked.",
+    "Archives needing ZIP64 or tar names over 255 bytes; symlinks in the trees.",
+    "Locales other than UTF-8 and a umask other than the runner's (both implementations create files 0666 & ~umask)."
+  ],
+  "python_ref": "a9bf939b66be1249b44977b30dd29f9fdece876f"
+}

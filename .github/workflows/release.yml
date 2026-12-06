@@ -49,6 +49,10 @@ jobs:
         with:
           node-version: '24'
           registry-url: https://npm.pkg.github.com
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16
+        with:
+          go-version: "1.27.4"
+          cache: false
       - run: make verify pack
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
@@ -62,7 +66,7 @@ jobs:
           RELEASE_TAG: ${{ inputs.version_tag }}
         run: |
           test "$(gh api "repos/$GITHUB_REPOSITORY/commits/$RELEASE_TAG" --jq .sha)" = "$SOURCE_SHA"
-          python3 scripts/admit-release.py --reviewed-manifest "$REVIEWED_MANIFEST" --tag "$RELEASE_TAG" --proof proof-evidence/evidence/proof/result.json
+          GOWORK=off go run ./cmd/design-system admit-release --reviewed-manifest "$REVIEWED_MANIFEST" --tag "$RELEASE_TAG" --proof proof-evidence/evidence/proof/result.json
       - name: Publish the pinned private npm package
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

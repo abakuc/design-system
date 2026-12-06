@@ -1,0 +1,1276 @@
+{
+  "coverage": [
+    {
+      "kind": "rule",
+      "obligation": "Admit",
+      "rows": [
+        5,
+        7,
+        13,
+        15,
+        21,
+        23,
+        29,
+        31,
+        37,
+        39,
+        45,
+        47,
+        53,
+        55,
+        61,
+        63,
+        125,
+        127
+      ]
+    },
+    {
+      "kind": "effect",
+      "obligation": "Admit.stage",
+      "rows": [
+        5,
+        7,
+        13,
+        15,
+        21,
+        23,
+        29,
+        31,
+        37,
+        39,
+        45,
+        47,
+        53,
+        55,
+        61,
+        63,
+        125,
+        127
+      ]
+    },
+    {
+      "kind": "effect",
+      "obligation": "Admit.current",
+      "rows": [
+        5,
+        7,
+        13,
+        15,
+        21,
+        23,
+        29,
+        31,
+        37,
+        39,
+        45,
+        47,
+        53,
+        55,
+        61,
+        63,
+        125,
+        127
+      ]
+    },
+    {
+      "kind": "effect",
+      "obligation": "Admit.verified",
+      "rows": [
+        5,
+        7,
+        13,
+        15,
+        21,
+        23,
+        29,
+        31,
+        37,
+        39,
+        45,
+        47,
+        53,
+        55,
+        61,
+        63,
+        125,
+        127
+      ]
+    },
+    {
+      "kind": "effect",
+      "obligation": "Admit.reviewed",
+      "rows": [
+        5,
+        7,
+        13,
+        15,
+        21,
+        23,
+        29,
+        31,
+        37,
+        39,
+        45,
+        47,
+        53,
+        55,
+        61,
+        63,
+        125,
+        127
+      ]
+    },
+    {
+      "kind": "guard",
+      "obligation": "Admit.guard.0",
+      "rows": [
+        0,
+        1,
+        2,
+        3,
+        8,
+        9,
+        10,
+        11,
+        16,
+        17,
+        18,
+        19,
+        24,
+        25,
+        26,
+        27,
+        32,
+        33,
+        34,
+        35,
+        40,
+        41,
+        42,
+        43,
+        48,
+        49,
+        50,
+        51,
+        56,
+        57,
+        58,
+        59,
+        120,
+        121,
+        122,
+        123
+      ]
+    },
+    {
+      "kind": "guard",
+      "obligation": "Admit.guard.1",
+      "rows": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20,
+        22,
+        24,
+        26,
+        28,
+        30,
+        32,
+        34,
+        36,
+        38,
+        40,
+        42,
+        44,
+        46,
+        48,
+        50,
+        52,
+        54,
+        56,
+        58,
+        60,
+        62,
+        120,
+        122,
+        124,
+        126
+      ]
+    },
+    {
+      "kind": "invariant",
+      "obligation": "AdmittedCurrent",
+      "rows": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        15
+      ]
+    },
+    {
+      "kind": "invariant",
+      "obligation": "AdmittedVerified",
+      "rows": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        15
+      ]
+    },
+    {
+      "kind": "invariant",
+      "obligation": "AdmittedReviewed",
+      "rows": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        15
+      ]
+    }
+  ],
+  "initial": {
+    "current": "no",
+    "reviewed": "no",
+    "stage": "candidate",
+    "verified": "no"
+  },
+  "initial_index": 0,
+  "inputs": [
+    {
+      "name": "Admit",
+      "values": {
+        "current": "no",
+        "reviewed": "no",
+        "verified": "no"
+      }
+    },
+    {
+      "name": "Admit",
+      "values": {
+        "current": "no",
+        "reviewed": "yes",
+        "verified": "no"
+      }
+    },
+    {
+      "name": "Admit",
+      "values": {
+        "current": "no",
+        "reviewed": "no",
+        "verified": "yes"
+      }
+    },
+    {
+      "name": "Admit",
+      "values": {
+        "current": "no",
+        "reviewed": "yes",
+        "verified": "yes"
+      }
+    },
+    {
+      "name": "Admit",
+      "values": {
+        "current": "yes",
+        "reviewed": "no",
+        "verified": "no"
+      }
+    },
+    {
+      "name": "Admit",
+      "values": {
+        "current": "yes",
+        "reviewed": "yes",
+        "verified": "no"
+      }
+    },
+    {
+      "name": "Admit",
+      "values": {
+        "current": "yes",
+        "reviewed": "no",
+        "verified": "yes"
+      }
+    },
+    {
+      "name": "Admit",
+      "values": {
+        "current": "yes",
+        "reviewed": "yes",
+        "verified": "yes"
+      }
+    }
+  ],
+  "invariants": [
+    "AdmittedCurrent",
+    "AdmittedVerified",
+    "AdmittedReviewed"
+  ],
+  "profile": "abakuc-finite-v1",
+  "semantic_hash": "sha256:e88d3027e5335ba9961e4b6b3b703dea70bd524f59069715467fd2ce1325e854",
+  "source_hash": "sha256:e830080d4c560bd854d9e042c39380250c93a7ef47ffe090385930a3f7ac0a37",
+  "states": [
+    {
+      "current": "no",
+      "reviewed": "no",
+      "stage": "candidate",
+      "verified": "no"
+    },
+    {
+      "current": "no",
+      "reviewed": "yes",
+      "stage": "candidate",
+      "verified": "no"
+    },
+    {
+      "current": "no",
+      "reviewed": "no",
+      "stage": "candidate",
+      "verified": "yes"
+    },
+    {
+      "current": "no",
+      "reviewed": "yes",
+      "stage": "candidate",
+      "verified": "yes"
+    },
+    {
+      "current": "yes",
+      "reviewed": "no",
+      "stage": "candidate",
+      "verified": "no"
+    },
+    {
+      "current": "yes",
+      "reviewed": "yes",
+      "stage": "candidate",
+      "verified": "no"
+    },
+    {
+      "current": "yes",
+      "reviewed": "no",
+      "stage": "candidate",
+      "verified": "yes"
+    },
+    {
+      "current": "yes",
+      "reviewed": "yes",
+      "stage": "candidate",
+      "verified": "yes"
+    },
+    {
+      "current": "no",
+      "reviewed": "no",
+      "stage": "admitted",
+      "verified": "no"
+    },
+    {
+      "current": "no",
+      "reviewed": "yes",
+      "stage": "admitted",
+      "verified": "no"
+    },
+    {
+      "current": "no",
+      "reviewed": "no",
+      "stage": "admitted",
+      "verified": "yes"
+    },
+    {
+      "current": "no",
+      "reviewed": "yes",
+      "stage": "admitted",
+      "verified": "yes"
+    },
+    {
+      "current": "yes",
+      "reviewed": "no",
+      "stage": "admitted",
+      "verified": "no"
+    },
+    {
+      "current": "yes",
+      "reviewed": "yes",
+      "stage": "admitted",
+      "verified": "no"
+    },
+    {
+      "current": "yes",
+      "reviewed": "no",
+      "stage": "admitted",
+      "verified": "yes"
+    },
+    {
+      "current": "yes",
+      "reviewed": "yes",
+      "stage": "admitted",
+      "verified": "yes"
+    }
+  ],
+  "transitions": [
+    {
+      "accepted": false,
+      "event": 0,
+      "next": 0,
+      "state": 0
+    },
+    {
+      "accepted": false,
+      "event": 1,
+      "next": 0,
+      "state": 0
+    },
+    {
+      "accepted": false,
+      "event": 2,
+      "next": 0,
+      "state": 0
+    },
+    {
+      "accepted": false,
+      "event": 3,
+      "next": 0,
+      "state": 0
+    },
+    {
+      "accepted": false,
+      "event": 4,
+      "next": 0,
+      "state": 0
+    },
+    {
+      "accepted": true,
+      "event": 5,
+      "next": 13,
+      "state": 0
+    },
+    {
+      "accepted": false,
+      "event": 6,
+      "next": 0,
+      "state": 0
+    },
+    {
+      "accepted": true,
+      "event": 7,
+      "next": 15,
+      "state": 0
+    },
+    {
+      "accepted": false,
+      "event": 0,
+      "next": 1,
+      "state": 1
+    },
+    {
+      "accepted": false,
+      "event": 1,
+      "next": 1,
+      "state": 1
+    },
+    {
+      "accepted": false,
+      "event": 2,
+      "next": 1,
+      "state": 1
+    },
+    {
+      "accepted": false,
+      "event": 3,
+      "next": 1,
+      "state": 1
+    },
+    {
+      "accepted": false,
+      "event": 4,
+      "next": 1,
+      "state": 1
+    },
+    {
+      "accepted": true,
+      "event": 5,
+      "next": 13,
+      "state": 1
+    },
+    {
+      "accepted": false,
+      "event": 6,
+      "next": 1,
+      "state": 1
+    },
+    {
+      "accepted": true,
+      "event": 7,
+      "next": 15,
+      "state": 1
+    },
+    {
+      "accepted": false,
+      "event": 0,
+      "next": 2,
+      "state": 2
+    },
+    {
+      "accepted": false,
+      "event": 1,
+      "next": 2,
+      "state": 2
+    },
+    {
+      "accepted": false,
+      "event": 2,
+      "next": 2,
+      "state": 2
+    },
+    {
+      "accepted": false,
+      "event": 3,
+      "next": 2,
+      "state": 2
+    },
+    {
+      "accepted": false,
+      "event": 4,
+      "next": 2,
+      "state": 2
+    },
+    {
+      "accepted": true,
+      "event": 5,
+      "next": 13,
+      "state": 2
+    },
+    {
+      "accepted": false,
+      "event": 6,
+      "next": 2,
+      "state": 2
+    },
+    {
+      "accepted": true,
+      "event": 7,
+      "next": 15,
+      "state": 2
+    },
+    {
+      "accepted": false,
+      "event": 0,
+      "next": 3,
+      "state": 3
+    },
+    {
+      "accepted": false,
+      "event": 1,
+      "next": 3,
+      "state": 3
+    },
+    {
+      "accepted": false,
+      "event": 2,
+      "next": 3,
+      "state": 3
+    },
+    {
+      "accepted": false,
+      "event": 3,
+      "next": 3,
+      "state": 3
+    },
+    {
+      "accepted": false,
+      "event": 4,
+      "next": 3,
+      "state": 3
+    },
+    {
+      "accepted": true,
+      "event": 5,
+      "next": 13,
+      "state": 3
+    },
+    {
+      "accepted": false,
+      "event": 6,
+      "next": 3,
+      "state": 3
+    },
+    {
+      "accepted": true,
+      "event": 7,
+      "next": 15,
+      "state": 3
+    },
+    {
+      "accepted": false,
+      "event": 0,
+      "next": 4,
+      "state": 4
+    },
+    {
+      "accepted": false,
+      "event": 1,
+      "next": 4,
+      "state": 4
+    },
+    {
+      "accepted": false,
+      "event": 2,
+      "next": 4,
+      "state": 4
+    },
+    {
+      "accepted": false,
+      "event": 3,
+      "next": 4,
+      "state": 4
+    },
+    {
+      "accepted": false,
+      "event": 4,
+      "next": 4,
+      "state": 4
+    },
+    {
+      "accepted": true,
+      "event": 5,
+      "next": 13,
+      "state": 4
+    },
+    {
+      "accepted": false,
+      "event": 6,
+      "next": 4,
+      "state": 4
+    },
+    {
+      "accepted": true,
+      "event": 7,
+      "next": 15,
+      "state": 4
+    },
+    {
+      "accepted": false,
+      "event": 0,
+      "next": 5,
+      "state": 5
+    },
+    {
+      "accepted": false,
+      "event": 1,
+      "next": 5,
+      "state": 5
+    },
+    {
+      "accepted": false,
+      "event": 2,
+      "next": 5,
+      "state": 5
+    },
+    {
+      "accepted": false,
+      "event": 3,
+      "next": 5,
+      "state": 5
+    },
+    {
+      "accepted": false,
+      "event": 4,
+      "next": 5,
+      "state": 5
+    },
+    {
+      "accepted": true,
+      "event": 5,
+      "next": 13,
+      "state": 5
+    },
+    {
+      "accepted": false,
+      "event": 6,
+      "next": 5,
+      "state": 5
+    },
+    {
+      "accepted": true,
+      "event": 7,
+      "next": 15,
+      "state": 5
+    },
+    {
+      "accepted": false,
+      "event": 0,
+      "next": 6,
+      "state": 6
+    },
+    {
+      "accepted": false,
+      "event": 1,
+      "next": 6,
+      "state": 6
+    },
+    {
+      "accepted": false,
+      "event": 2,
+      "next": 6,
+      "state": 6
+    },
+    {
+      "accepted": false,
+      "event": 3,
+      "next": 6,
+      "state": 6
+    },
+    {
+      "accepted": false,
+      "event": 4,
+      "next": 6,
+      "state": 6
+    },
+    {
+      "accepted": true,
+      "event": 5,
+      "next": 13,
+      "state": 6
+    },
+    {
+      "accepted": false,
+      "event": 6,
+      "next": 6,
+      "state": 6
+    },
+    {
+      "accepted": true,
+      "event": 7,
+      "next": 15,
+      "state": 6
+    },
+    {
+      "accepted": false,
+      "event": 0,
+      "next": 7,
+      "state": 7
+    },
+    {
+      "accepted": false,
+      "event": 1,
+      "next": 7,
+      "state": 7
+    },
+    {
+      "accepted": false,
+      "event": 2,
+      "next": 7,
+      "state": 7
+    },
+    {
+      "accepted": false,
+      "event": 3,
+      "next": 7,
+      "state": 7
+    },
+    {
+      "accepted": false,
+      "event": 4,
+      "next": 7,
+      "state": 7
+    },
+    {
+      "accepted": true,
+      "event": 5,
+      "next": 13,
+      "state": 7
+    },
+    {
+      "accepted": false,
+      "event": 6,
+      "next": 7,
+      "state": 7
+    },
+    {
+      "accepted": true,
+      "event": 7,
+      "next": 15,
+      "state": 7
+    },
+    {
+      "accepted": false,
+      "event": 0,
+      "next": 8,
+      "state": 8
+    },
+    {
+      "accepted": false,
+      "event": 1,
+      "next": 8,
+      "state": 8
+    },
+    {
+      "accepted": false,
+      "event": 2,
+      "next": 8,
+      "state": 8
+    },
+    {
+      "accepted": false,
+      "event": 3,
+      "next": 8,
+      "state": 8
+    },
+    {
+      "accepted": false,
+      "event": 4,
+      "next": 8,
+      "state": 8
+    },
+    {
+      "accepted": true,
+      "event": 5,
+      "next": 13,
+      "state": 8
+    },
+    {
+      "accepted": false,
+      "event": 6,
+      "next": 8,
+      "state": 8
+    },
+    {
+      "accepted": true,
+      "event": 7,
+      "next": 15,
+      "state": 8
+    },
+    {
+      "accepted": false,
+      "event": 0,
+      "next": 9,
+      "state": 9
+    },
+    {
+      "accepted": false,
+      "event": 1,
+      "next": 9,
+      "state": 9
+    },
+    {
+      "accepted": false,
+      "event": 2,
+      "next": 9,
+      "state": 9
+    },
+    {
+      "accepted": false,
+      "event": 3,
+      "next": 9,
+      "state": 9
+    },
+    {
+      "accepted": false,
+      "event": 4,
+      "next": 9,
+      "state": 9
+    },
+    {
+      "accepted": true,
+      "event": 5,
+      "next": 13,
+      "state": 9
+    },
+    {
+      "accepted": false,
+      "event": 6,
+      "next": 9,
+      "state": 9
+    },
+    {
+      "accepted": true,
+      "event": 7,
+      "next": 15,
+      "state": 9
+    },
+    {
+      "accepted": false,
+      "event": 0,
+      "next": 10,
+      "state": 10
+    },
+    {
+      "accepted": false,
+      "event": 1,
+      "next": 10,
+      "state": 10
+    },
+    {
+      "accepted": false,
+      "event": 2,
+      "next": 10,
+      "state": 10
+    },
+    {
+      "accepted": false,
+      "event": 3,
+      "next": 10,
+      "state": 10
+    },
+    {
+      "accepted": false,
+      "event": 4,
+      "next": 10,
+      "state": 10
+    },
+    {
+      "accepted": true,
+      "event": 5,
+      "next": 13,
+      "state": 10
+    },
+    {
+      "accepted": false,
+      "event": 6,
+      "next": 10,
+      "state": 10
+    },
+    {
+      "accepted": true,
+      "event": 7,
+      "next": 15,
+      "state": 10
+    },
+    {
+      "accepted": false,
+      "event": 0,
+      "next": 11,
+      "state": 11
+    },
+    {
+      "accepted": false,
+      "event": 1,
+      "next": 11,
+      "state": 11
+    },
+    {
+      "accepted": false,
+      "event": 2,
+      "next": 11,
+      "state": 11
+    },
+    {
+      "accepted": false,
+      "event": 3,
+      "next": 11,
+      "state": 11
+    },
+    {
+      "accepted": false,
+      "event": 4,
+      "next": 11,
+      "state": 11
+    },
+    {
+      "accepted": true,
+      "event": 5,
+      "next": 13,
+      "state": 11
+    },
+    {
+      "accepted": false,
+      "event": 6,
+      "next": 11,
+      "state": 11
+    },
+    {
+      "accepted": true,
+      "event": 7,
+      "next": 15,
+      "state": 11
+    },
+    {
+      "accepted": false,
+      "event": 0,
+      "next": 12,
+      "state": 12
+    },
+    {
+      "accepted": false,
+      "event": 1,
+      "next": 12,
+      "state": 12
+    },
+    {
+      "accepted": false,
+      "event": 2,
+      "next": 12,
+      "state": 12
+    },
+    {
+      "accepted": false,
+      "event": 3,
+      "next": 12,
+      "state": 12
+    },
+    {
+      "accepted": false,
+      "event": 4,
+      "next": 12,
+      "state": 12
+    },
+    {
+      "accepted": true,
+      "event": 5,
+      "next": 13,
+      "state": 12
+    },
+    {
+      "accepted": false,
+      "event": 6,
+      "next": 12,
+      "state": 12
+    },
+    {
+      "accepted": true,
+      "event": 7,
+      "next": 15,
+      "state": 12
+    },
+    {
+      "accepted": false,
+      "event": 0,
+      "next": 13,
+      "state": 13
+    },
+    {
+      "accepted": false,
+      "event": 1,
+      "next": 13,
+      "state": 13
+    },
+    {
+      "accepted": false,
+      "event": 2,
+      "next": 13,
+      "state": 13
+    },
+    {
+      "accepted": false,
+      "event": 3,
+      "next": 13,
+      "state": 13
+    },
+    {
+      "accepted": false,
+      "event": 4,
+      "next": 13,
+      "state": 13
+    },
+    {
+      "accepted": true,
+      "event": 5,
+      "next": 13,
+      "state": 13
+    },
+    {
+      "accepted": false,
+      "event": 6,
+      "next": 13,
+      "state": 13
+    },
+    {
+      "accepted": true,
+      "event": 7,
+      "next": 15,
+      "state": 13
+    },
+    {
+      "accepted": false,
+      "event": 0,
+      "next": 14,
+      "state": 14
+    },
+    {
+      "accepted": false,
+      "event": 1,
+      "next": 14,
+      "state": 14
+    },
+    {
+      "accepted": false,
+      "event": 2,
+      "next": 14,
+      "state": 14
+    },
+    {
+      "accepted": false,
+      "event": 3,
+      "next": 14,
+      "state": 14
+    },
+    {
+      "accepted": false,
+      "event": 4,
+      "next": 14,
+      "state": 14
+    },
+    {
+      "accepted": true,
+      "event": 5,
+      "next": 13,
+      "state": 14
+    },
+    {
+      "accepted": false,
+      "event": 6,
+      "next": 14,
+      "state": 14
+    },
+    {
+      "accepted": true,
+      "event": 7,
+      "next": 15,
+      "state": 14
+    },
+    {
+      "accepted": false,
+      "event": 0,
+      "next": 15,
+      "state": 15
+    },
+    {
+      "accepted": false,
+      "event": 1,
+      "next": 15,
+      "state": 15
+    },
+    {
+      "accepted": false,
+      "event": 2,
+      "next": 15,
+      "state": 15
+    },
+    {
+      "accepted": false,
+      "event": 3,
+      "next": 15,
+      "state": 15
+    },
+    {
+      "accepted": false,
+      "event": 4,
+      "next": 15,
+      "state": 15
+    },
+    {
+      "accepted": true,
+      "event": 5,
+      "next": 13,
+      "state": 15
+    },
+    {
+      "accepted": false,
+      "event": 6,
+      "next": 15,
+      "state": 15
+    },
+    {
+      "accepted": true,
+      "event": 7,
+      "next": 15,
+      "state": 15
+    }
+  ],
+  "truth": [
+    [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      true,
+      true,
+      false,
+      false,
+      true,
+      true
+    ],
+    [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false,
+      true,
+      false,
+      true,
+      false,
+      true,
+      false,
+      true
+    ]
+  ],
+  "valid": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    true
+  ]
+}

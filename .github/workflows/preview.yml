@@ -40,6 +40,10 @@ jobs:
         with:
           node-version: '24'
           cache: npm
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16
+        with:
+          go-version: "1.27.4"
+          cache: false
       - run: npm ci --ignore-scripts
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
@@ -53,4 +57,4 @@ jobs:
           node scripts/check-pages-project.mjs
           npx --no-install wrangler pages deploy preview-dist --project-name abakuc-design-system --branch main --commit-hash "$GITHUB_SHA"
       - name: Verify public bytes and security headers
-        run: python3 scripts/check-live.py https://design.abakuc.com https://abakuc-design-system.pages.dev
+        run: GOWORK=off go run ./cmd/design-system check-live https://design.abakuc.com https://abakuc-design-system.pages.dev

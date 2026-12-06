@@ -7,7 +7,12 @@ Colours/themes, spacing/geometry, primitives and agent enforcement are future re
 
 ## Build and verify
 
-Python 3.12+ is sufficient for offline source checks, generation, builds and packaging.
+Go 1.27 (standard library only) runs the offline source checks, generation, builds,
+packaging and release checks: `go run ./cmd/design-system <command>`, where the command
+is build, build-preview, verify-fonts, generate-tokens, pack, check-package, check-live or
+admit-release. Each replaces the Python script of the same name, which stays in scripts/
+as the fallback (`make DESIGN_SYSTEM_RUNTIME=python ...`) until it is retired;
+`make compare` runs both on the frozen corpus in comparison/design-system-build.
 Font transformation is an explicit update operation using its separately pinned tools.
 
 ```sh
@@ -56,8 +61,9 @@ Cloudflare Pages at https://design.abakuc.com. Infrastructure resources belong t
 The repository and GitHub package remain private. See docs/HOSTING.md.
 
 The Allium models express bounded role selection and release admission only. They
-are checked against the Python reducer; a protected ARM64 BendTT proof is separate
-from enumeration and from browser evidence. `proofs/README.md` records prerequisites.
+are checked against the Python reducer by proofs/check.py and against the Go reducer
+(internal/designsystem/policy.go) by `go test` on the same compiled transitions; a
+protected ARM64 BendTT proof is separate from enumeration and from browser evidence. `proofs/README.md` records prerequisites.
 Release is manual, version/tag bound and requires an exact reviewed manifest digest
 plus passing verification/proof jobs. Never infer approval from a tag or a label.
 The bootstrap review basis is self-reviewed automation, not independent approval.
