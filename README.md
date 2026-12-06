@@ -10,9 +10,9 @@ Colours/themes, spacing/geometry, primitives and agent enforcement are future re
 Go 1.27 (standard library only) runs the offline source checks, generation, builds,
 packaging and release checks: `go run ./cmd/design-system <command>`, where the command
 is build, build-preview, verify-fonts, generate-tokens, pack, check-package, check-live or
-admit-release. Each replaces the Python script of the same name, which stays in scripts/
-as the fallback (`make DESIGN_SYSTEM_RUNTIME=python ...`) until it is retired;
-`make compare` runs both on the frozen corpus in comparison/design-system-build.
+admit-release. It replaced the Python scripts of the same names, retired under the
+runtime ownership law after an exact comparison (comparison/design-system-build/record.json,
+reproducible at commit 57cb06ab with `make compare`).
 Font transformation is an explicit update operation using its separately pinned tools.
 
 ```sh
