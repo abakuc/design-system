@@ -27,6 +27,7 @@
   "container_python": ["python3", "-B", "/design-system/proofs/check.py"],
   "container_go": ["/design-system/bin/linux-arm64/proof-check"],
   "normalisations": [
+    "<dir>/.bend/check.json is Bend's update-check file and carries the wall-clock time \"t\" (as docs-proof-evaluator's comparison normalises it): \"t\" is replaced by 0 and the rest of the file is compared; the sha256 recorded for such a file in result.json artifacts is replaced by a placeholder.",
     "checker_sha256 (stdout and result.json) is checked to be each implementation's own digest -- sha256 of proofs/check.py for Python, the candidate-digest construction over go.mod and the non-test Go files of cmd/proof-check and the module packages it imports for Go -- and then masked. This is the one intended output difference.",
     "A Python traceback is compared by its final line; the Go commands print only that line.",
     "argparse errors are compared by their 'error:' line with the program name (check.py / proof-check, run.py / proof-run) removed; --help is compared from its options section.",

@@ -274,6 +274,19 @@ func normaliseHelp(s, prog string) string {
 
 // digestMask replaces the checker/evaluator digest field with a marker once it
 // is confirmed to be the implementation's own expected value.
+// Bend writes <dir>/.bend/check.json, its update-check file, with the wall-clock
+// time "t" (as docs-proof-evaluator's comparison normalises it): "t" is replaced
+// by 0, and a digest recorded for such a file (result.json artifacts) by a
+// placeholder.
+var (
+	bendTimeRe   = regexp.MustCompile(`("t":\s*)\d+`)
+	bendDigestRe = regexp.MustCompile(`("[^"]*\.bend/check\.json":\s*")sha256:[0-9a-f]{64}(")`)
+)
+
+func bendCheckMask(text string) string {
+	return bendDigestRe.ReplaceAllString(text, `${1}sha256:<bend-check-time>${2}`)
+}
+
 func digestMask(text, field, expected string) (string, string) {
 	re := regexp.MustCompile(`("` + regexp.QuoteMeta(field) + `": ")(sha256:[0-9a-f]{64})(")`)
 	problem := ""
@@ -437,10 +450,9 @@ func (r *runner) normalise(c Case, impl string, o Observation) (Observation, err
 	var expected string
 	repoDir := filepath.Join(r.scratch, "repo")
 	if impl == "python" {
-		expected = shaFile(filepath.Join(repoDir, prog.Python))
-		if c.Program == "check" {
-			expected = shaFile(filepath.Join(repoDir, r.corpus.Programs["check"].Python))
-		}
+		// Every program's recorded digest is the checker's (run.py starts check.py
+		// in the container).
+		expected = shaFile(filepath.Join(repoDir, r.corpus.Programs["check"].Python))
 	} else {
 		expected = goDigest(filepath.Join(repoDir, r.corpus.GoModule), r.corpus.GoDigestPackages, r.corpus.GoModule)
 	}
@@ -450,10 +462,15 @@ func (r *runner) normalise(c Case, impl string, o Observation) (Observation, err
 	if p != "" {
 		problems = append(problems, "stdout "+p)
 	}
+	o.Stdout = bendCheckMask(o.Stdout)
 	for k, v := range o.Files {
 		o.Files[k], p = digestMask(v, r.corpus.DigestField, expected)
 		if p != "" {
 			problems = append(problems, k+" "+p)
+		}
+		o.Files[k] = bendCheckMask(o.Files[k])
+		if strings.HasSuffix(k, "/.bend/check.json") || k == ".bend/check.json" {
+			o.Files[k] = bendTimeRe.ReplaceAllString(o.Files[k], `${1}0`)
 		}
 	}
 	for i, call := range o.Docker {
