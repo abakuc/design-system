@@ -2,6 +2,7 @@ dist/
 preview-dist/
 artifacts/
 evidence/
+bin/
 node_modules/
 test-results/
 __pycache__/
