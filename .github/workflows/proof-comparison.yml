@@ -1,0 +1,61 @@
+name: Proof consumer comparison
+# The GitHub linux-arm64 lane of comparison/design-system-proofs: the legacy Python
+# proof consumer (proofs/check.py, proofs/run.py, scripts/policy.py) and its Go
+# replacement (cmd/proof-check, cmd/proof-run) on the frozen corpus, with the pinned
+# BendTT kernel and a real container. The x64 lane runs locally (see record.json).
+on:
+  pull_request:
+    paths:
+      - "cmd/proof-check/**"
+      - "cmd/proof-run/**"
+      - "internal/**"
+      - "proofs/**"
+      - "scripts/policy.py"
+      - "specs/**"
+      - "comparison/design-system-proofs/**"
+      - ".github/workflows/proof-comparison.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: workspace/design-system
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: abakuc/docs
+          ref: 88aec71119d571b53ca9959a2706b5e4eaeb5b11
+          path: workspace/docs
+          ssh-key: ${{ secrets.DEPLOY_KEY_DOCS }}
+          persist-credentials: false
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16
+        with:
+          go-version: "1.27.4"
+          cache: false
+      - name: Prepare pinned tools and reproduce kernel
+        run: |
+          docker pull python:3.12-slim@sha256:a6e34c598f2467ed0e9a8d349809fcd8b5c603269512df273a0bb1784edc11b1
+          GOWORK=off GOPROXY=off CGO_ENABLED=0 go -C workspace/docs/proofs/go build -trimpath -o "$RUNNER_TEMP/proofgate/proofgate" ./cmd/proofgate
+          "$RUNNER_TEMP/proofgate/proofgate" --evaluator workspace/docs/proofs prepare --platform linux-arm64 --destination tools-arm64 --cache tool-cache
+          "$RUNNER_TEMP/proofgate/proofgate" --evaluator workspace/docs/proofs prepare --platform linux-x64 --destination tools-x64 --cache tool-cache
+          python3 workspace/docs/ci/build-kernel.py --tools tools-arm64 --work kernel-build --output kernel
+      - name: Compare Python and Go on the corpus (lanes any, arm64, docker)
+        working-directory: workspace/design-system/comparison/design-system-proofs/harness
+        env:
+          GOWORK: "off"
+        run: >-
+          go run . --repo ../../.. --docs ../../../../docs --python python3
+          --tools-x64 "$GITHUB_WORKSPACE/tools-x64" --tools-arm64 "$GITHUB_WORKSPACE/tools-arm64"
+          --kernel "$GITHUB_WORKSPACE/kernel/bendtt" --lanes any,arm64,docker
+          --work "$RUNNER_TEMP/comparison" --record "$GITHUB_WORKSPACE/record-arm64.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: design-system-proofs-comparison-${{ github.run_id }}
+          path: record-arm64.json
+          if-no-files-found: ignore

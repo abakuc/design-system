@@ -1,0 +1,465 @@
+{
+  "candidate_computed_at": "1481fe23a0800c931d68f237ee799e33bb358e2e",
+  "candidate_digest": "sha256:2cdea2d1b0fb51adf2930647349b94d3fff8d34cfe2e54e367e84d8e702fba3f",
+  "candidate_files": [
+    "cmd/proof-check/main.go",
+    "cmd/proof-run/main.go",
+    "go.mod",
+    "internal/designsystem/admit.go",
+    "internal/designsystem/policy.go",
+    "internal/proofgate/args.go",
+    "internal/proofgate/proofgate.go",
+    "internal/proofgate/proofgate_test.go",
+    "internal/proofgate/run.go",
+    "internal/pyerr/pyerr.go",
+    "internal/pyjson/pyjson.go"
+  ],
+  "case_ids": [
+    "no-models",
+    "manifest-not-json",
+    "model-input-mismatch",
+    "output-exists",
+    "docs-python-pin-mismatch",
+    "docs-go-pin-mismatch",
+    "docs-lock-pin-mismatch",
+    "docs-file-missing",
+    "docs-missing",
+    "contracts-pin-mismatch",
+    "dependencies-lock-missing",
+    "tools-missing",
+    "tools-wrong-platform",
+    "kernel-required",
+    "kernel-not-a-file",
+    "kernel-digest-mismatch",
+    "args-none",
+    "args-missing-output",
+    "args-missing-value",
+    "args-unknown",
+    "args-switch-value",
+    "args-help",
+    "proof-real",
+    "proof-implementation-differs",
+    "run-container-real",
+    "run-fake-docker-ok",
+    "run-fake-docker-fails",
+    "run-relative-paths",
+    "run-output-exists",
+    "run-docs-missing",
+    "run-args-missing-kernel",
+    "run-args-unknown",
+    "run-help"
+  ],
+  "cases": [
+    {
+      "id": "no-models",
+      "lane": "any",
+      "program": "check",
+      "exit": 0,
+      "matched": true
+    },
+    {
+      "id": "manifest-not-json",
+      "lane": "any",
+      "program": "check",
+      "exit": 1,
+      "matched": true
+    },
+    {
+      "id": "model-input-mismatch",
+      "lane": "any",
+      "program": "check",
+      "exit": 1,
+      "matched": true
+    },
+    {
+      "id": "output-exists",
+      "lane": "any",
+      "program": "check",
+      "exit": 1,
+      "matched": true
+    },
+    {
+      "id": "docs-python-pin-mismatch",
+      "lane": "any",
+      "program": "check",
+      "exit": 1,
+      "matched": true
+    },
+    {
+      "id": "docs-go-pin-mismatch",
+      "lane": "any",
+      "program": "check",
+      "exit": 1,
+      "matched": true
+    },
+    {
+      "id": "docs-lock-pin-mismatch",
+      "lane": "any",
+      "program": "check",
+      "exit": 1,
+      "matched": true
+    },
+    {
+      "id": "docs-file-missing",
+      "lane": "any",
+      "program": "check",
+      "exit": 1,
+      "matched": true
+    },
+    {
+      "id": "docs-missing",
+      "lane": "any",
+      "program": "check",
+      "exit": 1,
+      "matched": true
+    },
+    {
+      "id": "contracts-pin-mismatch",
+      "lane": "any",
+      "program": "check",
+      "exit": 1,
+      "matched": true
+    },
+    {
+      "id": "dependencies-lock-missing",
+      "lane": "any",
+      "program": "check",
+      "exit": 1,
+      "matched": true
+    },
+    {
+      "id": "tools-missing",
+      "lane": "any",
+      "program": "check",
+      "exit": 1,
+      "matched": true
+    },
+    {
+      "id": "tools-wrong-platform",
+      "lane": "any",
+      "program": "check",
+      "exit": 1,
+      "matched": true
+    },
+    {
+      "id": "kernel-required",
+      "lane": "any",
+      "program": "check",
+      "exit": 1,
+      "matched": true
+    },
+    {
+      "id": "kernel-not-a-file",
+      "lane": "any",
+      "program": "check",
+      "exit": 1,
+      "matched": true
+    },
+    {
+      "id": "kernel-digest-mismatch",
+      "lane": "any",
+      "program": "check",
+      "exit": 1,
+      "matched": true
+    },
+    {
+      "id": "args-none",
+      "lane": "any",
+      "program": "check",
+      "exit": 2,
+      "matched": true
+    },
+    {
+      "id": "args-missing-output",
+      "lane": "any",
+      "program": "check",
+      "exit": 2,
+      "matched": true
+    },
+    {
+      "id": "args-missing-value",
+      "lane": "any",
+      "program": "check",
+      "exit": 2,
+      "matched": true
+    },
+    {
+      "id": "args-unknown",
+      "lane": "any",
+      "program": "check",
+      "exit": 2,
+      "matched": true
+    },
+    {
+      "id": "args-switch-value",
+      "lane": "any",
+      "program": "check",
+      "exit": 2,
+      "matched": true
+    },
+    {
+      "id": "args-help",
+      "lane": "any",
+      "program": "check",
+      "exit": 0,
+      "matched": true
+    },
+    {
+      "id": "proof-real",
+      "lane": "arm64",
+      "program": "check",
+      "exit": 0,
+      "matched": true
+    },
+    {
+      "id": "proof-implementation-differs",
+      "lane": "arm64",
+      "program": "check",
+      "exit": 1,
+      "matched": true
+    },
+    {
+      "id": "run-container-real",
+      "lane": "docker",
+      "program": "run",
+      "exit": 0,
+      "matched": true
+    },
+    {
+      "id": "run-fake-docker-ok",
+      "lane": "any",
+      "program": "run",
+      "exit": 0,
+      "matched": true
+    },
+    {
+      "id": "run-fake-docker-fails",
+      "lane": "any",
+      "program": "run",
+      "exit": 1,
+      "matched": true
+    },
+    {
+      "id": "run-relative-paths",
+      "lane": "any",
+      "program": "run",
+      "exit": 0,
+      "matched": true
+    },
+    {
+      "id": "run-output-exists",
+      "lane": "any",
+      "program": "run",
+      "exit": 1,
+      "matched": true
+    },
+    {
+      "id": "run-docs-missing",
+      "lane": "any",
+      "program": "run",
+      "exit": 1,
+      "matched": true
+    },
+    {
+      "id": "run-args-missing-kernel",
+      "lane": "any",
+      "program": "run",
+      "exit": 2,
+      "matched": true
+    },
+    {
+      "id": "run-args-unknown",
+      "lane": "any",
+      "program": "run",
+      "exit": 2,
+      "matched": true
+    },
+    {
+      "id": "run-help",
+      "lane": "any",
+      "program": "run",
+      "exit": 0,
+      "matched": true
+    }
+  ],
+  "cases_skipped_other_lane": [
+    "conformance-real",
+    "conformance-relative-output",
+    "conformance-abbreviated-flags",
+    "conformance-kernel-ignored",
+    "implementation-differs",
+    "design-system-reducer-differs",
+    "unknown-policy-event",
+    "negative-control-survived",
+    "ambiguous-negative-control",
+    "absent-negative-control",
+    "mutations-key-missing",
+    "initial-input-mismatch"
+  ],
+  "component": "design-system-proofs",
+  "corpus_digest": "sha256:09c498da22d2867e8068853053c653ed894744822eacb544a57e3caaf99ca22e",
+  "corpus_files": [
+    "comparison/design-system-proofs/corpus/cases.json"
+  ],
+  "differed": 0,
+  "differences": [],
+  "docs": "88aec71119d571b53ca9959a2706b5e4eaeb5b11",
+  "lanes": [
+    "any",
+    "arm64",
+    "docker"
+  ],
+  "matched": 33,
+  "negative_controls": [
+    {
+      "id": "reducer-family",
+      "kind": "candidate",
+      "change": "internal/designsystem/policy.go: \"machine\": \"mono\" -\u003e \"machine\": \"text\"",
+      "cases": [
+        "conformance-real",
+        "proof-real"
+      ],
+      "caught": true,
+      "differences_found": 95
+    },
+    {
+      "id": "skip-last-negative-control",
+      "kind": "candidate",
+      "change": "cmd/proof-check/main.go: for m, mutation := range mutations { -\u003e for m, mutation := range mutations[:len(mutations)-1] {",
+      "cases": [
+        "conformance-real",
+        "proof-real"
+      ],
+      "caught": true,
+      "differences_found": 28
+    },
+    {
+      "id": "evidence-key-order",
+      "kind": "candidate",
+      "change": "cmd/proof-check/main.go: evidence.Set(\"rows\", pyjson.Int(int64(len(ir.Transitions))))\n -\u003e ",
+      "cases": [
+        "conformance-real",
+        "proof-real"
+      ],
+      "caught": true,
+      "differences_found": 2
+    },
+    {
+      "id": "error-text",
+      "kind": "candidate",
+      "change": "cmd/proof-check/main.go: \"model input mismatch\" -\u003e \"model inputs mismatch\"",
+      "cases": [
+        "model-input-mismatch"
+      ],
+      "caught": true,
+      "differences_found": 1
+    },
+    {
+      "id": "kernel-digest-unchecked",
+      "kind": "candidate",
+      "change": "cmd/proof-check/main.go: if !pyjson.Equal(sha(kernel), expected) { -\u003e if false \u0026\u0026 !pyjson.Equal(sha(kernel), expected) {",
+      "cases": [
+        "kernel-digest-mismatch"
+      ],
+      "caught": true,
+      "differences_found": 16
+    },
+    {
+      "id": "lifecycle-pin-unchecked",
+      "kind": "candidate",
+      "change": "cmd/proof-check/main.go: pyerr.Raise(\"ValueError\", \"shared lifecycle pin mismatch: \"+name) -\u003e _ = name",
+      "cases": [
+        "contracts-pin-mismatch"
+      ],
+      "caught": true,
+      "differences_found": 6
+    },
+    {
+      "id": "negative-control-markers-dropped",
+      "kind": "candidate",
+      "change": "internal/proofgate/proofgate.go: args = append(args, \"--reject\", marker) -\u003e _ = marker",
+      "cases": [
+        "proof-real"
+      ],
+      "caught": true,
+      "differences_found": 79
+    },
+    {
+      "id": "network-enabled",
+      "kind": "candidate",
+      "change": "internal/proofgate/run.go: \"--network\", \"none\", -\u003e \"--network\", \"bridge\",",
+      "cases": [
+        "run-fake-docker-ok"
+      ],
+      "caught": true,
+      "differences_found": 1
+    },
+    {
+      "id": "writable-root",
+      "kind": "candidate",
+      "change": "internal/proofgate/run.go: \",dst=/\" + mount + \",readonly\" -\u003e \",dst=/\" + mount",
+      "cases": [
+        "run-fake-docker-ok"
+      ],
+      "caught": true,
+      "differences_found": 1
+    },
+    {
+      "id": "channel-stderr",
+      "kind": "channel",
+      "change": "observed Go stderr tampered",
+      "cases": [
+        "model-input-mismatch"
+      ],
+      "caught": true,
+      "differences_found": 1
+    },
+    {
+      "id": "channel-exit",
+      "kind": "channel",
+      "change": "observed Go exit tampered",
+      "cases": [
+        "output-exists"
+      ],
+      "caught": true,
+      "differences_found": 1
+    },
+    {
+      "id": "channel-docker",
+      "kind": "channel",
+      "change": "observed Go docker tampered",
+      "cases": [
+        "run-fake-docker-ok"
+      ],
+      "caught": true,
+      "differences_found": 1
+    }
+  ],
+  "negative_controls_caught": "12/12",
+  "normalisations": [
+    "\u003cdir\u003e/.bend/check.json is Bend's update-check file and carries the wall-clock time \"t\" (as docs-proof-evaluator's comparison normalises it): \"t\" is replaced by 0 and the rest of the file is compared; the sha256 recorded for such a file in result.json artifacts is replaced by a placeholder.",
+    "checker_sha256 (stdout and result.json) is checked to be each implementation's own digest -- sha256 of proofs/check.py for Python, the candidate-digest construction over go.mod and the non-test Go files of cmd/proof-check and the module packages it imports for Go -- and then masked. This is the one intended output difference.",
+    "A Python traceback is compared by its final line; the Go commands print only that line.",
+    "argparse errors are compared by their 'error:' line with the program name (check.py / proof-check, run.py / proof-run) removed; --help is compared from its options section.",
+    "Docker invocations: the random container name (uuid4 hex) is masked, and the container command (python3 -B /design-system/proofs/check.py vs /design-system/bin/linux-arm64/proof-check) is replaced by \u003cchecker\u003e; everything else (bounds, mounts, image, arguments, docker rm) is compared. A CalledProcessError is compared by class and exit status, because its message quotes that command list.",
+    "The Go run command also builds bin/linux-arm64/proof-check and bin/linux-arm64/proofgate inside the repository before starting the container; files outside the evidence directory are not compared."
+  ],
+  "outside_domain": [
+    "The Bend kernel verdicts themselves (gate.proof, gate.compile_case): the Go commands call proofgate, whose equality with the docs Python is docs-proof-evaluator's comparison (docs#153).",
+    "A docker daemon that fails after starting the container, a 900 s container timeout and SIGINT handling; fake docker covers exit status and argv only.",
+    "Policy inputs whose IR values are not strings (the models are all enums) and dict-level differences in Python's step beyond the two models.",
+    "JSON documents that are valid for one decoder and not the other (duplicate keys, NaN, lone surrogates) in the manifest and locks.",
+    "Combined short flags and argparse --help text beyond the options section."
+  ],
+  "python_files": [
+    "proofs/check.py",
+    "proofs/run.py",
+    "scripts/policy.py"
+  ],
+  "python_ref": "1481fe23a0800c931d68f237ee799e33bb358e2e",
+  "tools": {
+    "go": "go1.27.4",
+    "host": "linux/arm64",
+    "python": "Python 3.12.3 (python3)"
+  }
+}

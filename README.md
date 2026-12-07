@@ -61,9 +61,10 @@ Cloudflare Pages at https://design.abakuc.com. Infrastructure resources belong t
 The repository and GitHub package remain private. See docs/HOSTING.md.
 
 The Allium models express bounded role selection and release admission only. They
-are checked against the Python reducer by proofs/check.py and against the Go reducer
-(internal/designsystem/policy.go) by `go test` on the same compiled transitions; a
-protected ARM64 BendTT proof is separate from enumeration and from browser evidence. `proofs/README.md` records prerequisites.
+are checked against the Go reducer (internal/designsystem/policy.go) by the proof
+checker `cmd/proof-check` (which replaced proofs/check.py and its Python reducer
+scripts/policy.py) and by `go test` on the same compiled transitions; a protected
+ARM64 BendTT proof is separate from enumeration and from browser evidence. `proofs/README.md` records prerequisites.
 Release is manual, version/tag bound and requires an exact reviewed manifest digest
 plus passing verification/proof jobs. Never infer approval from a tag or a label.
 The bootstrap review basis is self-reviewed automation, not independent approval.
