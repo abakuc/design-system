@@ -34,7 +34,7 @@ conformance; it is NOT a BendTT proof. `make proof` requires the pinned ARM64 to
 Lean-built kernel; `cmd/proof-run` builds the checker and proofgate for linux/arm64 and
 runs the checker in the bounded, network-disabled container, as CI does. Missing
 tools/kernel block the proof and release. Prepare them with the docs `proofgate prepare`
-and ci/build-kernel.py, following the docs README. The result's `checker_sha256` is the
+and `docsnative build-kernel` (docs `ci/go-native`), following the docs README. The result's `checker_sha256` is the
 digest of every source file the checker is built from (internal/proofgate.CheckerDigest),
 which admit-release requires; proofs/check.py recorded the digest of itself.
 The release workflow requires both model proofs, negative controls and implementation
