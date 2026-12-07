@@ -1,6 +1,6 @@
 {
   "repository": "https://github.com/abakuc/docs",
-  "commit": "574e2b7b8ec3ac1bba174562ae91c2600e59c0c0",
+  "commit": "88aec71119d571b53ca9959a2706b5e4eaeb5b11",
   "files": {
     "proofs/go/cmd/proofgate/main.go": "sha256:38bec29b1543771d3c39e2cb74306f2107f28f23f09ee029aa13cd9232aa1ed4",
     "proofs/go/go.mod": "sha256:1d6c67ce1ea2607d6ce17a2a02a7d6a05567bee17c3a4217a507960f8ea79d56",

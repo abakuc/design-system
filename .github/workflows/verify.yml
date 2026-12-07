@@ -63,7 +63,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: abakuc/docs
-          ref: 574e2b7b8ec3ac1bba174562ae91c2600e59c0c0
+          ref: 88aec71119d571b53ca9959a2706b5e4eaeb5b11
           path: workspace/docs
           ssh-key: ${{ secrets.DEPLOY_KEY_DOCS }}
           persist-credentials: false

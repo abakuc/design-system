@@ -55,6 +55,9 @@ type Program struct {
 	Go     string `json:"go"`
 	Prog   string `json:"prog"`
 	GoProg string `json:"go_prog"`
+	// Bin is where the Go binary is placed, relative to the repository ("{host}" is
+	// <goos>-<goarch>); default <go_module>/bin/{host}/<go_prog>.
+	Bin string `json:"bin,omitempty"`
 }
 
 type Control struct {
@@ -361,6 +364,9 @@ func (r *runner) observe(c Case, impl string, candidateEdit *Control) (Observati
 		cmdArgv = append([]string{*python, filepath.Join(repoDir, prog.Python)}, argv...)
 	} else {
 		bin := filepath.Join(module, hostDir(), prog.GoProg)
+		if prog.Bin != "" {
+			bin = filepath.Join(repoDir, strings.ReplaceAll(prog.Bin, "{host}", strings.TrimPrefix(hostDir(), "bin/")))
+		}
 		if goEdited(c, candidateEdit) {
 			if err := build(module, prog.Go, bin); err != nil {
 				return Observation{}, err
@@ -369,7 +375,7 @@ func (r *runner) observe(c Case, impl string, candidateEdit *Control) (Observati
 			copyTree(r.built[c.Program], bin)
 		}
 		if c.Program == "check" {
-			copyTree(r.built["proofgate"], filepath.Join(module, hostDir(), "proofgate"))
+			copyTree(r.built["proofgate"], filepath.Join(filepath.Dir(bin), "proofgate"))
 		}
 		cmdArgv = append([]string{bin}, argv...)
 	}
@@ -382,6 +388,9 @@ func (r *runner) observe(c Case, impl string, candidateEdit *Control) (Observati
 		must(os.WriteFile(filepath.Join(fake, "docker"), []byte(fakeDocker), 0o755))
 		env = append(env, "PATH="+fake+":"+os.Getenv("PATH"), "FAKE_DOCKER_LOG="+filepath.Join(r.scratch, "docker"), "FAKE_DOCKER_STATUS="+strings.TrimPrefix(c.Docker, "fake:"))
 	}
+	// Any Python a Go command still starts (Starbase's release adapter) uses the
+	// reference interpreter too.
+	env = append(env, "STARBASE_PYTHON="+*python)
 	for k, v := range c.Env {
 		env = append(env, k+"="+v)
 	}
