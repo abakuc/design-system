@@ -63,7 +63,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: abakuc/docs
-          ref: 88aec71119d571b53ca9959a2706b5e4eaeb5b11
+          ref: 0ecc0f7f04367b204fe5e0520a4240ac4d8a7439
           path: workspace/docs
           ssh-key: ${{ secrets.DEPLOY_KEY_DOCS }}
           persist-credentials: false
@@ -75,8 +75,9 @@ jobs:
         run: |
           docker pull python:3.12-slim@sha256:a6e34c598f2467ed0e9a8d349809fcd8b5c603269512df273a0bb1784edc11b1
           GOWORK=off GOPROXY=off CGO_ENABLED=0 go -C workspace/docs/proofs/go build -trimpath -o "$RUNNER_TEMP/proofgate/proofgate" ./cmd/proofgate
+          GOWORK=off GOPROXY=off CGO_ENABLED=0 go -C workspace/docs/ci/go-native build -trimpath -o "$RUNNER_TEMP/docsnative/docsnative" ./cmd/docsnative
           "$RUNNER_TEMP/proofgate/proofgate" --evaluator workspace/docs/proofs prepare --platform linux-arm64 --destination tools --cache tool-cache
-          python3 workspace/docs/ci/build-kernel.py --tools tools --work kernel-build --output kernel
+          "$RUNNER_TEMP/docsnative/docsnative" --control workspace/docs build-kernel --tools tools --work kernel-build --output kernel
       # cmd/proof-run (replaces proofs/run.py) builds cmd/proof-check and the docs proofgate
       # for linux/arm64 and runs the checker in the bounded, network-disabled container.
       - name: Prove models and negative controls in isolation
