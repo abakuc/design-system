@@ -7,11 +7,11 @@
   --font-interface: var(--font-sans);
   --font-mono: "Katagami Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
   --font-round: var(--font-sans);
-  --font-sans: "Katagami Sans", system-ui, sans-serif;
+  --font-sans: "Katagami Sans", "Abakuc Sans Fallback", system-ui, sans-serif;
   --font-serif: Georgia, serif;
   --font-telemetry: var(--font-mono);
   --font-terminal: var(--font-mono);
-  --font-text: "Katagami Text", system-ui, sans-serif;
+  --font-text: "Katagami Text", "Abakuc Text Fallback", system-ui, sans-serif;
   --leading-normal: 1.5;
   --leading-readable: 1.65;
   --leading-terminal: 1.21;

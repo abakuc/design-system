@@ -12,6 +12,7 @@ browser observations, visual review and deployment qualification are separate cl
 | T05 | Typography cannot change execution semantics. | No dependency/import of execution engines; consumers own real execution E2E. |
 | T06 | Supported Mono glyphs preserve expected cells. | Source/output advances and browser widths; not native terminal/ANSI qualification. |
 | T07 | Missing fonts leave controls usable. | Browser request-abort control. |
+| T07a | The font swap does not materially rewrap text where an Arial-metric face is installed. | Browser width and line-box comparison at normal and bold weights, with an unscaled control; other devices keep the OS font, and Mono is not covered. |
 | T08 | Readable scaling, reflow, text spacing and focus. | 320px reflow, enlarged root text, spacing and keyboard checks; no claim of full WCAG AA certification. |
 | T09 | Families/styles/subsets load on demand. | Minimal consumer fixture loads only normal Sans/Mono common subsets, <=200 KiB. |
 | T10 | Same pinned inputs produce identical generated files and archives. | Deterministic build/pack comparisons and independent-directory font reproduction. |
