@@ -29,3 +29,21 @@ test('relative CSS works under a consumer prefix with demand loading',async({pag
  const fonts=await page.evaluate(()=>performance.getEntriesByType('resource').filter(e=>e.name.includes('.woff2')).map(e=>({url:e.name,bytes:e.encodedBodySize})));
  expect(fonts.length).toBe(2);expect(fonts.every(e=>e.url.includes('-common.'))).toBe(true);expect(fonts.reduce((a,e)=>a+e.bytes,0)).toBeLessThanOrEqual(200*1024);
 });
+
+test('fallback faces match the fonts they stand in for',async({page})=>{
+ await page.goto('/');
+ const seen=await page.evaluate(async()=>{
+  const text='Specify the behaviour, prove the finite model, and coordinate agents to build and verify the implementation. Review the evidence before a change moves forward. 2026 Products Pricing Engineering Resources';
+  const box=(family,weight)=>{const e=document.createElement('span');e.style.cssText=`position:absolute;white-space:nowrap;font:${weight} 100px ${family}`;e.textContent=text;document.body.append(e);const r=e.getBoundingClientRect();e.remove();return [r.width,r.height]};
+  const out=[];
+  for(const role of ['Sans','Text'])for(const weight of [400,700]){
+   await document.fonts.load(`${weight} 100px "Katagami ${role}"`,text);await document.fonts.load(`${weight} 100px "Abakuc ${role} Fallback"`,text);
+   const real=box(`"Katagami ${role}"`,weight),stand=box(`"Abakuc ${role} Fallback",monospace`,weight),plain=box('"Liberation Sans",Arial',weight);
+   out.push({role,weight,width:stand[0]/real[0],height:stand[1]/real[1],plain:plain[0]/real[0]});
+  }
+  return out;
+ });
+ for(const s of seen){expect(Math.abs(s.width-1),JSON.stringify(s)).toBeLessThan(.015);expect(Math.abs(s.height-1),JSON.stringify(s)).toBeLessThan(.015)}
+ // Control: the same face without the adjustment is outside the limit, so the check can fail.
+ expect(Math.abs(seen[0].plain-1)).toBeGreaterThan(.015);
+});

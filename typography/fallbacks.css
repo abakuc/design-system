@@ -1,2 +1,10 @@
-/* System fallbacks are declared in tokens/typography.json.
-   No unmeasured size-adjust or metric overrides. Unsupported scripts use OS fonts. */
+/* Fallback order is declared in tokens/typography.json. Unsupported scripts use OS fonts.
+   While a Katagami face downloads, text is set in a local Arial-metric face scaled to the
+   same average width and line box, so the swap does not rewrap paragraphs. Ratios were
+   measured in Chromium and are checked in tests/integration; re-measure when fonts change.
+   Nothing is downloaded, and a device without these faces uses the next system font.
+   Mono has no measured fallback yet. */
+@font-face{font-family:"Abakuc Sans Fallback";src:local("Arial"),local("Liberation Sans"),local("Arimo");font-weight:100 549;size-adjust:105.6%;ascent-override:91.86%;descent-override:22.73%;line-gap-override:0%}
+@font-face{font-family:"Abakuc Sans Fallback";src:local("Arial Bold"),local("Liberation Sans Bold"),local("Arimo Bold");font-weight:550 900;size-adjust:101.2%;ascent-override:95.85%;descent-override:23.72%;line-gap-override:0%}
+@font-face{font-family:"Abakuc Text Fallback";src:local("Arial"),local("Liberation Sans"),local("Arimo");font-weight:100 549;size-adjust:102.6%;ascent-override:94.54%;descent-override:23.39%;line-gap-override:0%}
+@font-face{font-family:"Abakuc Text Fallback";src:local("Arial Bold"),local("Liberation Sans Bold"),local("Arimo Bold");font-weight:550 900;size-adjust:98.4%;ascent-override:98.58%;descent-override:24.39%;line-gap-override:0%}

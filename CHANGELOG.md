@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.1 — 2026-12-17
+
+- Set text in a local Arial-metric face, scaled to Katagami's measured width and line box,
+  while Sans and Text download. Previously the swap rewrapped paragraphs and moved the
+  page on devices whose system font is wide. Fonts, roles and licences are unchanged and
+  nothing extra is downloaded. Consumers adopt it by updating their pin.
+
 ## 0.1.0 — 2026-11-29
 
 - Extract Abakuc-authored typography from the Starbase candidate into an independent
