@@ -1,0 +1,39 @@
+name: Agent instructions
+on:
+  pull_request:
+  push:
+    branches: [main]
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+permissions:
+  contents: read
+jobs:
+  agents:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      # The register and checker are pinned; bump this commit when abakuc/docs changes
+      # config/agents-register.json or tools/agentscheck (see AGENTS-CORE.md).
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: abakuc/docs
+          ref: 2c1f82c7a3557ea81109a53033372a391778d52e
+          path: .agents-check
+          ssh-key: ${{ secrets.DEPLOY_KEY_DOCS }}
+          persist-credentials: false
+      - name: Move the pinned register out of the checked tree
+        run: mv .agents-check "$RUNNER_TEMP/agents-check"
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16
+        with:
+          go-version: "1.27.4"
+          cache: false
+      - name: Check AGENTS.md against the shared agent rules
+        working-directory: ${{ runner.temp }}/agents-check/tools/agentscheck
+        env:
+          GOWORK: "off"
+          GOPROXY: "off"
+        run: go run . -register ../../config/agents-register.json -repo design-system -root "$GITHUB_WORKSPACE"
