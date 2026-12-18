@@ -1,24 +1,24 @@
-# Abakuc development
+# Design system: agent notes
 
-Read README.md, the owning specs/ files and proofs/README.md before changing behaviour.
-The shared architecture, development procedure and GitHub lifecycle are canonical in
-abakuc/docs. Component consumers pin that contract in contracts.lock.json.
+Follow the shared rules in abakuc/docs [AGENTS-CORE.md](https://github.com/abakuc/docs/blob/main/AGENTS-CORE.md) (with sibling checkouts, `../docs/AGENTS-CORE.md`) and use the terms in [GLOSSARY.md](https://github.com/abakuc/docs/blob/main/GLOSSARY.md). This file adds only what is specific to this repository.
 
-Keep specification, proof inputs, negative controls and implementation conformance
-checks together in a change. Distinguish model proof from implementation and rig
-verification. Planned tests and proposed approvals are never passing evidence.
+## This repository
 
-Use the documented proof checker when changing finite contracts. It requires the
-pinned tools and sibling checkouts; report missing prerequisites explicitly. Keep
-full generated evidence outside source control and retain its input/tool digests.
+The design system holds Abakuc's versioned presentation foundations: tokens, typography (Katagami Sans, Mono and Text, plus measured fallback faces) and the specimen catalogue. Colours, themes, spacing and primitives are future releases. Applications pin a release and vendor its `dist/` bytes.
 
-Labels request actions or display state; they do not grant authority. Bind approvals
-to exact packets/candidates. Changes to the evaluator or approval policy are explicit
-reviewable changes. Do not weaken a gate to make a task pass.
+## Commands
 
-Rebuild in Abakuc. Do not copy private implementation code from another organisation
-without an explicit reuse/provenance decision. Preserve existing uncommitted work.
+- `go run ./cmd/design-system <command>`, or the `make` wrappers `make verify`, `make pack` and `make browser`. The Go tooling uses the standard library only.
+- `make preview` serves the catalogue on localhost:8030.
+- Proofs: `make proof`, using the pinned docs gate.
 
-Design-system dependencies flow outward only. Never import Vinculum, Holodeck,
-Alcove or application domain code. Implement typography only in v0.1.0. Application
-adoption is a separate workload. The owner has authorised the public static catalogue at design.abakuc.com. Keep private source, evidence and credentials out of the published tree.
+## Gates and releases
+
+- To release, tag the version, then dispatch `release.yml` with `version_tag` and `reviewed_manifest_sha256`. That is the manifest digest a person reviewed. A tag or a label is never approval.
+- Consumers adopt a release in their own change. Starbase records its pin in `design/design-system.lock.json`. Adopting a release is a separate workload with its own browser checks.
+- The public static catalogue at design.abakuc.com is authorised. Keep private source, evidence and credentials out of the published tree.
+
+## Watch out for
+
+- Dependencies flow outward only. Never import Vinculum, Holodeck, Alcove or application domain code.
+- Fallback-font metrics are measured, and a browser test with an unscaled control checks them. If you change a face or a size, re-measure; don't retune by eye.
