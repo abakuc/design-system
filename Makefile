@@ -18,10 +18,10 @@ verify: build
 pack: verify
 	$(PACK)
 preview: build
-	$(BUILD_PREVIEW)
+	npm run catalogue
 	$(PYTHON) -m http.server 8030 --bind 127.0.0.1 --directory preview-dist
 browser: build
-	$(BUILD_PREVIEW)
+	npm run catalogue
 	npx playwright test
 # The Go proof checker (cmd/proof-check, which replaced proofs/check.py) and the docs
 # Go evaluator it calls (proofgate, built from the pinned ../docs checkout), side by

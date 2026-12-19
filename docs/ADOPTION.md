@@ -1,7 +1,7 @@
 # Workload B: application adoption
 
 Run separately for each application after a reviewed design-system release exists.
-Pin exactly `@abakuc/design-system@0.1.0` (no caret or tilde) in its own lockfile, or
+Pin exactly `@abakuc/design-system@0.2.0` (no caret or tilde) in its own lockfile, or
 pin the release ZIP by SHA256. Do not use a mutable sibling path or runtime CDN.
 Use the package's manifest/checksums to verify vendored files before application build.
 Copy the complete dist tree at a versioned application-local prefix; its CSS uses

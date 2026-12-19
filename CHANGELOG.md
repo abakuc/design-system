@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.0
+
+- Consolidate the Elm grid, date controls and browser adapters into the design system.
+- Add an interactive register and accessible drawer to the public catalogue.
+- Distribute Abakuc code under MIT and preserve the Katagami font licence.
+
 ## 0.1.1 — 2026-12-17
 
 - Set text in a local Arial-metric face, scaled to Katagami's measured width and line box,

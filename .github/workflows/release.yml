@@ -67,10 +67,10 @@ jobs:
         run: |
           test "$(gh api "repos/$GITHUB_REPOSITORY/commits/$RELEASE_TAG" --jq .sha)" = "$SOURCE_SHA"
           GOWORK=off go run ./cmd/design-system admit-release --reviewed-manifest "$REVIEWED_MANIFEST" --tag "$RELEASE_TAG" --proof proof-evidence/evidence/proof/result.json
-      - name: Publish the pinned private npm package
+      - name: Publish the reviewed npm package
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: npm publish ./artifacts/abakuc-design-system-*.tgz --registry=https://npm.pkg.github.com --access=restricted --ignore-scripts
+        run: npm publish ./artifacts/abakuc-design-system-*.tgz --registry=https://npm.pkg.github.com --access=public --ignore-scripts
       - name: Publish identical assets for non-npm consumers
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

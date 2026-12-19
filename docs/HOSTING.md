@@ -3,8 +3,7 @@
 The owner authorised a public static catalogue at **https://design.abakuc.com**.
 This supersedes the earlier organisation-member-only proposal. Both the custom domain
 and Pages domains are intentionally public. There is no login, membership integration,
-identity proxy, API, Worker or customer data in this site. The GitHub repository,
-package registry, Actions artifacts and proof evidence remain private.
+identity proxy, API, Worker or customer data in this site. Public builds may contain only synthetic examples. Treat retained workflow artifacts as publicly readable.
 
 ## Ownership
 
@@ -15,7 +14,7 @@ package registry, Actions artifacts and proof evidence remain private.
   The catalogue is not an application runtime font CDN.
 
 `preview-dist/` is an explicit export: specimen HTML/CSS/JS and generated package assets
-with licences/provenance. Source, tests, proofs, credentials and private execution data
+with licences/provenance. Tests, proofs, credentials and private execution data
 are never copied into it. All examples are illustrative. Hashed fonts have immutable
 cache headers; HTML and other mutable files revalidate. CSP permits same-origin assets.
 

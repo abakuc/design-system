@@ -1,9 +1,8 @@
 # Abakuc design system
 
-Private, versioned presentation foundations for Abakuc. v0.1.0 implements typography:
-Katagami Sans for interfaces, Mono for machine/financial values and Text for prose.
-This repository has no dependency on Vinculum, Holodeck or any consuming application.
-Colours/themes, spacing/geometry, primitives and agent enforcement are future releases.
+[Try the catalogue](https://design.abakuc.com) · [Component integration](components/README.md) · [Assurance scope](proofs/README.md)
+
+Abakuc's shared Elm tables, date filters, native drawer controls, typography and semantic tokens. Application state and permissions remain with each consumer. Abakuc code is MIT licensed. Katagami fonts retain their SIL Open Font License. See LICENSE for third-party notices.
 
 ## Build and verify
 
@@ -16,9 +15,9 @@ reproducible at commit 57cb06ab with `make compare`).
 Font transformation is an explicit update operation using its separately pinned tools.
 
 ```sh
+npm ci --ignore-scripts
 make verify
 make pack
-npm ci
 npx playwright install chromium
 npm run test:browser
 make preview
@@ -31,17 +30,17 @@ own deployment, at any prefix. There is no runtime central CDN or application st
 fetch. Serif/Round are optional fallback roles, with no Katagami assets loaded.
 The initial core coverage is Latin/Greek/Cyrillic/symbols; other scripts use OS fallback.
 
-## Pinned consumption (Workload B)
+## Pinned consumption
 
-After an approved 0.1.0 release exists, configure `@abakuc:registry=https://npm.pkg.github.com`
+For a reviewed release, configure `@abakuc:registry=https://npm.pkg.github.com`
 and authenticate with a read-packages credential or an authorised Actions GITHUB_TOKEN:
 
 ```sh
-npm install --save-exact @abakuc/design-system@0.1.0
+npm install --save-exact @abakuc/design-system@0.2.0
 ```
 
 Copy `node_modules/@abakuc/design-system/dist/` intact into a versioned application
-asset directory and link `abakuc.css`. `typography.css` is the same aggregate in v0.1.0;
+asset directory and link `abakuc.css`. `typography.css` is the same aggregate in v0.2.0;
 `tokens.css` is available for consumers that only need tokens. No install lifecycle
 scripts or runtime dependencies exist. Verify the manifest/checksums before adoption.
 For non-npm applications, use the matching GitHub release ZIP and its published hash;
@@ -58,7 +57,7 @@ artifact. Do not replace CSS without the matching fonts. See docs/ADOPTION.md.
 is separate from the distributable package. The public catalogue is hosted on
 Cloudflare Pages at https://design.abakuc.com. Infrastructure resources belong to
 `abakuc/infra`; this repository verifies and deploys the exact static artifact.
-The repository and GitHub package remain private. See docs/HOSTING.md.
+The GitHub Packages registry has separate visibility controls. The release ZIP is usable without npm. See docs/HOSTING.md.
 
 The Allium models express bounded role selection and release admission only. They
 are checked against the Go reducer (internal/designsystem/policy.go) by the proof
