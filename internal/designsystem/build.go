@@ -90,7 +90,7 @@ func BuildPreview(root string) {
 	headers := "/*\n  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'self'; img-src 'self'; base-uri 'none'; frame-ancestors 'none'\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: no-referrer\n"
 	headers += "/assets/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n"
 	for _, route := range []string{"/", "/index.html", "/index.css", "/index.js", "/catalogue.js", "/assets/components/*", "/assets/*.css", "/assets/*.json", "/assets/checksums.sha256"} {
-		headers += route + "\n  Cache-Control: public, max-age=0, must-revalidate\n"
+		headers += route + "\n  Cache-Control: public, no-transform, max-age=0, must-revalidate\n"
 	}
 	writeFile(filepath.Join(out, "_headers"), []byte(headers))
 }

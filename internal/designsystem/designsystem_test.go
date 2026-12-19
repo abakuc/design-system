@@ -314,3 +314,15 @@ func TestStepConformsToModels(t *testing.T) {
 		}
 	}
 }
+
+func TestCataloguePreservesSourceHTML(t *testing.T) {
+	root := copyRoot(t)
+	copyInto(t, filepath.Join(repoRoot(t), "specimens"), filepath.Join(root, "specimens"))
+	BuildPreview(root)
+	headers := readText(filepath.Join(root, "preview-dist", "_headers"))
+	for _, route := range []string{"/", "/index.html"} {
+		if !strings.Contains(headers, "\n"+route+"\n  Cache-Control: public, no-transform, max-age=0, must-revalidate\n") {
+			t.Errorf("missing transformation protection for %s", route)
+		}
+	}
+}
