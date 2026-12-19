@@ -25,7 +25,7 @@ those tools into consumer builds. Retain input/tool digests and full evidence ou
 rejects drift. `make pack` builds deterministic npm tarball and release ZIP. Both carry
 identical dist bytes. npm metadata has no install hooks or application runtime dependency.
 Do not publish to the public npm registry: publishConfig binds npm.pkg.github.com and
-restricted access. GitHub's first publication defaults private; verify package visibility.
+public access. Check package visibility separately in GitHub Packages.
 
 Release workflow: create the exact version tag only after reviewing the candidate;
 dispatch release.yml from main with version_tag and SHA256(dist/manifest.json).

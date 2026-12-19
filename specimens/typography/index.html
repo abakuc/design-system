@@ -1,5 +1,55 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Abakuc typography specimen — development only</title><link rel="stylesheet" href="/assets/abakuc.css"><link rel="stylesheet" href="/index.css"><script src="/index.js" defer></script><body><aside class="sidebar"><a class="brand" href="#">△ abakuc / design</a><p>0.1.1 · candidate</p><nav aria-label="Catalogue"><a href="#">Typography</a><a href="#execution">Terminal &amp; execution</a><a href="#billing">Financial presentation</a><a href="#reading">Documentation</a><a href="#diagnostics">Asset diagnostics</a></nav><p class="scope">Typography is the first foundation.<br>Colours, geometry and components follow in separate releases.</p></aside><main>
-<h1>Abakuc typography</h1><p>Versioned presentation foundations. Illustrative data; no execution or payment authority.</p><nav><a href="#execution">Execution</a> · <a href="#billing">Reconciliation</a> · <a href="#reading">Documentation</a></nav><button id="theme">Change theme</button><button id="fallback">Toggle system fallback</button>
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Abakuc Design System</title>
+<link rel="stylesheet" href="/assets/abakuc.css">
+<link rel="stylesheet" href="/assets/components/src/grid.css">
+<link rel="stylesheet" href="/index.css">
+<script src="/assets/components/src/ui.js" defer></script>
+<script src="/catalogue.js" defer></script>
+<script src="/index.js" defer></script>
+</head><body>
+<aside class="sidebar">
+<a class="brand" href="#"><svg aria-hidden="true" viewBox="0 0 42 24"><path d="M1 19 10 16 21 3 32 16 41 19M1 22 12 19 21 9 30 19 41 22" fill="none" stroke="currentColor" stroke-width="2"/></svg>Abakuc</a>
+<p class="eyebrow">Design system</p>
+<nav aria-label="Catalogue">
+<a href="#components">Tables &amp; date ranges</a>
+<a href="#drawers">Side drawers</a>
+<a href="#typography">Typography</a>
+<a href="#execution">Terminal &amp; execution</a>
+<a href="#billing">Financial presentation</a>
+<a href="#reading">Documentation</a>
+<a href="#diagnostics">Asset diagnostics</a>
+</nav>
+<a href="https://github.com/abakuc/design-system">Source on GitHub ↗</a>
+</aside>
+<main>
+<header><span class="eyebrow">Component catalogue / 0.2.0</span><div><button id="theme">Change theme</button><button id="fallback">Toggle system fallback</button></div></header>
+<h1>Abakuc design system</h1>
+<p>Try the shared controls, inspect their behaviour and see how the typefaces handle financial and technical data.</p>
+<section id="components" aria-labelledby="grid-title">
+<div class="line"><h2 id="grid-title">Tables &amp; date ranges</h2><span class="tag">Elm</span></div>
+<p>Filter the sample register, then open a reference to inspect it. The example uses 19 December 2026 as today.</p>
+<div id="example"></div>
+<details><summary>Table behaviour and checks</summary>
+<p>Search, status and inclusive UTC dates filter the register before pagination. An invalid date interval announces an error. Use Tab to reach the scrollable region and arrow keys to scroll.</p>
+<a href="https://github.com/abakuc/design-system/blob/main/components/src/Abakuc/Grid.elm">Elm source</a> · <a href="https://github.com/abakuc/design-system/blob/main/tests/integration/components.spec.cjs">Browser checks</a></details>
+</section>
+<section id="drawers">
+<div class="line"><h2>Side drawers</h2><button id="sample" class="primary">Open drawer →</button></div>
+<p>Expand the drawer without losing your place. Press Escape to close it and return to the opener.</p>
+<details><summary>Drawer behaviour and checks</summary>
+<p>The native dialog keeps focus inside. Resizing preserves the draft. Closing discards the example note. No data is submitted.</p>
+<a href="https://github.com/abakuc/design-system/blob/main/components/src/ui.js">Browser adapter</a> · <a href="https://github.com/abakuc/design-system/actions/workflows/verify.yml">Verification runs</a></details>
+</section>
+<dialog aria-labelledby="item"><div class="line"><span class="eyebrow">Review details</span><button id="exit">Close</button></div>
+<h2 id="item">Sample review</h2><p id="description"></p>
+<label for="note">Try a temporary note</label><textarea id="note" rows="5" maxlength="500"></textarea>
+<p>The note is discarded when you close this drawer.</p>
+<div class="line"><button id="wide">Expand</button><button id="full">Full width</button></div></dialog>
+<section id="typography"><h2>Typography</h2>
+<p>Katagami Sans for controls, Mono for precise values and Text for extended reading.</p>
+<a href="https://github.com/abakuc/design-system/tree/main/proofs">Model scope and evidence</a> · <a href="https://github.com/abakuc/design-system/blob/main/tests/integration/typography.spec.cjs">Typography checks</a></section>
 <section><h2>Interface / Sans</h2><label class="weight-control">Weight <input id="weight" type="range" min="100" max="900" step="100" value="400"><output id="weight-value">400</output></label><p id="weight-sample">Intelligence through verification.</p><p class="weights">Thin to Black: 100–900. <em>Italic interface text.</em></p><label>Organisation <input value="Abakuc / Project Alpha"></label><button>Inspect execution</button><h3>State remains explicit</h3><p>✓ Verified · ⠋ Verification running · ○ Posting pending · Failed: invariant violation</p></section>
 <section id="execution"><h2>Execution / Mono</h2><pre class="type-terminal">┌──────────────────────────────────────┐
 │ VINCULUM / EXECUTION                 │

@@ -63,7 +63,7 @@ func copyInto(t *testing.T, src, dst string) {
 func copyRoot(t *testing.T) string {
 	root := repoRoot(t)
 	r := t.TempDir()
-	for _, name := range []string{"typography", "tokens"} {
+	for _, name := range []string{"typography", "tokens", "components"} {
 		copyInto(t, filepath.Join(root, name), filepath.Join(r, name))
 	}
 	for _, name := range []string{"package.json", "LICENSE"} {

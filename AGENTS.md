@@ -1,16 +1,16 @@
 # Design system: agent notes
 
-Follow the shared rules in abakuc/docs [AGENTS-CORE.md](https://github.com/abakuc/docs/blob/main/AGENTS-CORE.md) (with sibling checkouts, `../docs/AGENTS-CORE.md`) and use the terms in [GLOSSARY.md](https://github.com/abakuc/docs/blob/main/GLOSSARY.md). This file adds only what is specific to this repository.
+Read README.md, specs/components.md and proofs/README.md before changing behaviour. Keep evidence outside the working tree.
 
 ## This repository
 
-The design system holds Abakuc's versioned presentation foundations: tokens, typography (Katagami Sans, Mono and Text, plus measured fallback faces) and the specimen catalogue. Colours, themes, spacing and primitives are future releases. Applications pin a release and vendor its `dist/` bytes.
+The design system holds Abakuc's versioned presentation foundations: tokens, typography (Katagami Sans, Mono and Text, plus measured fallback faces) and the specimen catalogue. Reusable Elm grids, browser adapters and dialog controls live in components. Applications pin a release and vendor its `dist/` bytes.
 
 ## Commands
 
 - `go run ./cmd/design-system <command>`, or the `make` wrappers `make verify`, `make pack` and `make browser`. The Go tooling uses the standard library only.
 - `make preview` serves the catalogue on localhost:8030.
-- Proofs: `make proof`, using the pinned docs gate.
+- Proofs: `make proof`, using the pinned evaluator in CI.
 
 ## Gates and releases
 

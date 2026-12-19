@@ -17,7 +17,7 @@ jobs:
         with:
           node-version: '24'
           registry-url: https://npm.pkg.github.com
-      - name: Read back private package and exact published tarball
+      - name: Read back public package and exact published tarball
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -28,7 +28,7 @@ jobs:
           gh api orgs/abakuc/packages/npm/design-system > evidence/package.json
           # The Packages API omits repository for this npm package. Verify namespace
           # here, then the repository declaration in the checksum-verified archive.
-          jq -e '.visibility == "private" and .owner.login == "abakuc" and .name == "design-system" and .package_type == "npm"' evidence/package.json
+          jq -e '.visibility == "public" and .owner.login == "abakuc" and .name == "design-system" and .package_type == "npm"' evidence/package.json
           gh api orgs/abakuc/packages/npm/design-system/versions > evidence/versions.json
           jq -e --arg version "$VERSION" 'any(.[]; .name == $version)' evidence/versions.json
           npm pack "@abakuc/design-system@$VERSION" --ignore-scripts --json > evidence/npm.json

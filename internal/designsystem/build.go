@@ -41,6 +41,13 @@ func Build(root, output string) *pyjson.Object {
 	copyFile(filepath.Join(typography, "katagami/OFL.txt"), filepath.Join(out, "licences/OFL.txt"))
 	copyFile(filepath.Join(root, "LICENSE"), filepath.Join(out, "licences/ABAKUC.txt"))
 	copyFile(filepath.Join(typography, "katagami/fonts.lock.json"), filepath.Join(out, "fonts.lock.json"))
+	for _, rel := range []string{"src/Abakuc/Grid.elm", "src/ui.js", "src/grid.css", "LICENSE", "SHA256SUMS"} {
+		dest := filepath.Join(out, "components", rel)
+		if !exists(filepath.Dir(dest)) {
+			mkdir(filepath.Dir(dest), true)
+		}
+		copyFile(filepath.Join(root, "components", rel), dest)
+	}
 
 	files := pyjson.NewObject()
 	for _, rel := range rglobFiles(out) {
@@ -82,7 +89,7 @@ func BuildPreview(root string) {
 	}
 	headers := "/*\n  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'self'; img-src 'self'; base-uri 'none'; frame-ancestors 'none'\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: no-referrer\n"
 	headers += "/assets/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n"
-	for _, route := range []string{"/", "/index.html", "/index.css", "/index.js", "/assets/*.css", "/assets/*.json", "/assets/checksums.sha256"} {
+	for _, route := range []string{"/", "/index.html", "/index.css", "/index.js", "/catalogue.js", "/assets/components/*", "/assets/*.css", "/assets/*.json", "/assets/checksums.sha256"} {
 		headers += route + "\n  Cache-Control: public, max-age=0, must-revalidate\n"
 	}
 	writeFile(filepath.Join(out, "_headers"), []byte(headers))
