@@ -10,3 +10,13 @@ The automated browser checks compare observable behaviour. Consumer applications
 ## Public catalogue
 
 Render the same Elm grid and native drawer that ship in the package, using a fixed synthetic review register. The example may edit a temporary note but cannot submit, persist or contact another origin. The catalogue must show which checks apply and link to executable evidence. Keep model scope separate from browser observations. Verify keyboard focus return, accessible names, reflow, date range, page bounds, overlay sizing and dismissal. A release includes component sources and checksums, never test data or the demo bundle.
+
+## Financial input and confirmation
+
+Use canonical unsigned decimal text, with an integer precision from zero through 38.
+Reject excess places, separators, signs, exponents and inputs longer than 78 characters.
+Return integer digits without rounding. Applications enforce positivity, range and ledger rules.
+Filtering clears an unavailable selection and selects a sole enabled match.
+A valid, unchanged reviewed draft alone enables confirmation. Any edit consumes review,
+including a change back to the original value. Confirmation consumes review too.
+The catalogue has no submit endpoint and can never authorise or post a transfer.

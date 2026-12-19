@@ -86,6 +86,18 @@ jobs:
         env:
           GOWORK: "off"
         run: go run ./cmd/proof-run --docs ../docs --tools ../../tools --kernel ../../kernel/bendtt --output ../../evidence/proof
+      - name: Check confirmation independently of release admission
+        run: |
+          mkdir evidence/confirmation
+          docker run --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges \
+            --user "$(id -u):$(id -g)" --cpus 2 --memory 4g --pids-limit 128 --tmpfs /tmp:rw,noexec,nosuid,size=64m \
+            -v "$PWD/workspace/design-system:/src:ro" -v "$PWD/workspace/docs:/docs:ro" \
+            -v "$RUNNER_TEMP/proofgate/proofgate:/proofgate:ro" -v "$PWD/kernel/bendtt:/bendtt:ro" \
+            -v "$PWD/tools:/tools:ro" -v "$PWD/evidence/confirmation:/results" \
+            python:3.12-slim@sha256:a6e34c598f2467ed0e9a8d349809fcd8b5c603269512df273a0bb1784edc11b1 \
+            sh /src/proofs/confirmation.sh
+          cd workspace/design-system
+          node tests/confirmation.cjs ../../evidence/confirmation/{positive,reviewed,unchanged,valid}.json
       - name: Retain proof inputs, tool identities and results
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -93,5 +105,6 @@ jobs:
           name: proof-${{ inputs.source_sha || github.sha }}
           path: |
             evidence/proof/
+            evidence/confirmation/
             kernel-build/kernel-build.log
           if-no-files-found: error

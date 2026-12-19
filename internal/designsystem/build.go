@@ -41,7 +41,7 @@ func Build(root, output string) *pyjson.Object {
 	copyFile(filepath.Join(typography, "katagami/OFL.txt"), filepath.Join(out, "licences/OFL.txt"))
 	copyFile(filepath.Join(root, "LICENSE"), filepath.Join(out, "licences/ABAKUC.txt"))
 	copyFile(filepath.Join(typography, "katagami/fonts.lock.json"), filepath.Join(out, "fonts.lock.json"))
-	for _, rel := range []string{"src/Abakuc/Grid.elm", "src/ui.js", "src/grid.css", "LICENSE", "SHA256SUMS"} {
+	for _, rel := range []string{"src/Abakuc/Grid.elm", "src/ui.js", "src/grid.css", "src/surface.css", "LICENSE", "SHA256SUMS"} {
 		dest := filepath.Join(out, "components", rel)
 		if !exists(filepath.Dir(dest)) {
 			mkdir(filepath.Dir(dest), true)

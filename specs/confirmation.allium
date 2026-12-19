@@ -1,0 +1,34 @@
+-- allium: 3
+-- Presentation only. A review expires on edit.
+enum Flag { no | yes }
+enum Stage { candidate | confirmed }
+entity Preview {
+    stage: Stage
+    reviewed: Flag
+    unchanged: Flag
+    valid: Flag
+}
+given { preview: Preview }
+rule Confirm {
+    when: Confirm(reviewed, unchanged, valid)
+    requires: reviewed = yes
+    requires: unchanged = yes
+    requires: valid = yes
+    ensures: preview.stage = confirmed
+    ensures: preview.reviewed = reviewed
+    ensures: preview.unchanged = unchanged
+    ensures: preview.valid = valid
+}
+invariant ConfirmedReviewed { preview.stage != confirmed or preview.reviewed = yes }
+invariant ConfirmedUnchanged { preview.stage != confirmed or preview.unchanged = yes }
+invariant ConfirmedValid { preview.stage != confirmed or preview.valid = yes }
+surface Confirmation {
+    facing view: Preview
+    exposes:
+        view.stage
+        view.reviewed
+        view.unchanged
+        view.valid
+    provides:
+        Confirm(reviewed: Flag, unchanged: Flag, valid: Flag)
+}
