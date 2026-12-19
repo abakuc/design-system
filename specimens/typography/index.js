@@ -21,3 +21,46 @@ function openExample(ref) {
 byId('sample').onclick=()=>openExample('Sample review')
 const register = Elm.Catalogue.init({node:byId('example')})
 register.ports.inspect.subscribe(openExample)
+
+const form = byId('transfer')
+const credit = byId('credit')
+const amount = byId('amount')
+const currency = byId('currency')
+const confirmExample = byId('confirm')
+let reviewed = null
+function draft() {
+  const units = AbakucUI.digits(amount.value, 7)
+  if (!units || units === '0' || !credit.value) return null
+  return amount.value + ' ' + currency.value + ' → ' + credit.value + ' · ' + units + ' units'
+}
+function updateReview() {
+  const value = draft()
+  confirmExample.disabled = !AbakucUI.canConfirm(reviewed !== null, reviewed === value, !!value)
+  return !confirmExample.disabled
+}
+function edit(event) {
+  reviewed = null
+  if (!event || event.target === currency) {
+    credit.replaceChildren(...['Escrow', 'Supplier', 'Fees'].map(name => new Option(name, currency.value + '/' + name)))
+    byId('find').value = ''
+  }
+  if (event?.target === byId('find')) AbakucUI.filterOptions(credit, event.target.value)
+  const value = draft()
+  amount.setAttribute('aria-invalid', String(['0', null].includes(AbakucUI.digits(amount.value, 7))))
+  credit.setAttribute('aria-invalid', String(!credit.value))
+  byId('result').textContent = value || (!credit.value ? 'Choose a matching account.' : 'Enter a positive amount with up to seven decimal places.')
+  updateReview()
+}
+form.oninput = edit
+form.onsubmit = event => {
+  event.preventDefault()
+  reviewed = draft()
+  if (updateReview()) byId('result').textContent = 'Review · ' + reviewed
+}
+confirmExample.onclick = () => {
+  if (!updateReview()) return
+  byId('result').textContent = 'Confirmed locally · ' + reviewed + '. No funds moved.'
+  reviewed = null
+  updateReview()
+}
+edit()

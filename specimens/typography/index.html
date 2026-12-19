@@ -1,9 +1,10 @@
 <!doctype html>
-<html lang="en"><head>
+<html lang="en" class="ak-surface"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Abakuc Design System</title>
 <link rel="stylesheet" href="/assets/abakuc.css">
 <link rel="stylesheet" href="/assets/components/src/grid.css">
+<link rel="stylesheet" href="/assets/components/src/surface.css">
 <link rel="stylesheet" href="/index.css">
 <script src="/assets/components/src/ui.js" defer></script>
 <script src="/catalogue.js" defer></script>
@@ -14,6 +15,7 @@
 <p class="eyebrow">Design system</p>
 <nav aria-label="Catalogue">
 <a href="#components">Tables &amp; date ranges</a>
+<a href="#financial">Financial components</a>
 <a href="#drawers">Side drawers</a>
 <a href="#typography">Typography</a>
 <a href="#execution">Terminal &amp; execution</a>
@@ -24,9 +26,31 @@
 <a href="https://github.com/abakuc/design-system">Source on GitHub ↗</a>
 </aside>
 <main>
-<header><span class="eyebrow">Component catalogue / 0.2.0</span><div><button id="theme">Change theme</button><button id="fallback">Toggle system fallback</button></div></header>
+<header><span class="eyebrow">Component catalogue / 0.3.0 candidate</span><div><button id="theme">Change theme</button><button id="fallback">Toggle system fallback</button></div></header>
 <h1>Abakuc design system</h1>
 <p>Try the shared controls, inspect their behaviour and see how the typefaces handle financial and technical data.</p>
+<section id="financial" aria-labelledby="financial-title">
+<p class="eyebrow">Interactive example · synthetic data</p>
+<h2 id="financial-title">Financial components</h2>
+<p>Try a transfer with seven decimal places. Review the integer units before confirming locally.</p>
+<form id="transfer" novalidate>
+<div class="ak-fields">
+<label>Currency<select id="currency"><option>GBP</option><option>EUR</option><option>USD</option></select></label>
+<label>Find account<input id="find" type="search" placeholder="Name or address"></label>
+<label>Credit account<select id="credit"></select></label>
+<label>Amount<input id="amount" inputmode="decimal" value="24.0000001" aria-describedby="result"></label>
+</div>
+<p id="result" role="status" class="ak-notice"></p>
+<div class="line"><button type="submit">Review transfer</button>
+<button type="button" class="ak-action" id="confirm" disabled>Confirm example</button></div>
+</form>
+<details><summary>Use the controls</summary>
+<pre><code>const units = AbakucUI.digits('24.0000001', 7)
+AbakucUI.filterOptions(account, query)
+confirm.disabled = !AbakucUI.canConfirm(reviewed, unchanged, valid)</code></pre>
+<a href="https://github.com/abakuc/design-system/blob/main/specimens/typography/index.js">Example source</a>
+</details>
+</section>
 <section id="components" aria-labelledby="grid-title">
 <div class="line"><h2 id="grid-title">Tables &amp; date ranges</h2><span class="tag">Elm</span></div>
 <p>Filter the sample register, then open a reference to inspect it. The example uses 19 December 2026 as today.</p>

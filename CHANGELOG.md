@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.0 candidate
+
+Opt-in light and dark surfaces, decimal text conversion, account filtering and a confirmation example with a supplemental finite model.
+
 ## 0.2.0
 
 - Consolidate the Elm grid, date controls and browser adapters into the design system.

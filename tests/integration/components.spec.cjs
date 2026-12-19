@@ -47,7 +47,7 @@ test('drawer retains the draft on resize, discards on dismissal and restores foc
 test('component accessibility in both themes', async ({page}) => {
   await page.goto('/')
   await page.addScriptTag({path:require.resolve('axe-core/axe.min.js')})
-  for (const selector of ['#components','#drawers','dialog']) {
+  for (const selector of ['#components','#financial','#drawers','dialog']) {
     if (selector==='dialog') await page.locator('#sample').click()
     for (const theme of ['dark','light']) {
       const failures = await page.evaluate(async ({selector,theme})=>{
@@ -57,5 +57,42 @@ test('component accessibility in both themes', async ({page}) => {
       },{selector,theme})
       expect(failures).toEqual([])
     }
+  }
+})
+
+test('exact input, account scope and one-use review', async ({page}) => {
+  await page.goto('/#financial')
+  const amount = page.locator('#amount'), confirm = page.locator('#confirm')
+  const review = page.getByRole('button',{name:'Review transfer'})
+  for (const invalid of ['0','1e1','0.00000001','-1','01','1.','1,00']) {
+    await amount.fill(invalid)
+    await review.click()
+    await expect(confirm).toBeDisabled()
+  }
+  await amount.fill('9007199254740993.0000001')
+  await review.click()
+  await expect(page.locator('#result')).toContainText('90071992547409930000001 units')
+  await expect(confirm).toBeEnabled()
+  await page.locator('#currency').selectOption('USD')
+  await expect(confirm).toBeDisabled()
+  await page.locator('#find').fill('absent')
+  await review.click()
+  await expect(confirm).toBeDisabled()
+  await page.locator('#find').fill('SUPP')
+  await expect(page.locator('#credit')).toHaveValue('USD/Supplier')
+  await amount.fill('0.0000001')
+  await amount.press('Enter')
+  await expect(confirm).toBeEnabled()
+  await amount.fill('2')
+  await amount.fill('0.0000001')
+  await expect(confirm).toBeDisabled()
+  await review.click()
+  await confirm.click()
+  await expect(confirm).toBeDisabled()
+  await expect(page.locator('#result')).toContainText('No funds moved')
+  for (const width of [320, 768, 1440]) {
+    await page.setViewportSize({width,height:800})
+    expect(await page.locator('#transfer').evaluate(f => f.scrollWidth <= f.clientWidth &&
+      Array.from(f.querySelectorAll('input,button,select')).every(e => e.offsetHeight >= 32))).toBe(true)
   }
 })

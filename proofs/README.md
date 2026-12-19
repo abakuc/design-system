@@ -40,3 +40,9 @@ which admit-release requires; proofs/check.py recorded the digest of itself.
 The release workflow requires both model proofs, negative controls and implementation
 checks. This is explicit candidate evaluator policy, self-reviewed under bootstrap;
 there is no fictitious independent review or automatic visual baseline approval.
+
+The supplemental confirmation check runs in the same pinned environment with a
+separate output directory. It compares all 128 state/input pairs with the shipped
+JavaScript predicate and requires each of three guard removals to change 16 verdicts.
+The three flags abstract host observations. DOM invalidation is checked by Playwright.
+This evidence cannot authorise a transfer or satisfy a release review.
