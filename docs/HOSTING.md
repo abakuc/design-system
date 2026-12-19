@@ -46,3 +46,5 @@ this hosting change does not move or republish v0.1.0.
 
 Live deployment evidence and limitations are recorded outside source control. Browser
 and finite checks do not constitute complete WCAG certification or proof of rendering.
+
+Mutable catalogue files request no-transform to prevent automatic analytics injection. The public check compares the complete HTML to the build output, including the closing body tag.
