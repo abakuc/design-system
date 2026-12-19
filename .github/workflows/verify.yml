@@ -35,6 +35,18 @@ jobs:
       - run: cd components && sha256sum -c SHA256SUMS
       - run: make verify pack
       - run: GOWORK=off go run ./cmd/design-system check-package
+      - name: Fetch the pinned public consumer without application credentials
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: abakuc/latinum
+          ref: 723fe7d237d2498748539045ef444d4ab3bf0884
+          persist-credentials: false
+          path: .consumer
+          sparse-checkout: |
+            comparison/ui
+            comparison/elm.json
+          sparse-checkout-cone-mode: false
+      - run: bash scripts/check-consumers.sh .consumer
       - run: npx playwright install --with-deps chromium
       - run: npm run test:browser
       - name: Retain verified public catalogue

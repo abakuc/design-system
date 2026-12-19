@@ -25,3 +25,12 @@ Rollback selects the previous exact version/hash and redeploys the application's
 prior artifact. Keep previous release assets available. A new design-system version
 never forces immediate consumer adoption. Github Packages consumers need read access;
 grant cross-repository Actions access explicitly rather than supplying a broad PAT.
+
+## Candidate compatibility
+
+The verification workflow compiles a pinned public Latinum workspace against
+the candidate Elm source and checks the browser API and static font inventory.
+It runs on changes and during release verification. Run it locally after building
+with `bash scripts/check-consumers.sh /path/to/pinned/latinum`. This check uses
+only public source and synthetic values. Consumer CI remains responsible for the
+complete site, desktop, browser, identity and financial behaviour checks.
