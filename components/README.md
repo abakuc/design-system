@@ -9,7 +9,7 @@ This directory is the maintained successor to abakuc/ui at commit 4db108d7ca5b7e
 
 [Interaction contract](../specs/components.md) · [Browser comparisons](../tests/integration/components.spec.cjs)
 
-For the 0.3 candidate, load abakuc.css and components/src/surface.css. Add
+For version 0.3.0, load abakuc.css and components/src/surface.css. Add
 ak-surface to the root and set data-theme to light or dark. Use ak-bar for
 navigation, ak-switch for the workspace selector, ak-fields for labelled controls,
 ak-action for a primary action and ak-notice with role=status for feedback.

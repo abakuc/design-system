@@ -36,11 +36,11 @@ For a reviewed release, configure `@abakuc:registry=https://npm.pkg.github.com`
 and authenticate with a read-packages credential or an authorised Actions GITHUB_TOKEN:
 
 ```sh
-npm install --save-exact @abakuc/design-system@0.2.0
+npm install --save-exact @abakuc/design-system@0.3.0
 ```
 
 Copy `node_modules/@abakuc/design-system/dist/` intact into a versioned application
-asset directory and link `abakuc.css`. `typography.css` is the same aggregate in v0.2.0;
+asset directory and link `abakuc.css`. `typography.css` is the same aggregate in v0.3.0;
 `tokens.css` is available for consumers that only need tokens. No install lifecycle
 scripts or runtime dependencies exist. Verify the manifest/checksums before adoption.
 For non-npm applications, use the matching GitHub release ZIP and its published hash;
@@ -59,11 +59,13 @@ Cloudflare Pages at https://design.abakuc.com. Infrastructure resources belong t
 `abakuc/infra`; this repository verifies and deploys the exact static artifact.
 The GitHub Packages registry has separate visibility controls. The release ZIP is usable without npm. See docs/HOSTING.md.
 
-The Allium models express bounded role selection and release admission only. They
+The original Allium models cover role selection and release admission. They
 are checked against the Go reducer (internal/designsystem/policy.go) by the proof
 checker `cmd/proof-check` (which replaced proofs/check.py and its Python reducer
 scripts/policy.py) and by `go test` on the same compiled transitions; a protected
 ARM64 BendTT proof is separate from enumeration and from browser evidence. `proofs/README.md` records prerequisites.
+The separate confirmation model checks three guards and compares all 128 transitions
+with the shipped predicate. Browser tests check invalidation on edits.
 Release is manual, version/tag bound and requires an exact reviewed manifest digest
 plus passing verification/proof jobs. Never infer approval from a tag or a label.
 The bootstrap review basis is self-reviewed automation, not independent approval.
