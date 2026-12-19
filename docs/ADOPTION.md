@@ -1,7 +1,7 @@
 # Workload B: application adoption
 
 Run separately for each application after a reviewed design-system release exists.
-Pin exactly `@abakuc/design-system@0.2.0` (no caret or tilde) in its own lockfile, or
+Pin exactly `@abakuc/design-system@0.3.0` (no caret or tilde) in its own lockfile, or
 pin the release ZIP by SHA256. Do not use a mutable sibling path or runtime CDN.
 Use the package's manifest/checksums to verify vendored files before application build.
 Copy the complete dist tree at a versioned application-local prefix; its CSS uses
@@ -16,10 +16,9 @@ Application-specific authentication, organisation membership, graph and billing 
 accessibility/visual review, performance, disposable qualification and rollback stay
 with the application. This repository proves neither those domains nor their release.
 
-The earlier uncommitted Starbase candidate remains preserved. It must be replaced by
-this exact package in its own adoption change, after qualification; copying changes
-here did not silently modify that candidate or migrate any consumer. Starbase's 8 MiB
-site budget remains its own gate. The independent package has a 3 MiB artifact test.
+Starbase verifies the complete ZIP and serves the unchanged typography assets,
+licences and provenance selected by its delivery list. Latinum vendors the
+complete distribution. Each application checks its own build and runtime budgets.
 
 Rollback selects the previous exact version/hash and redeploys the application's full
 prior artifact. Keep previous release assets available. A new design-system version

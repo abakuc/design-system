@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.3.0 candidate
+## 0.3.0
 
 Opt-in light and dark surfaces, decimal text conversion, account filtering and a confirmation example with a supplemental finite model.
 
