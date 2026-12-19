@@ -32,6 +32,14 @@ The initial core coverage is Latin/Greek/Cyrillic/symbols; other scripts use OS 
 
 ## Pinned consumption
 
+For public installs, use the versioned GitHub Release tarball. No account or registry configuration is required.
+
+```sh
+npm install --ignore-scripts https://github.com/abakuc/design-system/releases/download/v0.3.0/abakuc-design-system-0.3.0.tgz
+```
+
+Commit the lockfile to retain the exact URL and integrity hash. GitHub Packages also hosts the npm package and requires authentication even for public packages.
+
 For a reviewed release, configure `@abakuc:registry=https://npm.pkg.github.com`
 and authenticate with a read-packages credential or an authorised Actions GITHUB_TOKEN:
 

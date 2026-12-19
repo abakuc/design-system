@@ -130,6 +130,9 @@ func fetchOnce(client *http.Client, target, path, rel, shown string, last bool, 
 		return nil, &pyerr.Exception{Class: "AssertionError", Msg: "Byte mismatch: " + shown}
 	}
 	assertion := &pyerr.Exception{Class: "AssertionError"}
+	if rel == "index.html" && !protectsHTML(resp.Header) {
+		return nil, &pyerr.Exception{Class: "AssertionError", Msg: "Catalogue HTML requires Cache-Control: public, no-transform"}
+	}
 	if headerGet(resp.Header, "X-Content-Type-Options") != "nosniff" {
 		return nil, assertion
 	}
@@ -268,4 +271,25 @@ func maximalSubpart(b []byte) int {
 		n++
 	}
 	return n
+}
+
+// The catalogue uses simple directives. Reject ambiguous quoted extensions.
+func protectsHTML(h http.Header) bool {
+	var public, protected bool
+	for _, v := range h.Values("Cache-Control") {
+		if strings.Contains(v, "\"") {
+			return false
+		}
+		for _, part := range strings.Split(v, ",") {
+			switch strings.ToLower(strings.TrimSpace(part)) {
+			case "public":
+				public = true
+			case "no-transform":
+				protected = true
+			case "private":
+				return false
+			}
+		}
+	}
+	return public && protected
 }
