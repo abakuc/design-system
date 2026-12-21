@@ -14,6 +14,7 @@
 <a class="brand" href="#"><svg aria-hidden="true" viewBox="0 0 42 24"><path d="M1 19 10 16 21 3 32 16 41 19M1 22 12 19 21 9 30 19 41 22" fill="none" stroke="currentColor" stroke-width="2"/></svg>Abakuc</a>
 <p class="eyebrow">Design system</p>
 <nav aria-label="Catalogue">
+<a href="#colours">Colour palettes</a>
 <a href="#components">Tables &amp; date ranges</a>
 <a href="#financial">Financial components</a>
 <a href="#drawers">Side drawers</a>
@@ -59,8 +60,17 @@ confirm.disabled = !AbakucUI.canConfirm(reviewed, unchanged, valid)</code></pre>
 <p>Search, status and inclusive UTC dates filter the register before pagination. Use Custom to apply two calendar dates or choose a relative interval. Escape discards unapplied dates. Use Tab to reach the scrollable region and arrow keys to scroll.</p>
 <a href="https://github.com/abakuc/design-system/blob/main/components/src/Abakuc/Grid.elm">Elm source</a> · <a href="https://github.com/abakuc/design-system/blob/main/tests/integration/components.spec.cjs">Browser checks</a></details>
 </section>
+<section id="colours" aria-labelledby="colour-title">
+<h2 id="colour-title">Colour palettes</h2>
+<p>Use the CSS variables from <a href="/assets/components/src/surface.css">surface.css</a> to follow the current theme. Select a swatch to copy its hex value.</p>
+<div class="palettes">
+<div class="ak-surface" data-theme="dark"><h3>Dark</h3></div>
+<div class="ak-surface" data-theme="light"><h3>Light</h3></div>
+</div>
+<p id="colour-status" role="status"></p>
+</section>
 <section id="drawers">
-<div class="line"><h2>Side drawers</h2><button id="sample" class="primary">Open drawer →</button></div>
+<div class="line"><h2>Side drawers</h2><button id="sample" class="ak-action">Open drawer →</button></div>
 <p>Expand the drawer without losing your place. Press Escape to close it and return to the opener.</p>
 <details><summary>Drawer behaviour and checks</summary>
 <p>The native dialog keeps focus inside. Resizing preserves the draft. Closing discards the example note. No data is submitted.</p>

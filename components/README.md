@@ -25,3 +25,7 @@ Load src/ui.js and src/grid.css for the Custom popover. Browsers without native 
 * Absolute selections include both full UTC dates. Choose the same date twice for one day. Arrow keys move between dates. Apply range commits the draft. Escape or outside click discards it. Clear inside the popover clears only the date filter.
 
 The standalone ak-date-range element takes today, optional instant, from and until attributes. Listen for rangechange and reflect detail.from and detail.until into the attributes. Empty strings mean no bound.
+
+## Surface colours
+
+Use the [catalogue swatches](https://design.abakuc.com/#colours) to inspect both palettes. The declarations in src/surface.css are the source for each sample. Apply ak-surface to inherit the palette and set data-theme to dark or light to pin a section. Use var(--gold) with var(--on-gold) for primary actions, var(--accent) for links and focus, and var(--invalid) for errors.

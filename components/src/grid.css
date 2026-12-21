@@ -5,7 +5,7 @@
 }
 .tools {
   align-items: flex-end;
-  background: var(--grid-surface, #081a27);
+  background: var(--grid-surface, var(--panel, Canvas));
   border-bottom: 1px solid var(--line);
 }
 .tools label,
@@ -53,17 +53,11 @@
 .native-dates { display: contents; }
 ak-date-range:not(:defined), ak-date-range[hidden], ak-date-range:defined:not([hidden]) + .native-dates { display: none; }
 ak-date-range {
-  --range-active: #4534f5;
-  --range-edge: light-dark(#c9cede, #4e6579);
-  --range-ink: light-dark(#343c4c, #eef6fc);
-  --range-muted: light-dark(#57647a, #b2c6d6);
-  --range-panel: light-dark(white, #0b1d2b);
-  --range-cell: light-dark(#f7f8fb, #142c3e);
   display: grid;
   min-width: 0;
   gap: 6px;
   font: 14px/1.25 var(--font-interface, system-ui);
-  color: var(--range-ink);
+  color: var(--ink, CanvasText);
 }
 ak-date-range :is(.range-presets,.range-modes,.range-relative > div,.range-footer) {
   display: flex;
@@ -72,7 +66,7 @@ ak-date-range :is(.range-presets,.range-modes,.range-relative > div,.range-foote
   align-items: center;
 }
 ak-date-range .range-presets { gap: 6px; }
-ak-date-range .range-summary { color: var(--range-muted); font-size: 12px; }
+ak-date-range .range-summary { color: var(--muted, CanvasText); font-size: 12px; }
 ak-date-range :is(.range-presets,.range-panel) button {
   box-sizing: border-box;
   cursor: pointer;
@@ -82,14 +76,14 @@ ak-date-range :is(.range-presets,.range-panel) button {
   min-width: 32px;
   font: inherit;
   font-weight: 600;
-  border: 1px solid var(--range-edge);
+  border: 1px solid var(--edge, ButtonBorder);
   border-radius: 7px;
-  background: var(--range-panel);
-  color: var(--range-muted);
+  background: var(--panel, Canvas);
+  color: var(--muted, CanvasText);
 }
 ak-date-range .range-presets button:last-child {
   min-height: 44px;
-  color: var(--range-ink);
+  color: var(--ink, CanvasText);
 }
 ak-date-range .range-presets button:last-child::after {
   content: '▾';
@@ -106,11 +100,11 @@ ak-date-range .range-panel {
   overscroll-behavior: contain;
   box-sizing: border-box;
   padding: 20px;
-  border: 1px solid light-dark(#c5c2ff, #716ccc);
+  border: 1px solid var(--edge, ButtonBorder);
   border-radius: 12px;
-  color: var(--range-ink);
-  background: var(--range-panel);
-  box-shadow: 0 10px 30px #1518531a;
+  color: var(--ink, CanvasText);
+  background: var(--panel, Canvas);
+  box-shadow: 0 10px 30px color-mix(in srgb, var(--on-gold, CanvasText) 18%, transparent);
   font: inherit;
 }
 ak-date-range .range-modes { margin-bottom: 16px; }
@@ -143,31 +137,37 @@ ak-date-range .range-months > div {
   gap: 4px;
 }
 ak-date-range .range-months strong { grid-column: 1 / -1; line-height: 37px; margin-bottom: 8px; }
-ak-date-range .range-months span { font-size: 12px; color: var(--range-muted); }
+ak-date-range .range-months span { font-size: 12px; color: var(--muted, CanvasText); }
 ak-date-range .range-months button {
   min-width: 0;
   min-height: 32px;
   padding: 0;
-  background: var(--range-cell);
+  background: var(--base, ButtonFace);
   color: inherit;
   border-color: transparent;
   font-weight: 400;
 }
-ak-date-range .range-months [aria-current=date] { border-color: #887aff; }
-ak-date-range .range-months .in-range { background: light-dark(#e5e3ff,#323369); }
+ak-date-range .range-months [aria-current=date] { border-color: var(--accent, Highlight); }
+ak-date-range .range-months .in-range { background: var(--line, Highlight); color: var(--ink, HighlightText); }
 ak-date-range .range-footer { margin-top: 16px; gap: 12px; }
 ak-date-range .range-footer span { margin-right: auto; }
 ak-date-range .range-footer button:first-of-type { padding: 0 15px; min-height: 44px; font-weight: 500; }
-ak-date-range .range-footer button:disabled { opacity: .55; cursor: default; }
+ak-date-range .range-footer button:disabled { cursor: default; }
 ak-date-range .range-footer button:first-of-type,
 ak-date-range :is(.range-panel,.range-presets) button[aria-pressed=true] {
-  background: var(--range-active);
-  border-color: var(--range-active);
-  color: white;
+  background: var(--gold, Highlight);
+  border-color: var(--gold, Highlight);
+  color: var(--on-gold, HighlightText);
 }
 ak-date-range :is(.range-panel,.range-presets) button:enabled:hover {
-  border-color: #887aff;
-  box-shadow: inset 0 0 0 1px #887aff;
+  border-color: var(--accent, Highlight);
+  box-shadow: inset 0 0 0 1px var(--accent, Highlight);
+}
+ak-date-range .range-footer button:first-of-type:disabled {
+  opacity: 1;
+  color: var(--muted, GrayText);
+  background: var(--panel, Canvas);
+  border-color: var(--line, ButtonBorder);
 }
 @media (max-width: 620px) {
   ak-date-range .range-panel { padding: 12px; }
