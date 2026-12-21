@@ -29,3 +29,9 @@ The standalone ak-date-range element takes today, optional instant, from and unt
 ## Surface colours
 
 Use the [catalogue swatches](https://design.abakuc.com/#colours) to inspect both palettes. The declarations in src/surface.css are the source for each sample. Apply ak-surface to inherit the palette and set data-theme to dark or light to pin a section. Use var(--gold) with var(--on-gold) for primary actions, var(--accent) for links and focus, and var(--invalid) for errors.
+
+## Component bindings
+
+The release manifest hashes src/bindings.json and every asset it names. Consumers select a component by key and check its API version before loading its ordered styles and scripts. Resolve paths from the distribution root. A change to required attributes, event meaning or host assumptions requires a new API version.
+
+For a server form, set the period attribute alongside today and instant. Use an empty period for all dates or an absolute interval. Presets and relative choices send detail.period (for example 3h or 15m) along with the fixed snapshot bounds. Retain the code instead of the bounds for a rolling server query. Absolute and clear events send an empty code. Reflect current attributes after a change. The form owns submission, validation, search terms and scope.

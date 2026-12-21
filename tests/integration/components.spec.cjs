@@ -255,3 +255,32 @@ test('both swatch sets and range states use the shipped surface colours', async 
   await page.setViewportSize({width:320,height:700})
   expect(await palettes.evaluate(el=>el.scrollWidth<=el.clientWidth)).toBe(true)
 })
+
+test('the released date binding round-trips rolling selections without submitting', async ({page}) => {
+  await page.goto('/#components')
+  const response = await page.request.get('/assets/components/src/bindings.json')
+  const {schema,components} = await response.json()
+  expect(schema).toBe(1)
+  const binding = components['date-range']
+  expect(binding.api).toBe(1)
+  for (const path of [...binding.styles,...binding.scripts]) {
+    expect((await page.request.get('/assets/'+path)).ok()).toBe(true)
+  }
+  const range = page.locator(binding.element)
+  await range.evaluate(el=>{
+    el.setAttribute('period','3h')
+    el.addEventListener('rangechange',event=>{
+      event.stopImmediatePropagation()
+      el.dataset.selection = JSON.stringify(event.detail)
+      el.setAttribute('period',event.detail.period)
+    },{capture:true})
+  })
+  await expect(range.getByText('3h')).toHaveAttribute('aria-pressed','true')
+  await range.getByText('Custom').click()
+  await range.getByRole('button',{name:'Last 15 minutes'}).click()
+  expect(JSON.parse(await range.getAttribute('data-selection'))).toEqual({
+    from:'2026-12-19T12:15:00.000Z',until:'2026-12-19T12:30:00.000Z',period:'15m'
+  })
+  await range.getByText('All',{exact:true}).click()
+  expect(JSON.parse(await range.getAttribute('data-selection'))).toEqual({from:'',until:'',period:''})
+})

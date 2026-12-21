@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "components": {
+    "date-range": {
+      "api": 1,
+      "element": "ak-date-range",
+      "styles": ["components/src/surface.css", "components/src/grid.css"],
+      "scripts": ["components/src/ui.js"]
+    }
+  }
+}
