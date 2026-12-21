@@ -1,9 +1,10 @@
-module Abakuc.Grid exposing (Filter, Grid, Row, emptyFilter, view)
+module Abakuc.Grid exposing (Filter, Grid, Row, emptyFilter, view, viewAt)
 
 import Dict
 import Html exposing (..)
 import Html.Attributes exposing (..)
-import Html.Events exposing (onClick, onInput)
+import Html.Events exposing (on, onClick, onInput)
+import Json.Decode as Decode
 
 
 type alias Row =
@@ -29,11 +30,15 @@ choice chosen opt =
 visible filter row =
     (filter.status == "" || row.status == filter.status)
         && (filter.from == "" || row.day >= filter.from)
-        && (filter.until == "" || row.day <= filter.until)
+        && (filter.until == "" || String.left (String.length filter.until) row.day <= filter.until)
         && String.contains (String.toLower (String.trim filter.query)) (String.toLower row.search)
 
 
 view config m g =
+    viewAt "" config m g
+
+
+viewAt instant config m g =
     let
         s =
             m.snapshot
@@ -71,35 +76,54 @@ view config m g =
         field caption kind currentValue setter =
             label [] [ text caption, input [ type_ kind, value currentValue, onInput (setter >> change) ] [] ]
 
-        dates =
-            if g.dated then
-                [ field "From (UTC)" "date" f.from (\x latest -> { latest | from = x })
-                , field "Through (UTC)" "date" f.until (\x latest -> { latest | until = x })
-                , label []
-                    [ text "Date range"
-                    , select
-                        [ onInput
-                            (\x ->
-                                change
-                                    (\latest ->
-                                        { latest
-                                            | from = x
-                                            , until =
-                                                if x == "" then
-                                                    ""
+        nativeDates =
+            [ field "From (UTC)" "date" f.from (\x latest -> { latest | from = x })
+            , field "Through (UTC)" "date" f.until (\x latest -> { latest | until = x })
+            , label []
+                [ text "Date range"
+                , select
+                    [ onInput
+                        (\x ->
+                            change
+                                (\latest ->
+                                    { latest
+                                        | from = x
+                                        , until =
+                                            if x == "" then
+                                                ""
 
-                                                else
-                                                    s.today
-                                        }
-                                    )
-                            )
-                        ]
-                        (option [ value "", selected (f.from == "" && f.until == "") ] [ text "All dates" ]
-                            :: option [ disabled True, selected ((f.from /= "" || f.until /= "") && (not (List.member f.from [ s.today, s.week, s.month ]) || f.until /= s.today)) ] [ text "Custom" ]
-                            :: List.map (\( k, v ) -> option [ value k, selected (f.from == k && f.until == s.today) ] [ text v ])
-                                [ ( s.today, "Today" ), ( s.week, "Last 7 days" ), ( s.month, "Last 30 days" ) ]
+                                            else
+                                                s.today
+                                    }
+                                )
                         )
                     ]
+                    (option [ value "", selected (f.from == "" && f.until == "") ] [ text "All dates" ]
+                        :: option [ disabled True, selected ((f.from /= "" || f.until /= "") && (not (List.member f.from [ s.today, s.week, s.month ]) || f.until /= s.today)) ] [ text "Custom" ]
+                        :: List.map (\( k, v ) -> option [ value k, selected (f.from == k && f.until == s.today) ] [ text v ])
+                            [ ( s.today, "Today" ), ( s.week, "Last 7 days" ), ( s.month, "Last 30 days" ) ]
+                    )
+                ]
+            ]
+
+        dates =
+            if g.dated then
+                [ node "ak-date-range"
+                    [ attribute "today" s.today
+                    , attribute "instant" instant
+                    , attribute "from" f.from
+                    , attribute "until" f.until
+                    , on "rangechange"
+                        (Decode.field "detail"
+                            (Decode.map2
+                                (\start end -> change (\latest -> { latest | from = start, until = end }))
+                                (Decode.field "from" Decode.string)
+                                (Decode.field "until" Decode.string)
+                            )
+                        )
+                    ]
+                    []
+                , div [ class "native-dates" ] nativeDates
                 ]
 
             else

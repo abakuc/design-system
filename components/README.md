@@ -15,3 +15,13 @@ navigation, ak-switch for the workspace selector, ak-fields for labelled control
 ak-action for a primary action and ak-notice with role=status for feedback.
 The financial example in specimens/typography/index.html and index.js demonstrates
 decimal conversion, scoped account search and one-use confirmation.
+
+## UTC range picker
+
+Load src/ui.js and src/grid.css for the Custom popover. Browsers without native popovers retain the original date fields and select. The host owns the reference clock and committed filter. Use one precision for every row in a grid.
+
+* Grid.view accepts ISO calendar dates (YYYY-MM-DD) in Row.day. The presets are today, seven days, thirty days and all dates. Relative days include today.
+* Grid.viewAt takes an extra first argument, a UTC instant such as 2026-12-19T12:30:00.000Z. Pass Row.day in the same fixed-width UTC format with milliseconds. Include the corresponding UTC calendar date in snapshot.today. This enables minute and hour intervals, plus presets for one, three and twelve hours, one day and one week. Durations end at the supplied instant and commit fixed bounds.
+* Absolute selections include both full UTC dates. Choose the same date twice for one day. Arrow keys move between dates. Apply range commits the draft. Escape or outside click discards it. Clear inside the popover clears only the date filter.
+
+The standalone ak-date-range element takes today, optional instant, from and until attributes. Listen for rangechange and reflect detail.from and detail.until into the attributes. Empty strings mean no bound.
