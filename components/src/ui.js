@@ -109,9 +109,15 @@ window.AbakucUI = (() => {
 // The grid owns committed bounds. Only the open picker holds a draft.
 if (typeof HTMLElement !== 'undefined' && 'showPopover' in HTMLElement.prototype && !customElements.get('ak-date-range')) {
   const day = 86400000
-  const units = { Minutes: 60000, Hours: 3600000, Days: day, Weeks: 7 * day }
-  const choices = { Minutes: [5, 10, 15, 20, 30, 45], Hours: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
-    Days: [1, 2, 3, 4, 5, 6], Weeks: [1, 2, 3, 4] }
+  const hour = 3600000
+  const week = 7 * day
+  // Stable wire suffixes are separate from the displayed labels.
+  const choices = [
+    ['Minutes', 'm', 60000, [5, 10, 15, 20, 30, 45]],
+    ['Hours', 'h', hour, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]],
+    ['Days', 'd', day, [1, 2, 3, 4, 5, 6]],
+    ['Weeks', 'w', week, [1, 2, 3, 4]]
+  ]
   const iso = ms => new Date(ms).toISOString().slice(0, 10)
   const monthTitle = new Intl.DateTimeFormat('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' })
   const formatDay = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
@@ -128,14 +134,14 @@ if (typeof HTMLElement !== 'undefined' && 'showPopover' in HTMLElement.prototype
   }
 
   customElements.define('ak-date-range', class extends HTMLElement {
-    static observedAttributes = ['from', 'until', 'instant', 'today']
+    static observedAttributes = ['from', 'until', 'instant', 'today', 'period']
 
     connectedCallback() {
       this.setAttribute('role', 'group')
       this.setAttribute('aria-label', 'Date range')
-      this.innerHTML = `<div class="range-presets"></div>
+      this.innerHTML = `<div class="range-presets date-presets"></div>
         <span class="range-summary" aria-live="polite"></span>
-        <div class="range-panel" popover role="dialog" aria-label="Custom date range">
+        <div class="range-panel date-popover" popover role="dialog" aria-label="Custom date range">
           <div class="range-modes"></div>
           <div class="range-absolute">
             <div class="range-navigation"></div>
@@ -148,7 +154,6 @@ if (typeof HTMLElement !== 'undefined' && 'showPopover' in HTMLElement.prototype
       this.custom = button('Custom', null)
       this.custom.popoverTargetElement = this.panel
       this.custom.setAttribute('aria-haspopup', 'dialog')
-      this.custom.setAttribute('aria-label', 'Custom')
       this.querySelector('.range-modes').append(
         button('Absolute', () => this.mode(false)), button('Relative', () => this.mode(true)))
       const prev = button('‹', () => this.calendar(shift(this.month, -1)))
@@ -217,12 +222,13 @@ if (typeof HTMLElement !== 'undefined' && 'showPopover' in HTMLElement.prototype
       return [iso(Date.parse(this.today) - duration + day), this.today]
     }
 
-    commit(from, until) {
+    // Server forms retain the rolling period. Snapshot grids consume the fixed bounds.
+    commit(from, until, period = '') {
       if (this.panel.matches(':popover-open')) {
         this.panel.hidePopover()
         this.custom.focus({ preventScroll: true })
       }
-      this.dispatchEvent(new CustomEvent('rangechange', { detail: { from, until } }))
+      this.dispatchEvent(new CustomEvent('rangechange', { detail: { from, until, period } }))
     }
 
     sync() {
@@ -235,27 +241,32 @@ if (typeof HTMLElement !== 'undefined' && 'showPopover' in HTMLElement.prototype
         return
       }
       this.hidden = false
+      const rolling = this.hasAttribute('period')
+      const period = this.getAttribute('period')
+      this.custom.setAttribute('aria-label', rolling ? 'Custom ▾' : 'Custom')
       const presets = this.querySelector('.range-presets')
       const relative = this.querySelector('.range-relative')
-      const matches = duration => {
+      const matches = (duration, code) => {
+        if (rolling) return !this.from && !this.until && period === code
         const [from, until] = this.bounds(duration)
         return from === this.from && until === this.until
       }
-      const quick = this.instant
-        ? [['1h', units.Hours], ['3h', 3 * units.Hours], ['12h', 12 * units.Hours], ['1d', day], ['1w', units.Weeks]]
-        : [['1d', day], ['1w', units.Weeks], ['30d', 30 * day]]
-      quick.push(['All', 0])
+      const options = this.instant
+        ? [['1h', hour], ['3h', 3 * hour], ['12h', 12 * hour], ['1d', day], ['1w', week]]
+        : [['1d', day], ['1w', week], ['30d', 30 * day]]
+      const quick = options.map(([code, ms]) => ({ label: code, code, ms }))
+      quick.push({ label: 'All', code: '', ms: 0 })
       const build = presets.lastElementChild !== this.custom || this.timed !== !!this.instant
       this.timed = !!this.instant
       if (build) {
-        presets.replaceChildren(...quick.map(([label, ms]) =>
-          button(label, () => this.commit(...this.bounds(ms)))), this.custom)
+        presets.replaceChildren(...quick.map(({label, ms, code}) =>
+          button(label, () => this.commit(...this.bounds(ms), code))), this.custom)
         relative.replaceChildren()
       }
-      quick.forEach(([, ms], index) => presets.children[index].setAttribute('aria-pressed', matches(ms)))
-      this.custom.setAttribute('aria-pressed', !quick.some(([, ms]) => matches(ms)))
+      quick.forEach(({ms, code}, index) => presets.children[index].setAttribute('aria-pressed', matches(ms, code)))
+      this.custom.setAttribute('aria-pressed', !quick.some(({ms, code}) => matches(ms, code)))
       this.relative = false
-      let summary = 'All time'
+      let summary = period ? 'Last ' + period : 'All time'
       if (this.from || this.until) {
         const show = value => {
           if (!Number.isFinite(Date.parse(value))) return '…'
@@ -263,34 +274,35 @@ if (typeof HTMLElement !== 'undefined' && 'showPopover' in HTMLElement.prototype
         }
         summary = show(this.from) + ' – ' + show(this.until)
       }
-      for (const [unit, values] of Object.entries(choices)) {
-        if (!this.instant && units[unit] < day) continue
+      for (const [unit, suffix, duration, values] of choices) {
+        if (!this.instant && duration < day) continue
+        const code = n => n + suffix
         if (build) {
           const row = document.createElement('div')
           const heading = document.createElement('strong')
           heading.textContent = unit
           row.append(heading)
           for (const n of values) {
-            const ms = units[unit] * n
-            const item = button(n, () => this.commit(...this.bounds(ms)))
+            const ms = duration * n
+            const item = button(n, () => this.commit(...this.bounds(ms), code(n)))
             item.dataset.duration = ms
             row.append(item)
           }
           relative.append(row)
         }
         for (const n of values) {
-          const ms = units[unit] * n
+          const ms = duration * n
           const item = relative.querySelector(`[data-duration="${ms}"]`)
           const label = n + ' ' + (n === 1 ? unit.slice(0, -1) : unit).toLowerCase()
-          item.setAttribute('aria-label', label)
-          item.setAttribute('aria-pressed', matches(ms))
-          if (matches(ms)) {
+          item.setAttribute('aria-label', rolling ? 'Last ' + label : label)
+          item.setAttribute('aria-pressed', matches(ms, code(n)))
+          if (matches(ms, code(n))) {
             summary = 'Last ' + label
             this.relative = true
           }
         }
       }
-      if (!this.instant && matches(30 * day)) summary = 'Last 30 days'
+      if (!this.instant && matches(30 * day, '30d')) summary = 'Last 30 days'
       this.querySelector('.range-summary').textContent = summary + ' · UTC'
     }
 

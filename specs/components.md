@@ -32,3 +32,7 @@ Two absolute selections form an inclusive interval in calendar order, including 
 The catalogue shows the dark and light surface palettes together, regardless of the page theme. Each swatch displays its role, CSS variable and resolved hex value. Selecting a swatch copies the hex value or selects the text for manual copying if the clipboard is unavailable.
 
 Use the shared surface colours for the date picker. Selected options, range endpoints and the enabled Apply action use gold with the same foreground as other primary actions. Interior dates use the divider colour with primary text. Today, hover and focus use the accent. Both themes must retain legible disabled actions.
+
+## Consumer binding
+
+The release describes each exported browser component by key, API version, element and ordered local assets. The package inventory binds this metadata and the component implementation together. The date-range API preserves fixed UTC bounds for Elm. A host that supplies a period can rehydrate a rolling selection and receive its unit code without parsing the formatted label or inferring it from clock differences. Only a committed choice emits rangechange. The component never submits a host form.

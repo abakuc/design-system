@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.0
+
+Shared date picker with rolling period events, keyboard navigation, theme colours and a versioned browser component inventory.
+
 ## 0.3.0
 
 Opt-in light and dark surfaces, decimal text conversion, account filtering and a confirmation example with a supplemental finite model.
