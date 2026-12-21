@@ -49,3 +49,131 @@
   overflow: auto;
 }
 .grid-block :is(.tools, .paging) { display: flex; flex-wrap: wrap; }
+
+.native-dates { display: contents; }
+ak-date-range:not(:defined), ak-date-range[hidden], ak-date-range:defined:not([hidden]) + .native-dates { display: none; }
+ak-date-range {
+  --range-active: #4534f5;
+  --range-edge: light-dark(#c9cede, #4e6579);
+  --range-ink: light-dark(#343c4c, #eef6fc);
+  --range-muted: light-dark(#57647a, #b2c6d6);
+  --range-panel: light-dark(white, #0b1d2b);
+  --range-cell: light-dark(#f7f8fb, #142c3e);
+  display: grid;
+  min-width: 0;
+  gap: 6px;
+  font: 14px/1.25 var(--font-interface, system-ui);
+  color: var(--range-ink);
+}
+ak-date-range :is(.range-presets,.range-modes,.range-relative > div,.range-footer) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+ak-date-range .range-presets { gap: 6px; }
+ak-date-range .range-summary { color: var(--range-muted); font-size: 12px; }
+ak-date-range :is(.range-presets,.range-panel) button {
+  box-sizing: border-box;
+  cursor: pointer;
+  margin: 0;
+  padding: 0 12px;
+  min-height: 37px;
+  min-width: 32px;
+  font: inherit;
+  font-weight: 600;
+  border: 1px solid var(--range-edge);
+  border-radius: 7px;
+  background: var(--range-panel);
+  color: var(--range-muted);
+}
+ak-date-range .range-presets button:last-child {
+  min-height: 44px;
+  color: var(--range-ink);
+}
+ak-date-range .range-presets button:last-child::after {
+  content: '▾';
+  margin-left: 6px;
+  font-size: 10px;
+}
+ak-date-range .range-panel {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  width: min(680px, 100vw - 24px);
+  max-height: calc(100dvh - 16px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  box-sizing: border-box;
+  padding: 20px;
+  border: 1px solid light-dark(#c5c2ff, #716ccc);
+  border-radius: 12px;
+  color: var(--range-ink);
+  background: var(--range-panel);
+  box-shadow: 0 10px 30px #1518531a;
+  font: inherit;
+}
+ak-date-range .range-modes { margin-bottom: 16px; }
+ak-date-range .range-relative > div { padding-left: 88px; position: relative; }
+ak-date-range .range-relative > div + div { margin-top: 12px; }
+ak-date-range .range-relative strong {
+  position: absolute;
+  top: 10px;
+  left: 0;
+  font-size: 13px;
+}
+ak-date-range .range-absolute { position: relative; }
+ak-date-range .range-navigation {
+  position: absolute;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+}
+ak-date-range .range-navigation button { padding: 0; font-size: 18px; }
+ak-date-range .range-months {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 20px;
+  text-align: center;
+}
+ak-date-range .range-months > div {
+  display: grid;
+  grid-template-columns: repeat(7,minmax(0,1fr));
+  align-content: start;
+  gap: 4px;
+}
+ak-date-range .range-months strong { grid-column: 1 / -1; line-height: 37px; margin-bottom: 8px; }
+ak-date-range .range-months span { font-size: 12px; color: var(--range-muted); }
+ak-date-range .range-months button {
+  min-width: 0;
+  min-height: 32px;
+  padding: 0;
+  background: var(--range-cell);
+  color: inherit;
+  border-color: transparent;
+  font-weight: 400;
+}
+ak-date-range .range-months [aria-current=date] { border-color: #887aff; }
+ak-date-range .range-months .in-range { background: light-dark(#e5e3ff,#323369); }
+ak-date-range .range-footer { margin-top: 16px; gap: 12px; }
+ak-date-range .range-footer span { margin-right: auto; }
+ak-date-range .range-footer button:first-of-type { padding: 0 15px; min-height: 44px; font-weight: 500; }
+ak-date-range .range-footer button:disabled { opacity: .55; cursor: default; }
+ak-date-range .range-footer button:first-of-type,
+ak-date-range :is(.range-panel,.range-presets) button[aria-pressed=true] {
+  background: var(--range-active);
+  border-color: var(--range-active);
+  color: white;
+}
+ak-date-range :is(.range-panel,.range-presets) button:enabled:hover {
+  border-color: #887aff;
+  box-shadow: inset 0 0 0 1px #887aff;
+}
+@media (max-width: 620px) {
+  ak-date-range .range-panel { padding: 12px; }
+  ak-date-range .range-months { grid-template-columns: 1fr; }
+  ak-date-range .range-months > div + div { display: none; }
+  ak-date-range .range-relative > div { padding-left: 0; }
+  ak-date-range .range-relative strong { position: static; width: 100%; }
+  ak-date-range .range-footer span { width: 100%; }
+}

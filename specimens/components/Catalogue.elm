@@ -35,17 +35,21 @@ row number =
         ref =
             "REV-" ++ String.fromInt (1050 - number)
 
+        instant =
+            day ++ "T12:00:00.000Z"
+
         fields =
-            [ ref, topic, day, status ]
+            [ ref, topic, day ++ " 12:00", status ]
     in
-    Grid.Row ref day fields status (String.join " " fields)
+    Grid.Row ref instant fields status (String.join " " fields)
 
 
 main =
     Browser.element
         { init = \() -> ( { filters = Dict.empty, snapshot = { today = "2026-12-19", week = "2026-12-13", month = "2026-11-20" } }, Cmd.none )
         , view = \model ->
-            Grid.view { change = Change, invoke = Open, numeric = [], pending = (==) "In review" }
+            Grid.viewAt "2026-12-19T12:30:00.000Z"
+                { change = Change, invoke = Open, numeric = [], pending = (==) "In review" }
                 model
                 (Grid.Grid "Reviews" "inspect" [ "Reference", "Document", "Date (UTC)", "Status" ] True (List.map row (List.range 1 18)))
         , update = \msg model ->
