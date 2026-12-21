@@ -26,3 +26,9 @@ The catalogue has no submit endpoint and can never authorise or post a transfer.
 A dated grid offers UTC presets and custom absolute and relative ranges. Timestamped grids use the supplied UTC snapshot instant for elapsed durations. Date-only grids use whole calendar days ending today and omit sub-day controls. All time removes both bounds. Presets and relative choices commit immediately.
 
 Two absolute selections form an inclusive interval in calendar order, including a one-day range when both selections match. Apply stays disabled until both dates are selected. Navigation, switching modes and editing a draft leave results unchanged. Escape and outside dismissal discard the draft. The popover's Clear preserves search, status and page size. The native date fields remain usable without popover support. At narrow widths a single visible month retains previous and next navigation.
+
+## Surface colours
+
+The catalogue shows the dark and light surface palettes together, regardless of the page theme. Each swatch displays its role, CSS variable and resolved hex value. Selecting a swatch copies the hex value or selects the text for manual copying if the clipboard is unavailable.
+
+Use the shared surface colours for the date picker. Selected options, range endpoints and the enabled Apply action use gold with the same foreground as other primary actions. Interior dates use the divider colour with primary text. Today, hover and focus use the accent. Both themes must retain legible disabled actions.

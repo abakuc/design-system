@@ -53,7 +53,7 @@ test('drawer retains the draft on resize, discards on dismissal and restores foc
 test('component accessibility in both themes', async ({page}) => {
   await page.goto('/')
   await page.addScriptTag({path:require.resolve('axe-core/axe.min.js')})
-  for (const selector of ['#components','#financial','#drawers','dialog']) {
+  for (const selector of ['#colours','#components','#financial','#drawers','dialog']) {
     if (selector==='dialog') await page.locator('#sample').click()
     for (const theme of ['dark','light']) {
       const failures = await page.evaluate(async ({selector,theme})=>{
@@ -211,4 +211,47 @@ test('day-only picker crosses leap day without exposing sub-day choices', async 
   await range.getByLabel('2 days').click()
   await expect(range).toHaveAttribute('from','2028-02-29')
   await expect(range).toHaveAttribute('until','2028-03-01')
+})
+
+test('both swatch sets and range states use the shipped surface colours', async ({page,context}) => {
+  await context.grantPermissions(['clipboard-read','clipboard-write'])
+  await page.goto('/#colours')
+  const palettes = page.locator('.palettes')
+  const range = page.locator('ak-date-range')
+  const shot = async (el,name) => {
+    if (process.env.RANGE_SHOTS) await el.screenshot({path:process.env.RANGE_SHOTS+'/'+name+'.png'})
+  }
+  await expect(palettes.getByRole('button')).toHaveCount(20)
+  await shot(page.locator('#colours'),'colours')
+  const token = (el,name) => el.evaluate((node,key) => {
+    const hex = getComputedStyle(node).getPropertyValue(key).trim()
+    return 'rgb(' + hex.slice(1).match(/../g).map(v=>parseInt(v,16)).join(', ') + ')'
+  },name)
+  const sample = palettes.locator('[data-theme=dark] button').filter({hasText:'--accent'})
+  await sample.click()
+  expect(await page.evaluate(()=>navigator.clipboard.readText())).toBe('#43E4FA')
+  for (const theme of ['dark','light']) {
+    await page.evaluate(t=>document.documentElement.dataset.theme=t,theme)
+    for (const swatch of await palettes.getByRole('button').all()) {
+      const [key,value] = await swatch.locator('code').allTextContents()
+      expect(value).toMatch(/^#[0-9A-F]{6}$/)
+      expect(await swatch.evaluate((node,k)=>getComputedStyle(node).getPropertyValue(k).trim().toUpperCase(),key)).toBe(value)
+      expect(await swatch.evaluate(node=>getComputedStyle(node,'::before').backgroundColor)).toBe(await token(swatch,key))
+    }
+    const selected = range.getByRole('button',{name:'All',exact:true})
+    await expect(selected).toHaveCSS('background-color',await token(range,'--gold'))
+    await expect(selected).toHaveCSS('color',await token(range,'--on-gold'))
+    await range.getByText('Custom').click()
+    const panel = range.getByRole('dialog')
+    await expect(panel).toHaveCSS('background-color',await token(range,'--panel'))
+    await expect(panel.locator('[aria-current=date]')).toHaveCSS('border-color',await token(range,'--accent'))
+    await panel.getByLabel('10 Dec 2026').click()
+    await panel.getByLabel('15 Dec 2026').click()
+    await expect(panel.getByLabel('12 Dec 2026')).toHaveCSS('background-color',await token(range,'--line'))
+    await expect(panel.getByText('Apply range')).toHaveCSS('background-color',await token(range,'--gold'))
+    await shot(panel,'selection-'+theme)
+    await page.keyboard.press('Escape')
+  }
+  await page.setViewportSize({width:320,height:700})
+  expect(await palettes.evaluate(el=>el.scrollWidth<=el.clientWidth)).toBe(true)
 })
