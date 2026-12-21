@@ -284,3 +284,13 @@ test('the released date binding round-trips rolling selections without submittin
   await range.getByText('All',{exact:true}).click()
   expect(JSON.parse(await range.getAttribute('data-selection'))).toEqual({from:'',until:'',period:''})
 })
+
+test('bound component styles use semantic font families', async ({request}) => {
+  const index = await (await request.get('/assets/components/src/bindings.json')).json()
+  for (const file of index.components['date-range'].styles) {
+    const css = await (await request.get('/assets/'+file)).text()
+    for (const [,family] of css.matchAll(/font-family\s*:\s*([^;}]+)/g)) {
+      expect(family.trim()).toMatch(/^(inherit|var\(--font(-[a-z]+)?\))$/)
+    }
+  }
+})

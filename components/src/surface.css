@@ -16,7 +16,7 @@
   --border: 1px solid var(--line);
   color: var(--ink);
   background: var(--base);
-  font-family: var(--font-interface, system-ui);
+  font-family: var(--font-interface);
 }
 .ak-surface[data-theme=light], [data-theme=light] .ak-surface:not([data-theme=dark]) {
   color-scheme: light;
@@ -38,7 +38,7 @@
   font:inherit; min-width:0; max-width:100%; padding:var(--space);
   border:1px solid var(--edge); border-radius:var(--radius); background:var(--panel); color:var(--ink)
 }
-.ak-fields input[inputmode=decimal] { font-family:var(--font-financial, monospace) }
+.ak-fields input[inputmode=decimal] { font-family:var(--font-financial) }
 .ak-surface .ak-action { background:var(--gold); color:var(--on-gold); font-weight:700; border-radius:var(--radius); padding:.65rem 1rem }
 .ak-notice { display:block; padding:calc(2 * var(--space)); border-inline-start:3px solid var(--accent); background:var(--panel); overflow-wrap:anywhere }
 .ak-surface [aria-invalid=true], .ak-notice[role=alert] { border-color:var(--invalid); color:var(--invalid) }
