@@ -5,7 +5,8 @@
 
 The [inventory](../components/src/visuals/index.json) records stable IDs, file names,
 dimensions, SHA-256 hashes and the source revision. WebP dimensions are intrinsic
-pixels. SVG dimensions are viewBox units. The original public art and product
+pixels. SVG dimensions are viewBox units. The source on an individual asset takes precedence over the inventory default.
+The original public art and product
 symbols come from Starbase's site/assets. The 22 interface icons preserve the
 currentColor paths and strokes from ICON_PATHS. The nine resource diagrams
 preserve the paths and colours from resource_illustration. The mark and live text
