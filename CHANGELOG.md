@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.1
+
+Replace the Watch still with panoramic film reel artwork under the existing banner-watch ID.
+
 ## 0.5.0
 
 Add the visual asset inventory, brand marks, interface icons, artwork, banners, film cards and video player styles.
