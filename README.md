@@ -4,6 +4,8 @@
 
 Abakuc's shared Elm tables, date filters, native drawer controls, typography and semantic tokens. Application state and permissions remain with each consumer. Abakuc code is MIT licensed. Katagami fonts retain their SIL Open Font License. See LICENSE for third-party notices.
 
+[Visual assets and video components](icons/README.md) include an optional artwork ZIP, a searchable inventory and reusable media styles.
+
 ## Build and verify
 
 Go 1.27 (standard library only) runs the offline source checks, generation, builds,
@@ -35,7 +37,7 @@ The initial core coverage is Latin/Greek/Cyrillic/symbols; other scripts use OS 
 For public installs, use the versioned GitHub Release tarball. No account or registry configuration is required.
 
 ```sh
-npm install --ignore-scripts https://github.com/abakuc/design-system/releases/download/v0.3.0/abakuc-design-system-0.3.0.tgz
+npm install --ignore-scripts https://github.com/abakuc/design-system/releases/download/v0.4.0/abakuc-design-system-0.4.0.tgz
 ```
 
 Commit the lockfile to retain the exact URL and integrity hash. GitHub Packages also hosts the npm package and requires authentication even for public packages.
@@ -44,11 +46,11 @@ For a reviewed release, configure `@abakuc:registry=https://npm.pkg.github.com`
 and authenticate with a read-packages credential or an authorised Actions GITHUB_TOKEN:
 
 ```sh
-npm install --save-exact @abakuc/design-system@0.3.0
+npm install --save-exact @abakuc/design-system@0.4.0
 ```
 
 Copy `node_modules/@abakuc/design-system/dist/` intact into a versioned application
-asset directory and link `abakuc.css`. `typography.css` is the same aggregate in v0.3.0;
+asset directory and link `abakuc.css`. `typography.css` is the same aggregate in v0.4.0;
 `tokens.css` is available for consumers that only need tokens. No install lifecycle
 scripts or runtime dependencies exist. Verify the manifest/checksums before adoption.
 For non-npm applications, use the matching GitHub release ZIP and its published hash;

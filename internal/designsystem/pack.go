@@ -37,6 +37,7 @@ func Pack(root string) string {
 		entries = append(entries, archive.ZipEntry{Name: rel, Data: readBytes(filepath.Join(dist, filepath.FromSlash(rel))), ExternalAttr: 0o100644 << 16})
 	}
 	zipName := "design-system-" + version + ".zip"
+	writeFile(filepath.Join(out, "visuals-"+version+".zip"), archive.Zip(visualEntries(root)))
 	writeFile(filepath.Join(out, zipName), archive.Zip(entries))
 
 	// sorted(files + [package.json, README.md, LICENSE]) over absolute paths under root.
@@ -121,6 +122,16 @@ func CheckPackage(root string, runPack func() error) string {
 	zipPath := filepath.Join(a, "design-system-"+version+".zip")
 	tarFiles := readTgz(tgzPath)
 	zipFiles := readZip(zipPath)
+	visualFiles := readZip(filepath.Join(a, "visuals-"+version+".zip"))
+	expected := visualEntries(root)
+	if len(visualFiles) != len(expected) {
+		pyerr.Raise("ValueError", "visual archive inventory mismatch")
+	}
+	for _, entry := range expected {
+		if !bytes.Equal(visualFiles[entry.Name], entry.Data) {
+			pyerr.Raise("ValueError", "visual archive mismatch: "+entry.Name)
+		}
+	}
 	pj, ok := tarFiles["package/package.json"]
 	if !ok {
 		pyerr.Raise("KeyError", "\"filename 'package/package.json' not found\"")

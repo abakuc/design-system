@@ -4,8 +4,27 @@
     "date-range": {
       "api": 1,
       "element": "ak-date-range",
-      "styles": ["components/src/surface.css", "components/src/grid.css"],
-      "scripts": ["components/src/ui.js"]
+      "styles": [
+        "components/src/surface.css",
+        "components/src/grid.css"
+      ],
+      "scripts": [
+        "components/src/ui.js"
+      ]
+    }
+  },
+  "visuals": {
+    "schema": 1,
+    "inventory": "components/src/visuals/index.json",
+    "styles": [
+      "components/src/surface.css",
+      "components/src/media.css"
+    ],
+    "classes": {
+      "brand": "ak-brand",
+      "banner": "ak-banner",
+      "filmCard": "ak-film-card",
+      "player": "ak-film-player"
     }
   }
 }

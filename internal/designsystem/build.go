@@ -6,6 +6,7 @@ import (
 	"sort"
 	"strings"
 
+	"github.com/abakuc/design-system/internal/archive"
 	"github.com/abakuc/design-system/internal/pyjson"
 )
 
@@ -41,7 +42,7 @@ func Build(root, output string) *pyjson.Object {
 	copyFile(filepath.Join(typography, "katagami/OFL.txt"), filepath.Join(out, "licences/OFL.txt"))
 	copyFile(filepath.Join(root, "LICENSE"), filepath.Join(out, "licences/ABAKUC.txt"))
 	copyFile(filepath.Join(typography, "katagami/fonts.lock.json"), filepath.Join(out, "fonts.lock.json"))
-	for _, rel := range []string{"src/Abakuc/Grid.elm", "src/bindings.json", "src/ui.js", "src/grid.css", "src/surface.css", "LICENSE", "SHA256SUMS"} {
+	for _, rel := range []string{"src/Abakuc/Grid.elm", "src/bindings.json", "src/media.css", "src/ui.js", "src/grid.css", "src/surface.css", "LICENSE", "SHA256SUMS"} {
 		dest := filepath.Join(out, "components", rel)
 		if !exists(filepath.Dir(dest)) {
 			mkdir(filepath.Dir(dest), true)
@@ -49,6 +50,9 @@ func Build(root, output string) *pyjson.Object {
 		copyFile(filepath.Join(root, "components", rel), dest)
 	}
 
+	entries := visualEntries(root)
+	mkdir(filepath.Join(out, visualDir), true)
+	writeFile(filepath.Join(out, visualDir, "index.json"), entries[0].Data)
 	files := pyjson.NewObject()
 	for _, rel := range rglobFiles(out) {
 		files.Set(rel, Sha(readBytes(filepath.Join(out, filepath.FromSlash(rel)))))
@@ -84,12 +88,20 @@ func BuildPreview(root string) {
 	}
 	mkdir(out, false)
 	copyTree(filepath.Join(root, "dist"), filepath.Join(out, "assets"))
+	entries := visualEntries(root)
+	for _, entry := range entries {
+		writeFile(filepath.Join(out, "assets/components/src", entry.Name), entry.Data)
+	}
+	writeFile(filepath.Join(out, "visuals.zip"), archive.Zip(entries))
 	for _, ext := range []string{"html", "css", "js"} {
 		copyFile(filepath.Join(root, "specimens/typography", "index."+ext), filepath.Join(out, "index."+ext))
 	}
-	headers := "/*\n  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'self'; img-src 'self'; base-uri 'none'; frame-ancestors 'none'\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: no-referrer\n"
+	for _, name := range []string{"signal.webm", "visuals.js"} {
+		copyFile(filepath.Join(root, "specimens/media", name), filepath.Join(out, name))
+	}
+	headers := "/*\n  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'self'; img-src 'self'; media-src 'self'; base-uri 'none'; frame-ancestors 'none'\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: no-referrer\n"
 	headers += "/assets/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n"
-	for _, route := range []string{"/", "/index.html", "/index.css", "/index.js", "/catalogue.js", "/assets/components/*", "/assets/*.css", "/assets/*.json", "/assets/checksums.sha256"} {
+	for _, route := range []string{"/", "/index.html", "/index.css", "/index.js", "/catalogue.js", "/visuals.zip", "/signal.webm", "/visuals.js", "/assets/components/*", "/assets/*.css", "/assets/*.json", "/assets/checksums.sha256"} {
 		headers += route + "\n  Cache-Control: public, no-transform, max-age=0, must-revalidate\n"
 	}
 	writeFile(filepath.Join(out, "_headers"), []byte(headers))
