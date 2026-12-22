@@ -1,6 +1,6 @@
 {
   "name": "@abakuc/design-system",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Abakuc design system with typography, semantic tokens, Elm tables and browser controls",
   "license": "MIT AND OFL-1.1",
   "repository": {
@@ -34,6 +34,7 @@
     "./tokens.json": "./dist/tokens.json",
     "./fonts/*": "./dist/fonts/*",
     "./manifest.json": "./dist/manifest.json",
+    "./visuals.json": "./dist/components/src/visuals/index.json",
     "./components/*": "./dist/components/src/*"
   },
   "devDependencies": {

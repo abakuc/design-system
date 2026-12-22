@@ -5,16 +5,20 @@
 <link rel="stylesheet" href="/assets/abakuc.css">
 <link rel="stylesheet" href="/assets/components/src/grid.css">
 <link rel="stylesheet" href="/assets/components/src/surface.css">
+<link rel="stylesheet" href="/assets/components/src/media.css">
 <link rel="stylesheet" href="/index.css">
 <script src="/assets/components/src/ui.js" defer></script>
 <script src="/catalogue.js" defer></script>
 <script src="/index.js" defer></script>
+<script src="/visuals.js" defer></script>
 </head><body>
 <aside class="sidebar">
-<a class="brand" href="#"><svg aria-hidden="true" viewBox="0 0 42 24"><path d="M1 19 10 16 21 3 32 16 41 19M1 22 12 19 21 9 30 19 41 22" fill="none" stroke="currentColor" stroke-width="2"/></svg>Abakuc</a>
+<a class="brand ak-brand" href="#"><img src="/assets/components/src/visuals/mark-small.webp" width="300" height="200" alt="">Abakuc</a>
 <p class="eyebrow">Design system</p>
 <nav aria-label="Catalogue">
 <a href="#colours">Colour palettes</a>
+<a href="#visuals">Visual assets</a>
+<a href="#films">Video components</a>
 <a href="#components">Tables &amp; date ranges</a>
 <a href="#financial">Financial components</a>
 <a href="#drawers">Side drawers</a>
@@ -27,7 +31,7 @@
 <a href="https://github.com/abakuc/design-system">Source on GitHub ↗</a>
 </aside>
 <main>
-<header><span class="eyebrow">Component catalogue / 0.4.0</span><div><button id="theme">Change theme</button><button id="fallback">Toggle system fallback</button></div></header>
+<header><span class="eyebrow">Component catalogue / 0.5.0</span><div><button id="theme">Change theme</button><button id="fallback">Toggle system fallback</button></div></header>
 <h1>Abakuc design system</h1>
 <p>Try the shared controls, inspect their behaviour and see how the typefaces handle financial and technical data.</p>
 <section id="financial" aria-labelledby="financial-title">
@@ -59,6 +63,48 @@ confirm.disabled = !AbakucUI.canConfirm(reviewed, unchanged, valid)</code></pre>
 <details><summary>Table behaviour and checks</summary>
 <p>Search, status and inclusive UTC dates filter the register before pagination. Use Custom to apply two calendar dates or choose a relative interval. Escape discards unapplied dates. Use Tab to reach the scrollable region and arrow keys to scroll.</p>
 <a href="https://github.com/abakuc/design-system/blob/main/components/src/Abakuc/Grid.elm">Elm source</a> · <a href="https://github.com/abakuc/design-system/blob/main/tests/integration/components.spec.cjs">Browser checks</a></details>
+</section>
+<section id="visuals" aria-labelledby="visual-title">
+<div class="line"><h2 id="visual-title">Visual assets</h2><a href="/visuals.zip" download>Download all (ZIP)</a></div>
+<p>Browse the artwork used across Abakuc. Copy a path from the ZIP or download an original. <a href="/assets/components/src/visuals/index.json" download>Inventory &amp; checksums</a></p>
+<div class="visual-tools">
+<label>Find an asset<input type="text" id="asset-query" placeholder="Try Holodeck or shield"></label>
+<label>Collection<select id="asset-group"><option value="">All collections</option></select></label>
+</div>
+<p id="asset-count" role="status">Loading the inventory…</p>
+<div id="asset-grid"></div>
+<button type="button" id="asset-more" hidden>Show all assets</button>
+<details><summary>Using a mark or banner</summary>
+<p>Load the surface and media styles. Keep the wordmark as text. Use an empty alternative for decorative artwork next to its title.</p>
+<pre><code>&lt;a class="ak-brand" href="/"&gt;
+  &lt;img src="/visuals/mark-small.webp" alt=""&gt;Abakuc
+&lt;/a&gt;
+&lt;img class="ak-banner" src="/visuals/banner-products.webp" alt=""&gt;</code></pre>
+</details>
+</section>
+<section id="films" aria-labelledby="films-title">
+<h2 id="films-title">Video components</h2>
+<p>Film cards link to a viewing page. The player uses native controls and waits for you to start playback.</p>
+<div class="media-examples">
+<div><h3>Film card</h3>
+<a class="ak-film-card" href="https://abakuc.com/watch">
+<img src="/assets/components/src/visuals/banner-watch.webp" width="1152" height="648" loading="lazy" alt="">
+<strong>Abakuc films ↗</strong><small>Browse the film library</small></a></div>
+<div><h3>Video player</h3>
+<video class="ak-film-player" controls playsinline preload="none" aria-label="Signal animation" aria-describedby="film-description" poster="/assets/components/src/visuals/hero.webp" src="/signal.webm"></video>
+<p id="film-description">Silent example · 5 seconds. A gold pulse travels along a cyan wave.</p></div>
+</div>
+<details><summary>Use the video components</summary>
+<p>Apply <code>ak-film-player</code> to a local video or a titled iframe. The host owns provider consent, captions and transcripts.</p>
+<pre><code>&lt;a class="ak-film-card" href="/watch/example"&gt;
+  &lt;img src="/poster.webp" alt=""&gt;
+  &lt;strong&gt;Film title&lt;/strong&gt;&lt;small&gt;Film summary&lt;/small&gt;
+&lt;/a&gt;
+&lt;video class="ak-film-player" controls playsinline preload="none"
+       poster="/poster.webp" src="/film.webm"&gt;
+  &lt;track kind="captions" srclang="en" src="/captions.vtt" label="English"&gt;
+&lt;/video&gt;</code></pre>
+</details>
 </section>
 <section id="colours" aria-labelledby="colour-title">
 <h2 id="colour-title">Colour palettes</h2>

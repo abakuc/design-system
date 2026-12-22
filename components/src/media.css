@@ -1,0 +1,18 @@
+/* Use inside an ak-surface. The host supplies destinations, captions and sources. */
+.ak-brand {
+  display:inline-flex; align-items:center; gap:.6em; font:600 1.5rem/1 var(--font-interface);
+  color:var(--ink); text-decoration:none;
+}
+.ak-brand img { width:2em; height:auto }
+.ak-banner { display:block; width:100%; height:auto; border-radius:var(--radius) }
+.ak-film-card {
+  display:grid; align-content:start; overflow:hidden; border:var(--border);
+  background:var(--panel); border-radius:var(--radius); color:var(--ink); text-decoration:none;
+}
+.ak-film-card img, .ak-film-player {
+  display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:cover;
+}
+.ak-film-card strong { padding:1rem 1rem .25rem }
+.ak-film-card small { padding:0 1rem 1rem; color:var(--muted) }
+.ak-film-card:hover, .ak-film-card:focus-visible { border-color:var(--accent) }
+.ak-film-player { border:0; border-radius:var(--radius); object-fit:contain; background:var(--on-gold) }

@@ -71,3 +71,26 @@ dialog::backdrop{background:color-mix(in srgb, var(--on-gold) 60%, transparent)}
   .palettes strong { grid-column: 2 / 4; }
   .palettes code:last-child { grid-row: 2; }
 }
+
+.visual-tools, .media-examples, #asset-grid {
+  display:grid; gap:1rem;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));
+}
+.visual-tools label { display:grid; gap:.25rem; min-width:0 }
+#asset-count { overflow-wrap:anywhere; font-size:.875rem }
+#asset-grid article { padding:.75rem; background:var(--panel); border:var(--border); border-radius:var(--radius); min-width:0 }
+#asset-grid article>div:first-child {
+  background:var(--on-gold); border-radius:var(--radius); display:grid; place-items:center; height:10rem;
+}
+#asset-grid img { width:100%; height:10rem; object-fit:contain }
+#asset-grid :is([data-group=Icons],[data-group=Products]) div:first-child { background:var(--gold) }
+#asset-grid :is([data-group=Icons],[data-group=Products]) img { width:3rem; height:3rem }
+#asset-grid :is([data-group=Resources],[data-group=Brand]) img { width:75%; max-height:8rem }
+#asset-grid h3 { margin:.8rem 0 0; font-size:1rem }
+#asset-grid small { color:var(--muted); overflow-wrap:anywhere }
+#asset-grid article>div:last-of-type { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:.25rem; margin-top:.5rem; font-size:.875rem }
+#asset-grid button { padding:.35rem .6rem }
+.media-examples { grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr)) }
+.media-examples h3 { font-size:1rem }
+#film-description { font-size:.875rem }
+#asset-more { margin-top:1rem }

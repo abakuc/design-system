@@ -36,3 +36,14 @@ Use the shared surface colours for the date picker. Selected options, range endp
 ## Consumer binding
 
 The release describes each exported browser component by key, API version, element and ordered local assets. The package inventory binds this metadata and the component implementation together. The date-range API preserves fixed UTC bounds for Elm. A host that supplies a period can rehydrate a rolling selection and receive its unit code without parsing the formatted label or inferring it from clock differences. Only a committed choice emits rangechange. The component never submits a host form.
+
+## Visual assets and film components
+
+The reviewed core inventory binds each public SVG or WebP to a unique ID,
+filename, group, dimensions and digest. Publish only listed regular files.
+A missing or altered file stops the build. A separate deterministic ZIP
+contains the inventory and selected artwork so the core keeps its 3 MiB limit.
+The catalogue supports search, collection filtering, path copying, original
+downloads and an archive. The player must wait for user action. The examples
+must render in both themes without external media requests. A host supplies
+film content, provider permissions and text alternatives.

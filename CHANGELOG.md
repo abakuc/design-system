@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.0
+
+Add the visual asset inventory, brand marks, interface icons, artwork, banners, film cards and video player styles.
+
 ## 0.4.0
 
 Shared date picker with rolling period events, keyboard navigation, theme colours and a versioned browser component inventory.

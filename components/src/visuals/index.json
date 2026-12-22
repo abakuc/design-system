@@ -1,0 +1,501 @@
+{
+  "schema": 1,
+  "source": "abakuc/starbase@b38fe05f06f720bf0f104a90a5d6108c494e887f",
+  "assets": [
+    {
+      "id": "mark-small",
+      "group": "Brand",
+      "label": "Compact mark",
+      "file": "mark-small.webp",
+      "width": 300,
+      "height": 200,
+      "sha256": "7d6dc76a15ab5730ca3f388572fd66b0dcf55409bc57cea4e4c2e13694465785"
+    },
+    {
+      "id": "mark",
+      "group": "Brand",
+      "label": "Abakuc mark",
+      "file": "mark.webp",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "247a43fce12decaf55a7e290cf98c6ea085ba2a69b5704734816b39996cc8db3"
+    },
+    {
+      "id": "abakuc-quantum-mark",
+      "group": "Brand",
+      "label": "Quantum mark",
+      "file": "abakuc-quantum-mark.svg",
+      "width": 128,
+      "height": 96,
+      "sha256": "9937ec82e8a6cd86a073d5d9a2d54d09f8f08ab10d2c76dc111917515eeb9684"
+    },
+    {
+      "id": "banner-watch",
+      "group": "Banners",
+      "label": "Watch banner",
+      "file": "banner-watch.webp",
+      "width": 1152,
+      "height": 648,
+      "sha256": "bc456b4c59c4ac0cb7ae55bffeb6a477ad98c510884c3f3cd526d752574cc500"
+    },
+    {
+      "id": "banner-products",
+      "group": "Banners",
+      "label": "Products banner",
+      "file": "banner-products.webp",
+      "width": 1983,
+      "height": 793,
+      "sha256": "aa38bb5b6446443bd429d45b1d0132a7dda87ad52a031cc1a100cc8d8c23931f"
+    },
+    {
+      "id": "hero",
+      "group": "Artwork",
+      "label": "Homepage hero",
+      "file": "hero.webp",
+      "width": 1672,
+      "height": 941,
+      "sha256": "798ac1267a2ebc893b2de4f33145fac0e0f65213a7f86073c305215af069aa53"
+    },
+    {
+      "id": "holodeck-icon",
+      "group": "Products",
+      "label": "Holodeck Icon",
+      "file": "holodeck-icon.svg",
+      "width": 24,
+      "height": 24,
+      "sha256": "800e495a35a5c95caa012f1bd6b64049f1c5c17fc35fc6fd6a370c23db9b18e6"
+    },
+    {
+      "id": "holomatrix-icon",
+      "group": "Products",
+      "label": "Holomatrix Icon",
+      "file": "holomatrix-icon.svg",
+      "width": 24,
+      "height": 24,
+      "sha256": "ebed7e7ad75bab6930a2bde639c84975e0e91ba5be6f66a7a8e504e4680ed78f"
+    },
+    {
+      "id": "onboarding-begin",
+      "group": "Onboarding",
+      "label": "Onboarding Begin",
+      "file": "onboarding-begin.svg",
+      "width": 480,
+      "height": 300,
+      "sha256": "4cbf3e8862dee1c879b7f70dc75228179cdd36632ce4102290d0699a3a55f1aa"
+    },
+    {
+      "id": "onboarding-email",
+      "group": "Onboarding",
+      "label": "Onboarding Email",
+      "file": "onboarding-email.svg",
+      "width": 480,
+      "height": 300,
+      "sha256": "bffbb7d1e5b8be7672614b25f361885e34e70325cb01d064f2571e63bc58a29c"
+    },
+    {
+      "id": "onboarding-secure",
+      "group": "Onboarding",
+      "label": "Onboarding Secure",
+      "file": "onboarding-secure.svg",
+      "width": 480,
+      "height": 300,
+      "sha256": "c8be5ae5c43069a794a75410cccb136a7f909d4e6e9198a5c0794dc9fa306621"
+    },
+    {
+      "id": "quantum-background",
+      "group": "Artwork",
+      "label": "Quantum Background",
+      "file": "quantum-background.svg",
+      "width": 1440,
+      "height": 800,
+      "sha256": "4b4b1e8835b8b3a281c191fb712f487d225c695b18464fd6890baa51fab1f6ba"
+    },
+    {
+      "id": "vinculum-icon",
+      "group": "Products",
+      "label": "Vinculum Icon",
+      "file": "vinculum-icon.svg",
+      "width": 24,
+      "height": 24,
+      "sha256": "06d1b2554d256635b41303996923e754b54e4563b057c936fcd06e7ac457e940"
+    },
+    {
+      "id": "about",
+      "group": "Banners",
+      "label": "About banner",
+      "file": "about.webp",
+      "width": 2172,
+      "height": 724,
+      "sha256": "836f1ee6f9539f570cb6682bd439acde63a314570301256dbe327e7bd9a0cbe5"
+    },
+    {
+      "id": "banner-contact",
+      "group": "Banners",
+      "label": "Contact banner",
+      "file": "banner-contact.webp",
+      "width": 1983,
+      "height": 793,
+      "sha256": "4d0ffa7b64f679ee6a2f3eb0ee90c02ae37d59a61bd0315e12532da1724cdb99"
+    },
+    {
+      "id": "banner-holodeck",
+      "group": "Banners",
+      "label": "Holodeck banner",
+      "file": "banner-holodeck.webp",
+      "width": 1983,
+      "height": 793,
+      "sha256": "7017127a18e5b410d40e0ee2db1e6ddcee49052ce9935993aa95da9eca66ab27"
+    },
+    {
+      "id": "banner-holomatrix",
+      "group": "Banners",
+      "label": "Holomatrix banner",
+      "file": "banner-holomatrix.webp",
+      "width": 1983,
+      "height": 793,
+      "sha256": "b623d17eb956fc92e3fc41d0a8a4201a96e23accbd00558b5186f6468f5d861e"
+    },
+    {
+      "id": "banner-pricing",
+      "group": "Banners",
+      "label": "Pricing banner",
+      "file": "banner-pricing.webp",
+      "width": 1983,
+      "height": 793,
+      "sha256": "ec27ae5276f482ae449310dfe6ee7ad883215cd0cd06d78e5053e1f6dea7389a"
+    },
+    {
+      "id": "banner-resources",
+      "group": "Banners",
+      "label": "Resources banner",
+      "file": "banner-resources.webp",
+      "width": 1983,
+      "height": 793,
+      "sha256": "714496ed8f0c037c38a659ac884b3293b8b15e934f8bd09e3b10ff723ca09b80"
+    },
+    {
+      "id": "banner-vinculum",
+      "group": "Banners",
+      "label": "Vinculum banner",
+      "file": "banner-vinculum.webp",
+      "width": 1983,
+      "height": 793,
+      "sha256": "b6afbae2f1dbca949775b15f219986b42833cb2e1de1d46c03d9369fce9be4b7"
+    },
+    {
+      "id": "holodeck",
+      "group": "Artwork",
+      "label": "Holodeck",
+      "file": "holodeck.webp",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "d8fe94cba51a94b6d81bc75d1eaf8bfdbb35f6c1f200ebca3183e3a5bdea3c45"
+    },
+    {
+      "id": "holomatrix",
+      "group": "Artwork",
+      "label": "Holomatrix",
+      "file": "holomatrix.webp",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "eb41757a8806f0c491b3a0b85a45ac7b320781030dace7876d4e2fb34475ed05"
+    },
+    {
+      "id": "solutions",
+      "group": "Banners",
+      "label": "Solutions banner",
+      "file": "solutions.webp",
+      "width": 2161,
+      "height": 728,
+      "sha256": "bede258c990cd9618d0814a74d808dda390af54642835d41cf11ce67013768cb"
+    },
+    {
+      "id": "vinculum",
+      "group": "Artwork",
+      "label": "Vinculum",
+      "file": "vinculum.webp",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "7764b32aa0ba45a367d5439c938e6ad656f5e737545f2dc59df579bcfe2e431e"
+    },
+    {
+      "id": "icon-user",
+      "group": "Icons",
+      "label": "User",
+      "file": "icon-user.svg",
+      "width": 24,
+      "height": 24,
+      "sha256": "084aca13f4f35e1ec503accf26e584f93bc075ace54a2200e9f452727696d922"
+    },
+    {
+      "id": "icon-key",
+      "group": "Icons",
+      "label": "Key",
+      "file": "icon-key.svg",
+      "width": 24,
+      "height": 24,
+      "sha256": "0c17f7383798dcaefdb790a6ae4a0755c48df0c6cc21f207b727d1c4e720717d"
+    },
+    {
+      "id": "icon-lifebuoy",
+      "group": "Icons",
+      "label": "Lifebuoy",
+      "file": "icon-lifebuoy.svg",
+      "width": 24,
+      "height": 24,
+      "sha256": "65c387683ba07663feb4236cd1e57683430805a6e60b9d677c7cd5511ac87165"
+    },
+    {
+      "id": "icon-arrow",
+      "group": "Icons",
+      "label": "Arrow",
+      "file": "icon-arrow.svg",
+      "width": 24,
+      "height": 24,
+      "sha256": "85daf453bf01df7c3ef437bb8f379bff59c23cd1614e5517807e1609dd66dafb"
+    },
+    {
+      "id": "icon-chevron",
+      "group": "Icons",
+      "label": "Chevron",
+      "file": "icon-chevron.svg",
+      "width": 24,
+      "height": 24,
+      "sha256": "36f5f4401420a5d2b6a33e5e4a6f5639f6c26709a95a2f39fdd23275e543c058"
+    },
+    {
+      "id": "icon-search",
+      "group": "Icons",
+      "label": "Search",
+      "file": "icon-search.svg",
+      "width": 24,
+      "height": 24,
+      "sha256": "0710c2852e33cd49bc4995765fb2e046bebd9fd2771cd0ee72593a6960fc5651"
+    },
+    {
+      "id": "icon-menu",
+      "group": "Icons",
+      "label": "Menu",
+      "file": "icon-menu.svg",
+      "width": 24,
+      "height": 24,
+      "sha256": "7ed4354aba1df4f35aba8ec2855fb01c128c9615655db4cdaf892400eb93375d"
+    },
+    {
+      "id": "icon-close",
+      "group": "Icons",
+      "label": "Close",
+      "file": "icon-close.svg",
+      "width": 24,
+      "height": 24,
+      "sha256": "7efcf5bf9166b19d966002744f3f61c23420d90318028a83076da75b29a2046e"
+    },
+    {
+      "id": "icon-layers",
+      "group": "Icons",
+      "label": "Layers",
+      "file": "icon-layers.svg",
+      "width": 24,
+      "height": 24,
+      "sha256": "f9e2c14fbe85431f324ebb0b30102cef04b369f971aac66cefec192f4cb5e63e"
+    },
+    {
+      "id": "icon-shield",
+      "group": "Icons",
+      "label": "Shield",
+      "file": "icon-shield.svg",
+      "width": 24,
+      "height": 24,
+      "sha256": "62eee3d90d2f7ffb76cc7bdd287623c0738109854412ce27197b995d6998e796"
+    },
+    {
+      "id": "icon-branch",
+      "group": "Icons",
+      "label": "Branch",
+      "file": "icon-branch.svg",
+      "width": 24,
+      "height": 24,
+      "sha256": "be9b025d3a0d247824b8806614f0c9196e139cf0e805ad3739ecb0616c91d0ed"
+    },
+    {
+      "id": "icon-network",
+      "group": "Icons",
+      "label": "Network",
+      "file": "icon-network.svg",
+      "width": 24,
+      "height": 24,
+      "sha256": "db2b45147251eecb6e54fbd112c670c9d3b92e2f066ae1a067cbb25ddd32e947"
+    },
+    {
+      "id": "icon-pulse",
+      "group": "Icons",
+      "label": "Pulse",
+      "file": "icon-pulse.svg",
+      "width": 24,
+      "height": 24,
+      "sha256": "a85e32df9d6b8e9568860e919280602ba102719894a8aa0f5786c01768ced15c"
+    },
+    {
+      "id": "icon-chart",
+      "group": "Icons",
+      "label": "Chart",
+      "file": "icon-chart.svg",
+      "width": 24,
+      "height": 24,
+      "sha256": "603dddbacb4cbf4f068ac593897979c9fbd32ee3c60038258f75184fb725ecb8"
+    },
+    {
+      "id": "icon-check",
+      "group": "Icons",
+      "label": "Check",
+      "file": "icon-check.svg",
+      "width": 24,
+      "height": 24,
+      "sha256": "6b1946a69b494f3f634c1549d3bd0165d53e0fdf96dcfa61abe96514f7b8b7ef"
+    },
+    {
+      "id": "icon-deploy",
+      "group": "Icons",
+      "label": "Deploy",
+      "file": "icon-deploy.svg",
+      "width": 24,
+      "height": 24,
+      "sha256": "8db64166c7d8ee53fbd97e6e02a865d8248d16853473fb84bb820a6f56506a0b"
+    },
+    {
+      "id": "icon-infinity",
+      "group": "Icons",
+      "label": "Infinity",
+      "file": "icon-infinity.svg",
+      "width": 24,
+      "height": 24,
+      "sha256": "a1a1a19594557bcbbe073f4f30020af27810c91d375285ffbefd840ffbca7e21"
+    },
+    {
+      "id": "icon-play",
+      "group": "Icons",
+      "label": "Play",
+      "file": "icon-play.svg",
+      "width": 24,
+      "height": 24,
+      "sha256": "2db44b9f6de5fb78fdd75a460ecd824b18dd4edfd69cd50869db79a75855acf2"
+    },
+    {
+      "id": "icon-globe",
+      "group": "Icons",
+      "label": "Globe",
+      "file": "icon-globe.svg",
+      "width": 24,
+      "height": 24,
+      "sha256": "2ee644cfc32ee29133d9a2e9c3fbf6079c68144e2afc0642b03b60724f0cd1de"
+    },
+    {
+      "id": "icon-mail",
+      "group": "Icons",
+      "label": "Mail",
+      "file": "icon-mail.svg",
+      "width": 24,
+      "height": 24,
+      "sha256": "a9d8f636abcec973ee853cde52346898fe85c9b4945e85bf236fc4ee71e68984"
+    },
+    {
+      "id": "icon-book",
+      "group": "Icons",
+      "label": "Book",
+      "file": "icon-book.svg",
+      "width": 24,
+      "height": 24,
+      "sha256": "188c7165dcbee548e97b3104b90c3af7254d75feec0531b33f72a8717ef089db"
+    },
+    {
+      "id": "icon-sun",
+      "group": "Icons",
+      "label": "Sun",
+      "file": "icon-sun.svg",
+      "width": 24,
+      "height": 24,
+      "sha256": "353a064c7c2a249fc745bc59815a4795805e5fd68af308c8758b6b82f60a4dbe"
+    },
+    {
+      "id": "resource-contracts",
+      "group": "Resources",
+      "label": "Contracts",
+      "file": "resource-contracts.svg",
+      "width": 120,
+      "height": 80,
+      "sha256": "cb66977f784619e0bfbfb93249453ebdff3efd10025a361025d18f6bfc274510"
+    },
+    {
+      "id": "resource-skills",
+      "group": "Resources",
+      "label": "Skills",
+      "file": "resource-skills.svg",
+      "width": 120,
+      "height": 80,
+      "sha256": "9eafff7f720b070d007ed9dba1606ae94e5f112fc01c29e20abfee08508315e3"
+    },
+    {
+      "id": "resource-scenario",
+      "group": "Resources",
+      "label": "Scenario",
+      "file": "resource-scenario.svg",
+      "width": 120,
+      "height": 80,
+      "sha256": "b4fac5d71754f16068c05afcb1256ba35600b62b2b6d56cb5b238091963359b7"
+    },
+    {
+      "id": "resource-environments",
+      "group": "Resources",
+      "label": "Environments",
+      "file": "resource-environments.svg",
+      "width": 120,
+      "height": 80,
+      "sha256": "aeb78c647c37560f102e7529a729da3049668fb184f5705bf0781d2eb0bb0062"
+    },
+    {
+      "id": "resource-evidence",
+      "group": "Resources",
+      "label": "Evidence",
+      "file": "resource-evidence.svg",
+      "width": 120,
+      "height": 80,
+      "sha256": "6365e514da7117f05e2308bb45b2d4fa12a9b75685357b791623fb57013de5b2"
+    },
+    {
+      "id": "resource-proofs",
+      "group": "Resources",
+      "label": "Proofs",
+      "file": "resource-proofs.svg",
+      "width": 120,
+      "height": 80,
+      "sha256": "e3a788b7be7873b9a2442428c20154ec307360432a9343518ebdead98bd2caab"
+    },
+    {
+      "id": "resource-ledger",
+      "group": "Resources",
+      "label": "Ledger",
+      "file": "resource-ledger.svg",
+      "width": 120,
+      "height": 80,
+      "sha256": "c9c95d6df1d21c86a1351dae6cee2aa156600234ce8ee343762bce49115ed663"
+    },
+    {
+      "id": "resource-paper",
+      "group": "Resources",
+      "label": "Paper",
+      "file": "resource-paper.svg",
+      "width": 120,
+      "height": 80,
+      "sha256": "ed53e24339c642cb3f4e6b6e0286723c9de9d6405853cd31e7f239dea0af7328"
+    },
+    {
+      "id": "resource-notes",
+      "group": "Resources",
+      "label": "Notes",
+      "file": "resource-notes.svg",
+      "width": 120,
+      "height": 80,
+      "sha256": "992cf096db43d6c7d100eb83279401c7202225f18ac067133f301ab1dfcdf4da"
+    }
+  ]
+}
