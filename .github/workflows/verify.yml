@@ -33,6 +33,9 @@ jobs:
           cache: false
       - run: npm ci --ignore-scripts
       - run: cd components && sha256sum -c SHA256SUMS
+      - name: Verify optional Origin media
+        working-directory: media/origin/v1
+        run: sha256sum -c SHA256SUMS
       - run: make verify pack
       - run: GOWORK=off go run ./cmd/design-system check-package
       - name: Fetch the pinned public consumer without application credentials
