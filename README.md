@@ -6,6 +6,8 @@ Abakuc's shared Elm tables, date filters, native drawer controls, typography and
 
 [Visual assets and video components](icons/README.md) include an optional artwork ZIP, a searchable inventory and reusable media styles.
 
+[Origin opening and terminal cuts](media/origin/v1/README.md) are optional, individually pinned media downloads.
+
 ## Build and verify
 
 Go 1.27 (standard library only) runs the offline source checks, generation, builds,
