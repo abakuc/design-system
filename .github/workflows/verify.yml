@@ -33,6 +33,13 @@ jobs:
           cache: false
       - run: npm ci --ignore-scripts
       - run: cd components && sha256sum -c SHA256SUMS
+      - name: Check terminal Origin component
+        working-directory: terminal/origin
+        run: |
+          cargo fmt --check
+          cargo test --locked
+          cargo clippy --locked --all-targets -- -D warnings
+          cargo run --quiet --locked -- Example 2.1.0 abc123 "Example CLI" https://abakuc.com https://example.org/cli | grep -F "Example v2.1.0  /  abc123"
       - name: Verify optional Origin media
         working-directory: media/origin/v1
         run: sha256sum -c SHA256SUMS

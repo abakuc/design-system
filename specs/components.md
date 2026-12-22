@@ -47,3 +47,14 @@ The catalogue supports search, collection filtering, path copying, original
 downloads and an archive. The player must wait for user action. The examples
 must render in both themes without external media requests. A host supplies
 film content, provider permissions and text alternatives.
+
+## Terminal Origin
+
+The host supplies the project name, version, revision, description and links.
+The terminal component owns the shared ASCII sequence and mark. It must never
+interpret metadata as terminal control sequences or command arguments to a
+shell. A key skips playback and a separate key dismisses the held version
+screen. Reduced motion skips playback and sound. Redirected output contains
+plain build details and returns without waiting for input. Media is optional
+and supplied locally. Tests cover frames and identity isolation. The web
+release models do not establish terminal rendering or audibility.

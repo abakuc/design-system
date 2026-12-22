@@ -6,6 +6,8 @@ Abakuc's shared Elm tables, date filters, native drawer controls, typography and
 
 [Visual assets and video components](icons/README.md) include an optional artwork ZIP, a searchable inventory and reusable media styles.
 
+[Origin for command-line tools](terminal/origin/README.md) provides an importable Rust component and a standalone helper with caller-supplied version details.
+
 [Origin opening and terminal cuts](media/origin/v1/README.md) are optional, individually pinned media downloads.
 
 ## Build and verify
