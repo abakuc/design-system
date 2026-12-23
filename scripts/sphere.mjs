@@ -34,9 +34,15 @@ function field(w,h){
     dot(x,y,23,c,p*.6,1);dot(x,y,1,c,p*.5,17);
   }
   async function save(id,label,overlay){
-    let im=sharp(Buffer.from(raw.map(v=>round(255*(1-exp(-v))))),{raw:{width:w,height:h,channels:3}});
+    let im=sharp(Buffer.from(raw.map((v,i)=>{
+      const x=Math.floor(i/3)%w,y=Math.floor(i/(3*w));
+      // Feather the edges and reserve contrast where Verify can wrap over the orbit.
+      const clear=min(1,max(0,(x-190)/80,(680-y)/90,(y-913)/80));
+      const fade=id==="sphere"?min(.25+.75*clear,x/60,(w-1-x)/60):1;
+      return round(255*fade*(1-exp(-v)));
+    })),{raw:{width:w,height:h,channels:3}});
     if(overlay)im=im.composite([overlay]);
-    const buf=await im.webp({quality:id==="sphere"?83:69,smartSubsample:true}).toBuffer();
+    const buf=await im.webp({quality:id==="sphere"?76:64,effort:6,smartSubsample:true}).toBuffer();
     const file=id+'.webp';
     write(dir+file,buf);
     index.assets=index.assets.filter(x=>x.id!==id);
@@ -47,62 +53,96 @@ function field(w,h){
 {
   const {dot,line,star,save}=field(1440,1344);
   const cx=720,cy=600,R=500;
-  // Ground lights, elliptical contacts and reflections.
+  // Reflections break into ripples as they recede from the contact plane.
   for(const side of [-1,1]){
     const c=side<0?cold:hot;
-    dot(cx+side*248,1114,205,c,1,33);
-    dot(cx+side*248,1170,60,c,.45,87);
-    for(let j=0;j<63;j++)dot(cx+side*248+rand()*90-45,1110+rand()*175,15+rand()*85,c,rand()*.35,1);
-  }
-  for(const [rx,ry,p] of [[635,59,1],[697,90,.3],[407,31,.42]]){
-    for(let i=0;i<4200;i++){
-      const t=i*2*PI/4200,x=cx+rx*cos(t),y=1092+ry*sin(t),c=mix(.5+cos(t)*2);
-      if(y<1092&&hypot(x-cx,y-cy)<R)continue;
-      dot(x,y,2.8,c,p);if(!(i%12))dot(x,y,22,c,.14*p);
+    for(const [offset,p] of [[142,1],[630,.55]]){
+      const x=cx+side*offset;
+      dot(x,1100,116,c,p,26);
+      dot(x,1170,42,c,.32*p,88);
+      for(let i=0;i<100;i++){
+        const d=rand();
+        dot(x+rand()*70-35,1090+d*210,8+rand()*90,c,p*(1-d)*rand(),.5+rand());
+      }
     }
   }
-  // Irregular polar tessellation. Keep the centre quiet for live type.
+  for(let i=0;i<6000;i++){
+    const t=i*PI/3000,x=cx+652*cos(t),y=1090+48*sin(t),c=mix(.5+cos(t)*2);
+    if(y<1090&&hypot(x-cx,y-cy)<R)continue;
+    const p=.32+.28*cos(6*t);
+    dot(x,y,1.25,c,p);
+    if(i%10===0)dot(x,y,16,c,p*.24);
+  }
+
+  // Alternate offsets keep the triangular facets staggered across the limb.
   let prev;
-  for(const r of [285,354,409,452,481,497]){
+  for(const [k,r] of [258,344,411,461,489,501].entries()){
     const ring=[];
-    for(let i=0;i<32;i++){
-      const t=2*PI*(i+rand()*.55+(prev?.length? .36:0))/32;
-      const radius=r-(500-r)*rand()*.23;
+    for(let i=0;i<31;i++){
+      const t=2*PI*(i+rand()*.52+(k%2)*.5)/31;
+      const radius=r-(508-r)*rand()*.24;
       ring.push([cx+radius*cos(t),cy+radius*sin(t)]);
     }
-    for(let i=0;i<32;i++){
-      const [x,y]=ring[i], c=mix(.5+(x-cx)/235), p=((r-245)/270)**2*(.33+rand()*1.3);
-      line(ring[i],ring[(i+1)%32],c,p);
-      if(prev)for(let j of [i,(i+1)%32])line(ring[i],prev[j],c,p*.75);
-      star(x,y,c,p);
+    for(let i=0;i<31;i++){
+      const [x,y]=ring[i],c=mix(.5+(x-cx)/270);
+      const p=((r-240)/265)**2*(.12+rand()**2*2);
+      line(ring[i],ring[(i+1)%31],c,p);
+      if(prev)for(const j of [i,i+(k%2?1:-1)])line(ring[i],prev[(j+31)%31],c,p*.8);
+      star(x,y,c,p*1.55);
     }
     prev=ring;
   }
-  for(let i=0;i<4096;i++){
-    const t=i*PI/2048,x=cx+R*cos(t),y=cy+R*sin(t),c=mix(.5+cos(t)*1.9);
-    dot(x,y,2.8,c,1.5);dot(x,y,1.3,[1,1,1],.8);
-    if(i%8===0)dot(x,y,18,c,.38);
-    if(i%40===0)dot(x,y,67,c,.16);
-    if(i%90===0)dot(x,y,129,c,.055);
-    const a=rand()*130-100;
-    dot(x+a*cos(t),y+a*sin(t),rand()*1.6,c,rand()*.85);
+  // Thin, offset arcs converge only in bright patches. No continuous outline.
+  for(let j=0;j<72;j++){
+    const start=rand()*2*PI,span=.24+rand()*1.6,dr=rand()*38-21;
+    for(let i=0;i<520;i++){
+      const u=i/520,t=start+span*u,r=R+dr*sin(PI*u);
+      const x=cx+r*cos(t),y=cy+r*sin(t),c=mix(.5+cos(t)*2);
+      const p=(.18+.82*sin(t*2)**2)*rand();
+      dot(x,y,1.25,c,p*2);
+      if(i%8===0)dot(x,y,13,c,p*.17);
+      if(i%60===0)dot(x,y,60,c,p*.12);
+      const d=(rand()-.45)*rand()**2*180;
+      dot(x+d*cos(t),y+d*sin(t),.5+rand()*1.2,c,rand()**7*3);
+    }
+  }
+  // Project a twisted ribbon behind the globe, emerging below the live type.
+  for(let j=0;j<85;j++){
+    const phase=rand()*2*PI,offset=rand()-.5;
+    for(let i=0;i<980;i++){
+      const t=(i+rand())*2*PI/980;
+      const x=cx+(cos(t)<0?573:653)*cos(t)+offset*55*cos(t);
+      const y=673+312*sin(t)-79*cos(t)+offset*113*cos(3*t+.4)+8*sin(t*4+phase);
+      if(sin(t)<0&&hypot(x-cx,y-cy)<R)continue;
+      const c=mix(.45+(x-cx)/400),p=(.15+.85*cos(3*t+.7)**2)*max(0,min(1,(x-115)/125,(1430-x)/80));
+      const dust=(rand()-.5)*rand()**3*145;
+      dot(x+dust*.35,y+dust,1+rand()*.55,c,p*rand()**4*2.3);
+      if(j%12===0&&sin(t)>0)dot(x,y,1.65,c,p*3.1);
+      if(i%13===0)dot(x,y,10,c,p*.087);
+      if(rand()<.0006)star(x,y,c,p);
+    }
   }
   const input=await sharp(mark).resize(850).png().toBuffer();
   await save('sphere','Engineering sphere with Abakuc waveform',{input,left:295,top:179,blend:'screen'});
 }
 {
   const {dot,star,save}=field(2400,250);
-  for(let x=0;x<2400;x++){
-    const t=x/2400, y=119-42*sin(7*PI*t+.7)-35*sin(4.8*PI*t-2);
-    const c=mix(.5+2.7*sin(6*PI*t-2.9)),power=min(1,abs(t-.60)*5);
-    dot(x,y,1.4,c,1.5*power);dot(x,y,8,c,.052*power);
-    if(x%6===0)dot(x,y,34,c,.024*power);
-    for(let i=0;i<6;i++){
-      const dy=sin(x/94+i*.42)*i*3;
-      dot(x,y+dy,.85,c,.34*power);
-      dot(x,y+dy+(rand()-.5)*rand()*165,rand()*1.45,c,rand()*1.6*power);
+  // Independent filaments fan out between crossings. Leave space for the globe.
+  for(let i=0;i<54;i++){
+    const strand=rand()-.5,phase=rand()*PI*2;
+    for(let x=0;x<2400;x+=1+rand()*2){
+      const t=x/2400;
+      const y=135+39*sin(7*PI*t-.8)-62*exp(-(((t-.31)/.056)**2))-65*exp(-(((t-.90)/.054)**2))
+        +strand*74*sin(21*t-1)+5*cos(28*t+phase);
+      const c=mix(.1+1.8*sin(6*PI*t-2.85+strand*.85)-1.7*exp(-(((t-.31)/.057)**2)));
+      const dy=(rand()-.5)*rand()**3*156;
+      const p=min(1,abs(t-.60)*6)*min(1,(y+dy)/25,(250-y-dy)/25);
+      if(p<=0)continue;
+      if(i%8===0)dot(x,y,1.15,c,p*1.4);
+      dot(x,y+dy,.55+rand()*.9,c,p*rand()**5*2.1);
+      if(rand()<.09)dot(x,y,12,c,p*.018);
+      if(rand()<.0009)star(x,y+dy,c,rand()*p);
     }
-    if(rand()<.012)star(x,y,c,rand()*power);
   }
   await save('particle-stream','Blue and amber particle stream');
 }

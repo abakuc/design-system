@@ -93,3 +93,19 @@ ak-sphere {position:relative;background:transparent}
   .ak-system a,.ak-system a strong,.ak-system .hero-actions a,.ak-node svg {color:LinkText}
   .ak-system a:focus-visible,ak-sphere a:focus-visible {outline-color:Highlight}
 }
+@media screen and (forced-colors:none){
+  [data-theme=light] :is(.ak-system,ak-sphere) {
+    --ak-ink:var(--text,#132a42);
+    --ak-sky:#03658d;
+    --ak-sun:#995105;
+    color:var(--ak-ink);
+  }
+  [data-theme=light] .ak-system {background:var(--bg,#ecf2f7)}
+  [data-theme=light] .ak-node svg {background:var(--surface,#f5f9fc);color:var(--accent)}
+  [data-theme=light] .ak-globe {background:var(--bg,#ecf2f7);color:var(--ak-ink)}
+  [data-theme=light] .ak-signature {background:none}
+  [data-theme=light] :is(.ak-globe img,.ak-stage .ak-stream) {
+    filter:brightness(.82) invert(1) hue-rotate(179deg) saturate(1.55);
+    mix-blend-mode:multiply;
+  }
+}
