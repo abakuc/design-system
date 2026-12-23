@@ -2,7 +2,7 @@
 
 ## 0.8.1
 
-Soften the sphere and wave artwork with particle trails, scattered rim light and reflections.
+Soften the sphere and wave artwork with particle trails, scattered rim light and reflections. Follow the host light theme across the entire hero.
 
 ## 0.8.0
 
