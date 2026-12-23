@@ -1,0 +1,95 @@
+/* Static HTML. The host supplies native links, action styles and the artwork URLs. */
+.ak-system,ak-sphere {
+  --ak-sky:var(--brand-cyan,#19d9f5);
+  --ak-sun:var(--brand-gold,#f4b64d);
+  --ak-ink:#f8fafc;
+  color:var(--ak-ink);
+  display:block;
+  background:#030d19;
+  container-type:inline-size;
+  isolation:isolate;
+}
+.ak-system {padding-block:1.5rem 2rem}
+.ak-stage {display:grid;align-items:start;grid-template-columns:32% 68%;margin:0 5.5%;position:relative}
+.ak-stage .ak-intro {padding-top:3cqi;position:relative;z-index:1}
+.ak-intro h1 {font-size:3.02cqi;line-height:1.08;letter-spacing:-.04em;font-weight:700;margin:1.1rem 0}
+.ak-intro h1 span {color:var(--ak-sun)}
+.ak-intro .ak-kicker {font-size:max(.76rem,.91cqi);letter-spacing:.155em;font-weight:600;margin:0}
+.ak-intro .ak-summary {font-size:max(1rem,1.16cqi);line-height:1.43;max-width:37ch;margin:0 0 1.4em}
+.ak-intro .hero-actions {display:flex;flex-wrap:wrap;gap:.85rem}
+.ak-intro .hero-actions a {font-size:max(.85rem,.9cqi);margin:0;min-height:44px}
+.ak-intro .hero-actions .button-outline {border:0;background:none;color:inherit;box-shadow:none;padding-inline:.35rem}
+.ak-stage .ak-stream {max-width:none;width:112.36%;height:auto;position:absolute;bottom:-2cqi;left:-6.18%;pointer-events:none;mix-blend-mode:screen}
+ak-sphere {position:relative;background:transparent}
+.ak-globe {position:relative;background:#030d19;color:#f8fafc;isolation:isolate}
+.ak-globe img {width:100%;height:auto;display:block;mix-blend-mode:screen}
+.ak-signature {background:radial-gradient(ellipse 34% 80% at 50% 54%,#030d1999 54%,transparent);position:absolute;text-align:center;top:44%;left:0;right:0;line-height:1.16;font-size:3.6cqi;letter-spacing:.025em}
+.ak-signature strong {display:block;font-size:6.8cqi;letter-spacing:.3em;padding-left:.3em;transform:scaleX(1.21);width:68%;margin:0 auto .16em}
+.ak-compact {max-width:23rem;margin-inline:auto}
+.ak-mono {filter:grayscale(1)}
+.ak-interactive .ak-globe {width:60%;margin-left:14.5%}
+.ak-interactive .ak-signature {font-size:2.23cqi}
+.ak-interactive .ak-signature strong {font-size:4.2cqi}
+.ak-orbits {position:absolute;inset:0;width:100%;height:100%;pointer-events:none;stroke:var(--ak-sky)}
+.ak-orbits path+path {stroke:var(--ak-sun)}
+.ak-node,.ak-benefit {--accent:var(--ak-sky);display:flex;align-items:center;gap:1cqi;color:inherit;text-decoration:none;line-height:1.28;cursor:pointer;min-height:44px}
+:is(.ak-node,.ak-benefit)[data-tone=gold] {--accent:var(--ak-sun)}
+.ak-node {position:absolute;width:22%;font-size:max(.84rem,1.57cqi);left:0;top:40%;transform:translateY(-50%)}
+.ak-node[data-side=end] {left:81%;width:22%}
+.ak-node[data-row=first] {top:16%;left:8%;width:19%}
+.ak-node[data-row=first][data-side=end] {left:71%;width:25%}
+.ak-node[data-row=last] {top:64%}
+.ak-node strong,.ak-benefit strong {display:block;font-size:1.28em;margin-bottom:.18em}
+.ak-node svg,.ak-benefit svg {display:block;flex:none;width:3.3cqi;height:3.3cqi}
+.ak-node svg {box-sizing:border-box;width:5.7cqi;height:5.7cqi;padding:1cqi;border-radius:50%;background:#030d19;box-shadow:0 0 0 1.5px var(--accent),0 0 14px color-mix(in srgb,var(--accent) 42%,transparent)}
+.ak-benefits {margin:4cqi 5.5% 0;display:grid;grid-template-columns:repeat(4,1fr);gap:2.5cqi}
+.ak-benefit {align-self:start;gap:1.4cqi;font-size:max(.9rem,1.01cqi);padding-block:.75rem}
+.ak-benefit span {border-inline-start:1px solid #8292a7;padding-left:1.35cqi}
+.ak-system a:focus-visible,ak-sphere a:focus-visible {outline:3px solid var(--ak-ink);outline-offset:5px;border-radius:4px}
+:is(.ak-node,.ak-benefit):is(:hover,:focus-visible,.htmx-request) strong {color:var(--accent)}
+:is(.ak-node,.ak-benefit):is(:hover,:focus-visible,.htmx-request) svg {filter:drop-shadow(0 0 7px var(--accent))}
+.ak-interactive:has([data-tone=blue]:is(:hover,:focus-visible)) .ak-orbits path:first-child,
+.ak-interactive:has([data-tone=gold]:is(:hover,:focus-visible)) .ak-orbits path+path {stroke-width:2.5;filter:drop-shadow(0 0 5px currentColor)}
+@media(prefers-reduced-motion:no-preference){
+  :is(.ak-node,.ak-benefit) :is(svg,strong) {transition:color .18s ease-out,filter .18s ease-out}
+}
+@container (width < 1200px){
+  .ak-stage {grid-template-columns:1fr}
+  .ak-intro h1 {font-size:clamp(1.8rem,6.5cqi,3.4rem)}
+  .ak-intro .ak-summary {max-width:55ch}
+  .ak-stage .ak-stream {display:none}
+  .ak-stage ak-sphere {margin-top:1.5rem}
+  .ak-benefits {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ak-benefit svg {width:2rem;height:2rem}
+}
+@container (width < 715px){
+  .ak-interactive .ak-globe {width:min(100%,36rem);margin:auto;container-type:inline-size}
+  .ak-interactive .ak-signature {font-size:3.9cqi}
+  .ak-interactive .ak-signature strong {font-size:7cqi}
+  .ak-orbits {display:none}
+  .ak-interactive nav {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.6rem 1rem}
+  .ak-interactive .ak-node[data-row] {position:static;width:auto;transform:none;font-size:.95rem;gap:1rem}
+  .ak-node svg {width:2.65rem;height:2.65rem;padding:.55rem}
+}
+@container (width < 560px){
+  .ak-interactive nav,.ak-benefits {grid-template-columns:1fr;gap:1.1rem}
+  .ak-benefits {margin-top:2rem}
+  .ak-benefit {gap:1rem;font-size:1rem}
+  .ak-benefit span {padding-left:1rem}
+  .ak-intro .hero-actions {gap:.5rem}
+}
+@media print,(forced-colors:active){
+  .ak-orbits,.ak-stage .ak-stream {display:none}
+  .ak-stage ak-sphere {margin-top:1.5rem}
+  .ak-globe img {filter:grayscale(1);opacity:.25}
+  .ak-signature {color:CanvasText}
+}
+.ak-system .ak-intro p {color:var(--ak-ink)}
+@media(forced-colors:active){
+  .ak-system,ak-sphere,.ak-globe,.ak-node svg {background:Canvas;color:CanvasText;box-shadow:none}
+  .ak-globe img {display:none}
+  .ak-signature {position:static;margin:2rem auto}
+  .ak-system .ak-intro p,.ak-intro h1 span {color:CanvasText}
+  .ak-system a,.ak-system a strong,.ak-system .hero-actions a,.ak-node svg {color:LinkText}
+  .ak-system a:focus-visible,ak-sphere a:focus-visible {outline-color:Highlight}
+}

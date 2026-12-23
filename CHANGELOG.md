@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.8.0
+
+Export the static engineering sphere, orbital navigation styles and indexed artwork.
+
 ## 0.7.0
 
 Export optional Run and Cancel controls for local code examples.

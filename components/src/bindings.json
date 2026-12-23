@@ -31,6 +31,19 @@
           "module": "components/src/code-run.mjs"
         }
       }
+    },
+    "sphere": {
+      "api": 1,
+      "element": "ak-sphere",
+      "template": "components/src/sphere.html",
+      "styles": [
+        "components/src/sphere.css"
+      ],
+      "scripts": [],
+      "visuals": [
+        "sphere",
+        "particle-stream"
+      ]
     }
   },
   "visuals": {

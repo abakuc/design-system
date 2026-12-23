@@ -497,6 +497,66 @@
       "width": 120,
       "height": 80,
       "sha256": "992cf096db43d6c7d100eb83279401c7202225f18ac067133f301ab1dfcdf4da"
+    },
+    {
+      "id": "icon-engineer",
+      "file": "icon-engineer.svg",
+      "group": "Interface",
+      "label": "Engineer",
+      "width": 24,
+      "height": 24,
+      "source": "Abakuc homepage starter icons/engineer.svg",
+      "sha256": "e6cbf725c909dd85f387260b6e98d84234fc7202e3ac9a31cccda8ffe37b20da"
+    },
+    {
+      "id": "icon-evolve",
+      "file": "icon-evolve.svg",
+      "group": "Interface",
+      "label": "Evolve",
+      "width": 24,
+      "height": 24,
+      "source": "Abakuc homepage starter icons/evolve.svg",
+      "sha256": "a88ab1c10e365e65d4f21e9c328683e63ec5749f476c12c3f229621c43c93942"
+    },
+    {
+      "id": "icon-control",
+      "file": "icon-control.svg",
+      "group": "Interface",
+      "label": "Control",
+      "width": 24,
+      "height": 24,
+      "source": "Abakuc homepage starter icons/control.svg",
+      "sha256": "ea7f2745b0e959532c267c03a6f43e8cc33b51491db5778078ddbcb4ffbbc394"
+    },
+    {
+      "id": "icon-risk",
+      "file": "icon-risk.svg",
+      "group": "Interface",
+      "label": "Risk",
+      "width": 24,
+      "height": 24,
+      "source": "Abakuc homepage starter icons/risk.svg",
+      "sha256": "922984202b991452033af205082b70beaf32be7ac53a3a0450370972b4214e02"
+    },
+    {
+      "id": "sphere",
+      "file": "sphere.webp",
+      "label": "Engineering sphere with Abakuc waveform",
+      "group": "Brand",
+      "width": 1440,
+      "height": 1344,
+      "sha256": "70f216fdfb2eac089fd79152df05ffc25cec5563951d6443d3fee92991f90920",
+      "source": "scripts/sphere.mjs"
+    },
+    {
+      "id": "particle-stream",
+      "file": "particle-stream.webp",
+      "label": "Blue and amber particle stream",
+      "group": "Brand",
+      "width": 2400,
+      "height": 250,
+      "sha256": "9f99b7dbd9638b0f2ca429e5aec3cf437743c3d7f92a53042316a0a595be191d",
+      "source": "scripts/sphere.mjs"
     }
   ]
 }
