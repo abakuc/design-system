@@ -35,3 +35,22 @@ Use the [catalogue swatches](https://design.abakuc.com/#colours) to inspect both
 The release manifest hashes src/bindings.json and every asset it names. Consumers select a component by key and check its API version before loading its ordered styles and scripts. Resolve paths from the distribution root. A change to required attributes, event meaning or host assumptions requires a new API version.
 
 For a server form, set the period attribute alongside today and instant. Use an empty period for all dates or an absolute interval. Presets and relative choices send detail.period (for example 3h or 15m) along with the fixed snapshot bounds. Retain the code instead of the bounds for a rolling server query. Absolute and clear events send an empty code. Reflect current attributes after a change. The form owns submission, validation, search terms and scope.
+
+## Code block (API 1)
+
+Resolve `components["code-block"]` in `dist/components/src/bindings.json`. Copy its
+template, stylesheet and script from the pinned distribution. The npm subpaths are
+`@abakuc/design-system/components/code-block.{html,css,js}`. For a static server,
+link the CSS after your theme and load the script once with `defer`. Keep the CSS
+beside the script or set `data-code-css` on the script to its local URL for the
+copy button's shadow root. No grammar engine runs in the browser.
+
+At build time or during server rendering replace the one `<!--code-->` slot with
+an audited, escaped `<pre class="sourceCode"><code>…</code></pre>` fragment.
+Use a literal substitution (in JS, a replacement callback). Never interpolate
+untrusted HTML. Include the toolbar only for classified examples. The palette
+uses Pandoc token classes and the document's `data-theme="dark"` or light theme.
+The checkbox works without scripts. With scripts, changes apply to other blocks
+in the tab and persist for that session when storage is available. For plain
+copy-only content, put `<code-copy></code-copy>` and one pre inside a
+`.code-box`. Hosts own the decision of which source is eligible.

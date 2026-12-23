@@ -11,6 +11,17 @@
       "scripts": [
         "components/src/ui.js"
       ]
+    },
+    "code-block": {
+      "api": 1,
+      "element": "ak-code-block",
+      "template": "components/src/code-block.html",
+      "styles": [
+        "components/src/code-block.css"
+      ],
+      "scripts": [
+        "components/src/code-block.js"
+      ]
     }
   },
   "visuals": {
