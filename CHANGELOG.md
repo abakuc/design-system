@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.8.2
+
+Connect the capabilities with particle currents and brighten the field around the sphere.
+
 ## 0.8.1
 
 Soften the sphere and wave artwork with particle trails, scattered rim light and reflections. Follow the host light theme across the entire hero.

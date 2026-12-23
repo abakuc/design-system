@@ -36,9 +36,10 @@ function field(w,h){
   async function save(id,label,overlay){
     let im=sharp(Buffer.from(raw.map((v,i)=>{
       const x=Math.floor(i/3)%w,y=Math.floor(i/(3*w));
-      // Feather the edges and reserve contrast where Verify can wrap over the orbit.
+      // Feather the edges and reserve contrast where labels can wrap over the orbit.
       const clear=min(1,max(0,(x-190)/80,(680-y)/90,(y-913)/80));
-      const fade=id==="sphere"?min(.25+.75*clear,x/60,(w-1-x)/60):1;
+      const upperLeft=min(1,max(0,(x-230)/110,(y-325)/110));
+      const fade=id==="sphere"?min(.25+.75*upperLeft,.25+.75*clear,x/60,(w-1-x)/60):1;
       return round(255*fade*(1-exp(-v)));
     })),{raw:{width:w,height:h,channels:3}});
     if(overlay)im=im.composite([overlay]);
@@ -59,7 +60,7 @@ function field(w,h){
     for(const [offset,p] of [[142,1],[630,.55]]){
       const x=cx+side*offset;
       dot(x,1100,116,c,p,26);
-      dot(x,1170,42,c,.32*p,88);
+      dot(x,1170,42,c,.68*p,95);
       for(let i=0;i<100;i++){
         const d=rand();
         dot(x+rand()*70-35,1090+d*210,8+rand()*90,c,p*(1-d)*rand(),.5+rand());
@@ -69,9 +70,9 @@ function field(w,h){
   for(let i=0;i<6000;i++){
     const t=i*PI/3000,x=cx+652*cos(t),y=1090+48*sin(t),c=mix(.5+cos(t)*2);
     if(y<1090&&hypot(x-cx,y-cy)<R)continue;
-    const p=.32+.28*cos(6*t);
-    dot(x,y,1.25,c,p);
-    if(i%10===0)dot(x,y,16,c,p*.24);
+    const p=.65+.53*cos(6*t);
+    dot(x,y,1.85,c,p);
+    if(i%10===0)dot(x,y,20,c,p*.42);
   }
 
   // Alternate offsets keep the triangular facets staggered across the limb.
@@ -122,6 +123,40 @@ function field(w,h){
       if(rand()<.0006)star(x,y,c,p);
     }
   }
+  const waveSeed=seed;
+  // Fold a fan of particle paths around each limb. Keep the brightest
+  // caustics below the signature and carry their colour into the floor.
+  for(const side of [-1,1]){
+    const c=side<0?cold:hot;
+    for(let j=0;j<32;j++){
+      const phase=rand()*2*PI,spread=rand();
+      for(let i=0;i<630;i++){
+        const t=PI*(i+rand())/630;
+        const x=cx+side*(260+(275+spread*160)*sin(t)+10*sin(5*t+phase));
+        const y=579-(432-spread*91)*cos(t)+45*sin(3*t+phase);
+        if(hypot(x-cx,y-cy)<R-6)continue;
+        const p=(1-spread*.75)*min(1,(y-100)/200);
+        dot(x,y+rand()*6,.75+rand(),c,rand()**3*p*.97);
+        if(i%12===0)dot(x,y,20,c,p*.032);
+      }
+    }
+    dot(cx+side*187,1097,202,c,1.5,35);
+    dot(cx+side*264,1228,72,c,.48,64);
+    for(let i=0;i<370;i++){
+      const d=rand(),x=cx+side*rand()*690;
+      dot(x,1096+222*d,rand()*88+3,c,(1-d)*rand()*.43,.55+rand());
+      dot(x,1090,1,c,rand()**6*.55,10+rand()*72);
+    }
+    for(let i=0;i<1900;i++){
+      const t=PI*(rand()-.5);
+      const x=cx+side*(685+rand()*21)*cos(t),y=1092+96*sin(t);
+      if(y<1092&&hypot(x-cx,y-cy)<R)continue;
+      dot(x,y,rand()+.5,c,rand()**2);
+    }
+    star(cx+side*647,1090,[1,.68,.25],4);
+    dot(cx+side*637,1090,75,[1,.58,.14],2,8);
+  }
+  seed=waveSeed;
   const input=await sharp(mark).resize(850).png().toBuffer();
   await save('sphere','Engineering sphere with Abakuc waveform',{input,left:295,top:179,blend:'screen'});
 }
