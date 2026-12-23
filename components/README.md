@@ -54,3 +54,21 @@ The checkbox works without scripts. With scripts, changes apply to other blocks
 in the tab and persist for that session when storage is available. For plain
 copy-only content, put `<code-copy></code-copy>` and one pre inside a
 `.code-box`. Hosts own the decision of which source is eligible.
+
+### Optional local run action
+
+Import `attachRun` from `@abakuc/design-system/components/code-run.mjs` and
+include `components/code-run.css` after the base styles. The inventory lists
+these separately under `code-block.extensions.local-run`. Call
+`const dispose = attachRun(block, execute, notice)` only on approved examples.
+The notice should explain download cost before activation. The host supplies
+`execute(signal)`, a promise of local plain text, and enforces identity,
+resource and network limits. Abort must stop work. Call dispose before removing
+a block. No result establishes approval. No execution engine ships here.
+
+An optional fourth argument `swap(slot, fragment)` may implement a local
+HTMX out-of-band swap. Use the generated slot ID, move the fragment as
+nodes and swap innerHTML with zero delay. Never concatenate output into HTML.
+Without an adapter, the component replaces the slot children directly.
+Use the matching code-block.js to enable Copy output. The original pre
+stays in flow while the visible result scrolls in the same rectangle.

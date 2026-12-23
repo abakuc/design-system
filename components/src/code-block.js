@@ -22,6 +22,13 @@
  customElements.define('ak-code-block', CodeBlock);
  const icon='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V3H3v13h5"/></svg>';
  class CodeCopy extends HTMLElement {
+  static get observedAttributes(){return ['data-copy-output']}
+  attributeChangedCallback(){
+   const button=this.shadowRoot.querySelector('button');
+   button.title=this.hasAttribute('data-copy-output')?'Copy output':'Copy code';
+   button.setAttribute('aria-label',button.title);
+   this.shadowRoot.querySelector('[role=status]').textContent='';
+  }
   constructor() {
    super();
    const shadow=this.attachShadow({mode:'open'});
@@ -30,10 +37,13 @@
    shadow.prepend(link);
    const button=shadow.querySelector('button'),status=shadow.querySelector('[role=status]');
    button.addEventListener('click',async()=>{
-    const pre=this.closest('.code-box')?.querySelector('pre');if(!pre)return;
+    const box=this.closest('.code-box');
+    const pre=box?.querySelector('pre');
+    const target=this.hasAttribute('data-copy-output')?box?.querySelector('.ak-result samp'):(pre?.querySelector('code')||pre);
+    if(!target)return;
     button.disabled=true;status.textContent='';
-    try {await navigator.clipboard.writeText((pre.querySelector('code')||pre).textContent);status.textContent='Copied';}
-    catch {status.textContent='Unable to copy. Select the code and copy manually.';}
+    try {await navigator.clipboard.writeText(target.textContent);status.textContent='Copied';}
+    catch {status.textContent='Unable to copy. Select the text and copy manually.';}
     finally {button.disabled=false;}
    });
   }

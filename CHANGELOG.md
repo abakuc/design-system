@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.7.0
+
+Export optional Run and Cancel controls for local code examples.
+
 ## 0.6.0
 
 Add an importable code block with build-time syntax colours and clipboard controls.
