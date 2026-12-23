@@ -8,7 +8,7 @@ const index=JSON.parse(read(dir+'index.json'));
 const hash=b=>createHash('sha256').update(b).digest('hex');
 const mark=read(dir+'mark.webp');
 assert.equal(hash(mark),index.assets.find(a=>a.id==='mark').sha256);
-let seed=112358;
+let seed;
 const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
 const {PI,sin,cos,abs,exp,hypot,round,min,max}=Math;
 const cold=[.024,.46,1], hot=[1,.38,.017];
@@ -54,27 +54,8 @@ function field(w,h){
 {
   const {dot,line,star,save}=field(1440,1344);
   const cx=720,cy=600,R=500;
-  // Reflections break into ripples as they recede from the contact plane.
-  for(const side of [-1,1]){
-    const c=side<0?cold:hot;
-    for(const [offset,p] of [[142,1],[630,.55]]){
-      const x=cx+side*offset;
-      dot(x,1100,116,c,p,26);
-      dot(x,1170,42,c,.68*p,95);
-      for(let i=0;i<100;i++){
-        const d=rand();
-        dot(x+rand()*70-35,1090+d*210,8+rand()*90,c,p*(1-d)*rand(),.5+rand());
-      }
-    }
-  }
-  for(let i=0;i<6000;i++){
-    const t=i*PI/3000,x=cx+652*cos(t),y=1090+48*sin(t),c=mix(.5+cos(t)*2);
-    if(y<1090&&hypot(x-cx,y-cy)<R)continue;
-    const p=.65+.53*cos(6*t);
-    dot(x,y,1.85,c,p);
-    if(i%10===0)dot(x,y,20,c,p*.42);
-  }
-
+  // Keep the globe and stream independent of the number of floor samples.
+  seed=2592589174;
   // Alternate offsets keep the triangular facets staggered across the limb.
   let prev;
   for(const [k,r] of [258,344,411,461,489,501].entries()){
@@ -140,21 +121,36 @@ function field(w,h){
         if(i%12===0)dot(x,y,20,c,p*.032);
       }
     }
-    dot(cx+side*187,1097,202,c,1.5,35);
-    dot(cx+side*264,1228,72,c,.48,64);
-    for(let i=0;i<370;i++){
-      const d=rand(),x=cx+side*rand()*690;
-      dot(x,1096+222*d,rand()*88+3,c,(1-d)*rand()*.43,.55+rand());
-      dot(x,1090,1,c,rand()**6*.55,10+rand()*72);
+  }
+  // A thin ellipse disappears behind the globe. Its front lip and the
+  // dimmer outer ripple sit below the contact point, clear of the mesh.
+  seed=112358;
+  const amber=[1,.49,.095],white=[1,.9,.7];
+  for(const [rx,ry,power] of [[621,70,1],[694,113,.18]]){
+    for(let i=0;i<5200;i++){
+      const t=i*PI/2600,u=cos(t),v=sin(t);
+      const x=cx+rx*u,y=1096+ry*v;
+      if(v<0&&hypot(x-cx,y-cy)<R)continue;
+      const c=abs(u)>.49?amber:mix(.5+u*1.3);
+      const p=power*(.46+.72*abs(u)**3)*(v<0?.64:1);
+      dot(x,y,1.85,c,p);
+      dot(x,y,1.12,white,p*.84);
+      if(i%7===0)dot(x,y,10,c,p*.33);
+      if(i%28===0)dot(x,y,34,c,p*.13);
     }
-    for(let i=0;i<1900;i++){
-      const t=PI*(rand()-.5);
-      const x=cx+side*(685+rand()*21)*cos(t),y=1092+96*sin(t);
-      if(y<1092&&hypot(x-cx,y-cy)<R)continue;
-      dot(x,y,rand()+.5,c,rand()**2);
+  }
+  for(const side of [-1,1]){
+    const c=side<0?cold:hot,x=cx+side*268;
+    dot(cx+side*92,1096,158,c,1.9,22);
+    dot(cx+side*621,1096,63,amber,1.5,6);
+    dot(x,1220,52,c,.5,64);
+    dot(x,1212,74,c,1,3);
+    star(x,1212,c,2.1);
+    for(let i=0;i<360;i++){
+      const d=rand();
+      dot(x+rand()*74-37,1110+d*205,rand()*95+5,c,rand()**2*(1-d)*.65,.5+rand());
+      dot(cx+side*rand()*680,1100+d*192,rand()*178+12,c,(1-d)*rand()*.16,.68);
     }
-    star(cx+side*647,1090,[1,.68,.25],4);
-    dot(cx+side*637,1090,75,[1,.58,.14],2,8);
   }
   seed=waveSeed;
   const input=await sharp(mark).resize(850).png().toBuffer();
