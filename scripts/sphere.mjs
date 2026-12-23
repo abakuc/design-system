@@ -13,6 +13,42 @@ const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
 const {PI,sin,cos,abs,exp,hypot,round,min,max}=Math;
 const cold=[.024,.46,1], hot=[1,.38,.017];
 const mix=t=>cold.map((v,i)=>v+(hot[i]-v)*max(0,min(1,t)));
+// Project wave fronts into a shallow plane. Alternating broken highlights
+// and dark troughs widen in the foreground as the viewing angle increases.
+function water(dot,cx,horizon,halfWidth,depth){
+  const scale=halfWidth/1200;
+  for(let row=0;row<depth;row++){
+    const z=row/depth,drift=rand()-.5;
+    const swell=sin(row*.41+sin(row*.12))+sin(row*1.43);
+    for(let x=0;x<2*halfWidth;x+=2){
+      const u=(x-cx)/scale;
+      const d=z+.014*sin(u/31+row*.11)+.01*sin(u/64-row*.07);
+      const r=hypot(u,1150*d/(.75+d))+7*sin(u/97+d*10);
+      const phase=42*Math.log(1+r/240)+.24*sin(u/34+row*.03)+.08*swell;
+      const ridge=(.5+.5*cos(phase))**9;
+      const shimmer=.35+.65*rand()**2;
+      const fade=min(1,z/.18)*exp(-((u/920)**2));
+      const power=(.09+.56*ridge)*shimmer*(1-z)**1.4*fade;
+      const c=mix(.5+u/330+sin(r/82)*.32);
+      const y=horizon+row+4*sin(u/85+row*.04)+3*cos(u/47-row*.06);
+      dot(x,y,2.4,c,power,.96);
+      if(rand()<.04)dot(x,y,rand()*15+2,c,power*rand()*3,.65);
+      // Light from the rim fragments into two diverging paths.
+      const delta=abs(u)-(55+170*Math.sqrt(z)+drift*85+24*swell);
+      const light=min(1,z*32)*exp(-((delta/(70+90*z))**2))*(1-z)**2;
+      if(light>.002)dot(x,y,3,c,light*shimmer*(.6+ridge+drift),1.1);
+    }
+  }
+  for(let j=0;j<24;j++){
+    const radius=50+j*32+rand()*13,phase=rand()*PI*2;
+    for(let i=0;i<1200;i++){
+      const a=PI*i/1200,u=radius*cos(a);
+      const y=horizon+depth*(radius/850)**1.45*sin(a)+3*sin(a*12+phase)+rand()*3;
+      const p=min(1,5*sin(a))*(1-radius/870)*(.5+.5*sin(a*8+phase))*rand()**2;
+      dot(cx+scale*u,y,.6+rand(),mix(.5+u/230),p*2.2);
+    }
+  }
+}
 function field(w,h){
   const raw=new Float32Array(w*h*3);
   function dot(x,y,r,c,p,ry=r){
@@ -43,7 +79,7 @@ function field(w,h){
       return round(255*fade*(1-exp(-v)));
     })),{raw:{width:w,height:h,channels:3}});
     if(overlay)im=im.composite([overlay]);
-    const buf=await im.webp({quality:id==="sphere"?76:64,effort:6,smartSubsample:true}).toBuffer();
+    const buf=await im.webp({quality:id==="sphere"?74:54,effort:6,smartSubsample:true}).toBuffer();
     const file=id+'.webp';
     write(dir+file,buf);
     index.assets=index.assets.filter(x=>x.id!==id);
@@ -122,52 +158,26 @@ function field(w,h){
       }
     }
   }
-  // A thin ellipse disappears behind the globe. Its front lip and the
-  // dimmer outer ripple sit below the contact point, clear of the mesh.
-  seed=112358;
-  const amber=[1,.49,.095],white=[1,.9,.7];
-  for(const [rx,ry,power] of [[621,70,1],[694,113,.18]]){
-    for(let i=0;i<5200;i++){
-      const t=i*PI/2600,u=cos(t),v=sin(t);
-      const x=cx+rx*u,y=1096+ry*v;
-      if(v<0&&hypot(x-cx,y-cy)<R)continue;
-      const c=abs(u)>.49?amber:mix(.5+u*1.3);
-      const p=power*(.46+.72*abs(u)**3)*(v<0?.64:1);
-      dot(x,y,1.85,c,p);
-      dot(x,y,1.12,white,p*.84);
-      if(i%7===0)dot(x,y,10,c,p*.33);
-      if(i%28===0)dot(x,y,34,c,p*.13);
-    }
-  }
-  for(const side of [-1,1]){
-    const c=side<0?cold:hot,x=cx+side*268;
-    dot(cx+side*92,1096,158,c,1.9,22);
-    dot(cx+side*621,1096,63,amber,1.5,6);
-    dot(x,1220,52,c,.5,64);
-    dot(x,1212,74,c,1,3);
-    star(x,1212,c,2.1);
-    for(let i=0;i<360;i++){
-      const d=rand();
-      dot(x+rand()*74-37,1110+d*205,rand()*95+5,c,rand()**2*(1-d)*.65,.5+rand());
-      dot(cx+side*rand()*680,1100+d*192,rand()*178+12,c,(1-d)*rand()*.16,.68);
-    }
-  }
+  water(dot,720,1078,720,250);
   seed=waveSeed;
   const input=await sharp(mark).resize(850).png().toBuffer();
   await save('sphere','Engineering sphere with Abakuc waveform',{input,left:295,top:179,blend:'screen'});
 }
 {
   const {dot,star,save}=field(2400,250);
+  water(dot,1462,34,1200,216);
   // Independent filaments fan out between crossings. Leave space for the globe.
   for(let i=0;i<54;i++){
     const strand=rand()-.5,phase=rand()*PI*2;
     for(let x=0;x<2400;x+=1+rand()*2){
       const t=x/2400;
-      const y=135+39*sin(7*PI*t-.8)-62*exp(-(((t-.31)/.056)**2))-65*exp(-(((t-.90)/.054)**2))
+      const crest=135+39*sin(7*PI*t-.8)-62*exp(-(((t-.31)/.056)**2))-65*exp(-(((t-.90)/.054)**2))
         +strand*74*sin(21*t-1)+5*cos(28*t+phase);
+      const edge=min(1,abs(t-.609)*4);
+      const y=crest*edge+(42+strand*28+9*sin(42*t+phase))*(1-edge);
       const c=mix(.1+1.8*sin(6*PI*t-2.85+strand*.85)-1.7*exp(-(((t-.31)/.057)**2)));
       const dy=(rand()-.5)*rand()**3*156;
-      const p=min(1,abs(t-.60)*6)*min(1,(y+dy)/25,(250-y-dy)/25);
+      const p=(.11+.89*edge)*min(1,(y+dy)/25,(250-y-dy)/25);
       if(p<=0)continue;
       if(i%8===0)dot(x,y,1.15,c,p*1.4);
       dot(x,y+dy,.55+rand()*.9,c,p*rand()**5*2.1);

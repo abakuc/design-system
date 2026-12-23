@@ -2,7 +2,7 @@
 
 ## 0.8.2
 
-Connect the capabilities with particle currents and brighten the field around the sphere.
+Connect the capabilities with particle currents and seat the sphere in a continuous surface of reflected waves.
 
 ## 0.8.1
 
