@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.0
+
+Add an importable code block with build-time syntax colours and clipboard controls.
+
 ## 0.5.1
 
 Replace the Watch still with panoramic film reel artwork under the existing banner-watch ID.

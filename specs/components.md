@@ -58,3 +58,12 @@ screen. Reduced motion skips playback and sound. Redirected output contains
 plain build details and returns without waiting for input. Media is optional
 and supplied locally. Tests cover frames and identity isolation. The web
 release models do not establish terminal rendering or audibility.
+
+## Static code
+
+Place the palette and Copy controls together inside the source frame. Use a
+checked, keyboard-operable native input for classified samples. Honour an
+explicit off preference. Forced colours, increased contrast and printing use
+plain source. No script is needed to read or change colours. Copy only the
+code's text, excluding controls and status messages. Failure must leave the
+source selectable. No action executes the example or interprets token colours.
