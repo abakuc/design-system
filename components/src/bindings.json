@@ -21,7 +21,16 @@
       ],
       "scripts": [
         "components/src/code-block.js"
-      ]
+      ],
+      "extensions": {
+        "local-run": {
+          "api": 1,
+          "styles": [
+            "components/src/code-run.css"
+          ],
+          "module": "components/src/code-run.mjs"
+        }
+      }
     }
   },
   "visuals": {
