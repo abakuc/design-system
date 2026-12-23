@@ -23,7 +23,7 @@
 ak-sphere {position:relative;background:transparent}
 .ak-globe {position:relative;background:#030d19;color:#f8fafc;isolation:isolate}
 .ak-globe img {width:100%;height:auto;display:block;mix-blend-mode:screen}
-.ak-signature {position:absolute;text-align:center;top:44%;left:0;right:0;line-height:1.16;font-size:3.6cqi;letter-spacing:.025em}
+.ak-signature {background:radial-gradient(ellipse 34% 80% at 50% 54%,#030d1999 54%,transparent);position:absolute;text-align:center;top:44%;left:0;right:0;line-height:1.16;font-size:3.6cqi;letter-spacing:.025em}
 .ak-signature strong {display:block;font-size:6.8cqi;letter-spacing:.3em;padding-left:.3em;transform:scaleX(1.21);width:68%;margin:0 auto .16em}
 .ak-compact {max-width:23rem;margin-inline:auto}
 .ak-mono {filter:grayscale(1)}
