@@ -35,12 +35,14 @@ function field(w,h){
   }
   async function save(id,label,overlay){
     let im=sharp(Buffer.from(raw.map((v,i)=>{
-      const x=Math.floor(i/3)%w;
-      const fade=overlay?min(1,x/60,(w-1-x)/60):1;
-      return round(255*(1-exp(-v*fade)));
+      const x=Math.floor(i/3)%w,y=Math.floor(i/(3*w));
+      // Feather the edges and reserve contrast where Verify can wrap over the orbit.
+      const clear=min(1,max(0,(x-190)/80,(680-y)/90,(y-913)/80));
+      const fade=id==="sphere"?min(.25+.75*clear,x/60,(w-1-x)/60):1;
+      return round(255*fade*(1-exp(-v)));
     })),{raw:{width:w,height:h,channels:3}});
     if(overlay)im=im.composite([overlay]);
-    const buf=await im.webp({quality:id==="sphere"?71:57,smartSubsample:true}).toBuffer();
+    const buf=await im.webp({quality:id==="sphere"?76:64,effort:6,smartSubsample:true}).toBuffer();
     const file=id+'.webp';
     write(dir+file,buf);
     index.assets=index.assets.filter(x=>x.id!==id);
@@ -115,7 +117,7 @@ function field(w,h){
       const c=mix(.45+(x-cx)/400),p=(.15+.85*cos(3*t+.7)**2)*max(0,min(1,(x-115)/125,(1430-x)/80));
       const dust=(rand()-.5)*rand()**3*145;
       dot(x+dust*.35,y+dust,1+rand()*.55,c,p*rand()**4*2.3);
-      if(j%12===0&&sin(t)>0)dot(x,y,1.55,c,p*2.5);
+      if(j%12===0&&sin(t)>0)dot(x,y,1.65,c,p*3.1);
       if(i%13===0)dot(x,y,10,c,p*.087);
       if(rand()<.0006)star(x,y,c,p);
     }
@@ -136,7 +138,7 @@ function field(w,h){
       const dy=(rand()-.5)*rand()**3*156;
       const p=min(1,abs(t-.60)*6)*min(1,(y+dy)/25,(250-y-dy)/25);
       if(p<=0)continue;
-      if(i%8===0)dot(x,y,1.15,c,p*1.2);
+      if(i%8===0)dot(x,y,1.15,c,p*1.4);
       dot(x,y+dy,.55+rand()*.9,c,p*rand()**5*2.1);
       if(rand()<.09)dot(x,y,12,c,p*.018);
       if(rand()<.0009)star(x,y+dy,c,rand()*p);
