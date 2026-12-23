@@ -19,7 +19,7 @@
 .ak-intro .hero-actions {display:flex;flex-wrap:wrap;gap:.85rem}
 .ak-intro .hero-actions a {font-size:max(.85rem,.9cqi);margin:0;min-height:44px}
 .ak-intro .hero-actions .button-outline {border:0;background:none;color:inherit;box-shadow:none;padding-inline:.35rem}
-.ak-stage .ak-stream {max-width:none;width:112.36%;height:auto;position:absolute;bottom:-2cqi;left:-6.18%;pointer-events:none;mix-blend-mode:screen}
+.ak-stage .ak-stream {max-width:none;width:112.36%;height:14.4cqi;position:absolute;bottom:-5.8cqi;left:-6.18%;pointer-events:none;mix-blend-mode:screen}
 ak-sphere {position:relative;background:transparent}
 .ak-globe {position:relative;background:#030d19;color:#f8fafc;isolation:isolate}
 .ak-globe img {width:100%;height:auto;display:block;mix-blend-mode:screen}
