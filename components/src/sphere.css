@@ -84,3 +84,12 @@ ak-sphere {position:relative;background:transparent}
   .ak-globe img {filter:grayscale(1);opacity:.25}
   .ak-signature {color:CanvasText}
 }
+.ak-system .ak-intro p {color:var(--ak-ink)}
+@media(forced-colors:active){
+  .ak-system,ak-sphere,.ak-globe,.ak-node svg {background:Canvas;color:CanvasText;box-shadow:none}
+  .ak-globe img {display:none}
+  .ak-signature {position:static;margin:2rem auto}
+  .ak-system .ak-intro p,.ak-intro h1 span {color:CanvasText}
+  .ak-system a,.ak-system a strong,.ak-system .hero-actions a,.ak-node svg {color:LinkText}
+  .ak-system a:focus-visible,ak-sphere a:focus-visible {outline-color:Highlight}
+}

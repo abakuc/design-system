@@ -13,3 +13,9 @@ test('the engineering sphere has a native signature with or without artwork',asy
  await expect(globe).toContainText('Verified Software Engineering System');
  await expect(globe.locator('strong')).toBeVisible();
 });
+test('forced colours keep the signature and remove the empty art area',async({page})=>{
+ await page.emulateMedia({forcedColors:'active'});
+ await page.goto('/');
+ await expect(page.locator('ak-sphere img')).toBeHidden();
+ await expect(page.locator('ak-sphere .ak-signature')).toBeVisible();
+});
