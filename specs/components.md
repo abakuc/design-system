@@ -62,7 +62,8 @@ release models do not establish terminal rendering or audibility.
 ## Static source
 
 Only an explicitly selected code sample may opt in. The host owns source, escaping,
-theme and artifact admission. Preserve a single text node including leading and
+theme and artifact admission. Require an explicit light or dark palette matching
+the local code background before selecting a colour face. Preserve a single text node including leading and
 trailing whitespace. Block examples scroll by default and may wrap without edits.
 Restore ordinary code typography on opt-out or increased contrast. Never opt in
 terminal output, financial values, evidence or editable content. No font is bundled

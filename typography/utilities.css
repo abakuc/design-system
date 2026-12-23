@@ -24,13 +24,13 @@ code.type-code[data-source="sample"] {
 }
 @media screen and (forced-colors: none) and (prefers-contrast: no-preference) {
   @supports (font-palette: light) {
-    code.type-code[data-source="sample"][data-renderer="font"]:not([contenteditable]) {
+    code.type-code[data-source="sample"][data-renderer="font"]:is([data-palette="light"], [data-palette="dark"]):not([contenteditable]) {
       font-family: var(--source-face, var(--font-code)), monospace;
       font-variation-settings: "THME" 1, "DPTH" 100;
       font-kerning: none;
       font-palette: light;
     }
-    code.type-code[data-source="sample"][data-renderer="font"][data-palette="dark"] {
+    code.type-code[data-source="sample"][data-renderer="font"][data-palette="dark"]:not([contenteditable]) {
       font-palette: dark;
     }
   }

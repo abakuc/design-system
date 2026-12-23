@@ -20,11 +20,19 @@ for (const forcedColors of ['none', 'active']) {
     expect(await overflows()).toBe(true);
     await code.evaluate(el => {
       el.dataset.renderer = 'font';
+    });
+    expect(await family()).toBe(original);
+    await code.evaluate(el => { el.dataset.palette = 'unknown'; });
+    expect(await family()).toBe(original);
+    await code.evaluate(el => { el.dataset.palette = 'light'; });
+    expect((await family()).includes('MissingSample')).toBe(forcedColors === 'none');
+    await code.evaluate(el => {
       el.dataset.palette = 'dark';
       el.parentNode.dataset.wrap = '';
     });
     expect((await family()).includes('MissingSample')).toBe(forcedColors === 'none');
     expect(await overflows()).toBe(false);
+    expect(await code.evaluate(el => getComputedStyle(el).fontPalette)).toBe(forcedColors === 'none' ? 'dark' : 'normal');
     expect(await code.evaluate(el => {
       const range = document.createRange();
       range.selectNodeContents(el);

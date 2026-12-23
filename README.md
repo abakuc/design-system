@@ -100,6 +100,8 @@ needed. Keep original files available for byte-sensitive use.
 Experimental only. Once a host has admitted an immutable local font, its own
 stylesheet can set --source-face to the approved @font-face alias followed by
 var(--font-code). Use font-display swap. Explicitly set data-renderer="font"
-on that sample and data-palette="dark" on a dark surface. Remove data-renderer
+on that sample and choose data-palette="light" or data-palette="dark" for the actual
+background of that code, even when it differs from the page theme. An absent or
+unknown palette leaves the standard face in place. Remove data-renderer
 to restore the default. Do not apply to editable ancestors or other renderers.
 No Highlight asset, preload, token markup or script is included.
