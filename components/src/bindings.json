@@ -42,6 +42,7 @@
       "scripts": [],
       "visuals": [
         "sphere",
+        "mark-small",
         "particle-stream"
       ]
     }

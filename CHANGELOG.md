@@ -2,7 +2,7 @@
 
 ## 0.8.2
 
-Connect the capabilities with particle currents and seat the sphere in a continuous surface of reflected waves.
+Connect the capabilities with particle currents and use the supplied sphere and waves as one decorative layer.
 
 ## 0.8.1
 
