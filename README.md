@@ -83,3 +83,23 @@ with the shipped predicate. Browser tests check invalidation on edits.
 Release is manual, version/tag bound and requires an exact reviewed manifest digest
 plus passing verification/proof jobs. Never infer approval from a tag or a label.
 The bootstrap review basis is self-reviewed automation, not independent approval.
+
+### Read-only source
+
+Use ordinary escaped server text, including for fragment updates. For a block use
+
+```html
+<pre class="source-block" tabindex="0" role="region" aria-label="Example"><code class="type-code" data-source="sample">a &lt; b</code></pre>
+```
+
+Use the code element alone inline. Set data-wrap on pre for wrapping, or set
+--source-tabs and --source-size locally. Keep labels and copy controls outside
+code. Do not trim text. Preserve carriage returns with character references where
+needed. Keep original files available for byte-sensitive use.
+
+Experimental only. Once a host has admitted an immutable local font, its own
+stylesheet can set --source-face to the approved @font-face alias followed by
+var(--font-code). Use font-display swap. Explicitly set data-renderer="font"
+on that sample and data-palette="dark" on a dark surface. Remove data-renderer
+to restore the default. Do not apply to editable ancestors or other renderers.
+No Highlight asset, preload, token markup or script is included.

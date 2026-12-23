@@ -58,3 +58,12 @@ screen. Reduced motion skips playback and sound. Redirected output contains
 plain build details and returns without waiting for input. Media is optional
 and supplied locally. Tests cover frames and identity isolation. The web
 release models do not establish terminal rendering or audibility.
+
+## Static source
+
+Only an explicitly selected code sample may opt in. The host owns source, escaping,
+theme and artifact admission. Preserve a single text node including leading and
+trailing whitespace. Block examples scroll by default and may wrap without edits.
+Restore ordinary code typography on opt-out or increased contrast. Never opt in
+terminal output, financial values, evidence or editable content. No font is bundled
+by this feature. A missing optional face must leave readable monospace text.

@@ -5,3 +5,33 @@
 .type-telemetry { font-family: var(--font-telemetry); font-variant-numeric: tabular-nums; font-variant-ligatures: none; }
 .type-terminal { font-family: var(--font-terminal); line-height: var(--leading-terminal); font-variant-ligatures: none; letter-spacing: 0; white-space: pre; overflow: auto; }
 .type-editorial { font-family: var(--font-editorial); line-height: var(--leading-readable); }
+
+/* Put tabindex="0" and an accessible region name on scrollable examples. */
+pre.source-block {
+  max-inline-size: 100%;
+  overflow: auto;
+  white-space: pre;
+  tab-size: var(--source-tabs, 4);
+  font-size: var(--source-size, 1em);
+}
+pre.source-block[data-wrap] {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+code.type-code[data-source="sample"] {
+  white-space: inherit;
+  font-size: inherit;
+}
+@media screen and (forced-colors: none) and (prefers-contrast: no-preference) {
+  @supports (font-palette: light) {
+    code.type-code[data-source="sample"][data-renderer="font"]:not([contenteditable]) {
+      font-family: var(--source-face, var(--font-code)), monospace;
+      font-variation-settings: "THME" 1, "DPTH" 100;
+      font-kerning: none;
+      font-palette: light;
+    }
+    code.type-code[data-source="sample"][data-renderer="font"][data-palette="dark"] {
+      font-palette: dark;
+    }
+  }
+}
