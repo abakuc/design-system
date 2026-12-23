@@ -545,7 +545,7 @@
       "group": "Brand",
       "width": 1440,
       "height": 1344,
-      "sha256": "70f216fdfb2eac089fd79152df05ffc25cec5563951d6443d3fee92991f90920",
+      "sha256": "155302a0f1bcb433bc2fb0b44d218ba3e61adabce6af1894097674b7460ad829",
       "source": "scripts/sphere.mjs"
     },
     {
@@ -555,7 +555,7 @@
       "group": "Brand",
       "width": 2400,
       "height": 250,
-      "sha256": "9f99b7dbd9638b0f2ca429e5aec3cf437743c3d7f92a53042316a0a595be191d",
+      "sha256": "d3de9cfd5d73743b7199e9ec150d298e1b0e3d489b54b84ca5ed66013768aa06",
       "source": "scripts/sphere.mjs"
     }
   ]

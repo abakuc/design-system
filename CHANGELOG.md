@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.8.1
+
+Soften the sphere and wave artwork with particle trails, scattered rim light and reflections.
+
 ## 0.8.0
 
 Export the static engineering sphere, orbital navigation styles and indexed artwork.
