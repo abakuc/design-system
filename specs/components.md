@@ -81,3 +81,6 @@ View code restores the original node and selection of syntax colours. Copy
 reads the visible source or result and exposes a matching accessible name.
 A host may implement the synchronous view swap with HTMX OOB. The supplied
 fragment contains only component-created nodes and text, never parsed output.
+
+## Engineering sphere
+The [sphere contract](../icons/sphere.md) requires decorative local art, the original waveform, independent HTML title and subtitle, native focusable links and a static presentation under reduced motion. A missing image must leave the text, position in the reading order and destinations available. No visual state grants approval.
