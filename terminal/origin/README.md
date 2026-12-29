@@ -2,7 +2,7 @@
 
 Use this source component independently of the browser bundle. Pin the reviewed
 design-system commit in your build and commit the consumer lockfile. The
-component requires Rust 1.85.1 or later and Ratatui 0.29. No application
+component requires Rust 1.99.0 or later and Ratatui 0.30. No application
 repository, video decoder or network connection is needed for playback.
 
 ## Rust

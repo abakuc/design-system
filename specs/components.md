@@ -59,6 +59,32 @@ plain build details and returns without waiting for input. Media is optional
 and supplied locally. Tests cover frames and identity isolation. The web
 release models do not establish terminal rendering or audibility.
 
+## Static code
+
+Place the palette and Copy controls together inside the source frame. Use a
+checked, keyboard-operable native input for classified samples. Honour an
+explicit off preference. Forced colours, increased contrast and printing use
+plain source. No script is needed to read or change colours. Copy only the
+code's text, excluding controls and status messages. Failure must leave the
+source selectable. No action executes the example or interprets token colours.
+
+## Optional local preview
+
+The host explicitly attaches Run. A click starts one action and exposes Cancel
+on the same button. Cancel signals the action and discards late replies.
+Retry clears prior output. Text is inert, bounded and labelled unverified.
+The toolbar remains outside the copied source. Detach cancels pending work.
+
+The running, failed and completed views occupy the source rectangle. They
+do not push subsequent article text down. Long output scrolls internally.
+View code restores the original node and selection of syntax colours. Copy
+reads the visible source or result and exposes a matching accessible name.
+A host may implement the synchronous view swap with HTMX OOB. The supplied
+fragment contains only component-created nodes and text, never parsed output.
+
+## Engineering sphere
+The [sphere contract](../icons/sphere.md) requires decorative local art, the original waveform, independent HTML title and subtitle, native focusable links and a static presentation under reduced motion. A missing image must leave the text, position in the reading order and destinations available. No visual state grants approval.
+
 ## Static source
 
 Only an explicitly selected code sample may opt in. The host owns source, escaping,

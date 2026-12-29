@@ -46,3 +46,7 @@ separate output directory. It compares all 128 state/input pairs with the shippe
 JavaScript predicate and requires each of three guard removals to change 16 verdicts.
 The three flags abstract host observations. DOM invalidation is checked by Playwright.
 This evidence cannot authorise a transfer or satisfy a release review.
+
+The static sphere is a presentation export. Existing release admission and
+typography models remain unchanged. Image fidelity, anchor behaviour and
+accessible names require separate visual and browser checks.

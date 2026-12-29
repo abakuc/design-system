@@ -1,0 +1,28 @@
+ak-code-block .ak-run {
+  order:-2;min-height:44px;padding:0 .75rem;border:1px solid currentColor;
+  border-radius:6px;background:transparent;color:var(--cyan,var(--accent,currentColor));
+  font:inherit;cursor:pointer;white-space:nowrap;
+}
+ak-code-block .ak-run-hint { font-size:.8125rem;margin:0 auto 0 .35rem;line-height:1.25;min-width:0;overflow-wrap:anywhere; }
+ak-code-block .ak-run:hover { background:color-mix(in srgb,currentColor 10%,transparent); }
+ak-code-block .ak-run:focus-visible { outline:2px solid currentColor;outline-offset:1px; }
+/* The original pre stays in flow. It alone sizes row two as width and font change. */
+@media screen {
+  ak-code-block.code-box:has(> .ak-result) {
+    position:relative;display:grid;grid-template-columns:minmax(0,1fr);
+    grid-template-rows:auto auto;
+  }
+  ak-code-block .ak-result {
+    grid-area:2 / 1 / 3 / 2;position:absolute;inset:0;overflow:auto;
+    padding:16px;overflow-wrap:anywhere;font-size:.875rem;
+  }
+  ak-code-block .ak-result:focus-visible { outline:2px solid currentColor;outline-offset:-3px; }
+  ak-code-block .ak-result:empty { display:none; }
+  ak-code-block:has(> .ak-result:not(:empty)) > pre { visibility:hidden; }
+  ak-code-block:has(> .ak-result:not(:empty)) .syntax-choice,
+  ak-code-block:has(> .ak-result:not(:empty)) .ak-code-tools code-copy:not([data-copy-output]) { display:none; }
+  ak-code-block .ak-result samp {
+    display:block;white-space:pre-wrap;margin-top:.75rem;font-family:var(--font-code);line-height:1.6;
+  }
+}
+@media print { ak-code-block .ak-result { display:none; } }

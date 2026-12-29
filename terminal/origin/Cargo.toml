@@ -2,10 +2,10 @@
 name = "abakuc-origin"
 version = "0.1.0"
 edition = "2021"
-rust-version = "1.85.1"
+rust-version = "1.99.0"
 publish = false
 license = "MIT"
 
 [dependencies]
-ratatui = { version = "0.29", default-features = false, features = ["crossterm"] }
-crossterm = "0.28"
+ratatui = { version = "0.30", default-features = false, features = ["crossterm"] }
+crossterm = "0.29"

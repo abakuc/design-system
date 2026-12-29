@@ -110,7 +110,11 @@ fn circuits(t: usize) -> Vec<Point> {
                         side + i as i32,
                         y as i32,
                         c,
-                        if (i + t) % 13 == 0 { GOLD } else { BLUE },
+                        if (i + t).is_multiple_of(13) {
+                            GOLD
+                        } else {
+                            BLUE
+                        },
                     ));
                 }
             }
@@ -139,7 +143,11 @@ fn flock(t: usize) -> Vec<Point> {
         let x = blend(24, 3 + (i * 17 % 42) as i32, spread);
         let y = blend(9, 1 + (i * 7 % 13) as i32, spread)
             + ((age as f32 * 0.42 + i as f32).sin()).round() as i32;
-        let wings = if (t / 3 + i) % 2 == 0 { r"\o/" } else { ">i<" };
+        let wings = if (t / 3 + i).is_multiple_of(2) {
+            r"\o/"
+        } else {
+            ">i<"
+        };
         for (j, ch) in wings.chars().enumerate() {
             swarm.push(Point(x + j as i32 - 1, y, ch, [GOLD, CYAN, ICE][i % 3]));
         }

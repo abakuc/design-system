@@ -94,3 +94,4 @@ dialog::backdrop{background:color-mix(in srgb, var(--on-gold) 60%, transparent)}
 .media-examples h3 { font-size:1rem }
 #film-description { font-size:.875rem }
 #asset-more { margin-top:1rem }
+ak-sphere {--ak-waveform:url("/assets/components/src/visuals/mark-small.webp")}

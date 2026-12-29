@@ -11,6 +11,40 @@
       "scripts": [
         "components/src/ui.js"
       ]
+    },
+    "code-block": {
+      "api": 1,
+      "element": "ak-code-block",
+      "template": "components/src/code-block.html",
+      "styles": [
+        "components/src/code-block.css"
+      ],
+      "scripts": [
+        "components/src/code-block.js"
+      ],
+      "extensions": {
+        "local-run": {
+          "api": 1,
+          "styles": [
+            "components/src/code-run.css"
+          ],
+          "module": "components/src/code-run.mjs"
+        }
+      }
+    },
+    "sphere": {
+      "api": 1,
+      "element": "ak-sphere",
+      "template": "components/src/sphere.html",
+      "styles": [
+        "components/src/sphere.css"
+      ],
+      "scripts": [],
+      "visuals": [
+        "sphere",
+        "mark-small",
+        "particle-stream"
+      ]
     }
   },
   "visuals": {

@@ -84,6 +84,8 @@ Release is manual, version/tag bound and requires an exact reviewed manifest dig
 plus passing verification/proof jobs. Never infer approval from a tag or a label.
 The bootstrap review basis is self-reviewed automation, not independent approval.
 
+[Engineering sphere and orbital navigation](icons/sphere.md) documents the static and interactive variants, local assets, slots and accessibility contract.
+
 ### Read-only source
 
 Use ordinary escaped server text, including for fragment updates. For a block use

@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.8.2
+
+Connect the capabilities with particle currents and use the supplied sphere and waves as one decorative layer.
+
+## 0.8.1
+
+Soften the sphere and wave artwork with particle trails, scattered rim light and reflections. Follow the host light theme across the entire hero.
+
+## 0.8.0
+
+Export the static engineering sphere, orbital navigation styles and indexed artwork.
+
+## 0.7.0
+
+Export optional Run and Cancel controls for local code examples.
+
+## 0.6.0
+
+Add an importable code block with build-time syntax colours and clipboard controls.
+
 ## 0.5.1
 
 Replace the Watch still with panoramic film reel artwork under the existing banner-watch ID.
