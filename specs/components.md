@@ -84,3 +84,12 @@ fragment contains only component-created nodes and text, never parsed output.
 
 ## Engineering sphere
 The [sphere contract](../icons/sphere.md) requires decorative local art, the original waveform, independent HTML title and subtitle, native focusable links and a static presentation under reduced motion. A missing image must leave the text, position in the reading order and destinations available. No visual state grants approval.
+
+## Access screens
+
+The script-free access component presents a client, organisation choices,
+requested permissions and native actions. Keep the exact scope readable even
+when no description is available. Long identifiers wrap. Layout and focus
+must survive 320 CSS pixels, light and dark surfaces and blocked artwork.
+Applications own all request values, permission descriptions, destinations,
+form fields, consent and outcomes. The catalogue submits nothing.

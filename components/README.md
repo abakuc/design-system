@@ -72,3 +72,13 @@ nodes and swap innerHTML with zero delay. Never concatenate output into HTML.
 Without an adapter, the component replaces the slot children directly.
 Use the matching code-block.js to enable Copy output. The original pre
 stays in flow while the visible result scrolls in the same rectangle.
+
+### Access screens
+
+Load abakuc.css and the ordered styles in the access binding. Use an
+ak-surface document, an ak-access-page body and a main containing ak-access.
+Use ak-brand with the mark-small visual, an article with ak-step and
+type-heading, and an optional footer. Use ak-choices for organisation links,
+ak-permissions for label and code rows, ak-notice for duration, and ak-actions
+with ak-action and ak-switch for native decisions. The host provides escaped
+text, validates links and handles form submission. No script is needed.

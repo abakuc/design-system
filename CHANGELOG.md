@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.0
+
+Add script-free access screens, permission lists and choice controls with shared surface, typography and brand assets.
+
 ## 0.8.2
 
 Connect the capabilities with particle currents and use the supplied sphere and waves as one decorative layer.
