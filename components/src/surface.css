@@ -11,6 +11,15 @@
   --on-gold: #07131a;
   --invalid: #ffacaa;
   --edge: #628598;
+  --light-base: #f7fafb;
+  --light-panel: #ffffff;
+  --light-line: #beced6;
+  --light-ink: #132f3c;
+  --light-muted: #456370;
+  --light-accent: #005a73;
+  --light-gold: #ffca70;
+  --light-invalid: #971f26;
+  --light-edge: #546f7d;
   --space: .5rem;
   --radius: .5rem;
   --border: 1px solid var(--line);
@@ -20,15 +29,29 @@
 }
 .ak-surface[data-theme=light], [data-theme=light] .ak-surface:not([data-theme=dark]) {
   color-scheme: light;
-  --base: #f7fafb;
-  --panel: #ffffff;
-  --line: #beced6;
-  --ink: #132f3c;
-  --muted: #456370;
-  --accent: #005a73;
-  --gold: #ffca70;
-  --invalid: #971f26;
-  --edge: #546f7d;
+  --base: var(--light-base);
+  --panel: var(--light-panel);
+  --line: var(--light-line);
+  --ink: var(--light-ink);
+  --muted: var(--light-muted);
+  --accent: var(--light-accent);
+  --gold: var(--light-gold);
+  --invalid: var(--light-invalid);
+  --edge: var(--light-edge);
+}
+@media (prefers-color-scheme: light) {
+  .ak-surface[data-theme=auto] {
+    color-scheme: light;
+    --base: var(--light-base);
+    --panel: var(--light-panel);
+    --line: var(--light-line);
+    --ink: var(--light-ink);
+    --muted: var(--light-muted);
+    --accent: var(--light-accent);
+    --gold: var(--light-gold);
+    --invalid: var(--light-invalid);
+    --edge: var(--light-edge);
+  }
 }
 .ak-bar, .ak-fields { display:flex; align-items:end; flex-wrap:wrap; gap:calc(2 * var(--space)) }
 .ak-bar { justify-content:space-between; align-items:center; border-bottom:var(--border); padding-block:var(--space) }

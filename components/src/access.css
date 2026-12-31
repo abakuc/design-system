@@ -1,0 +1,37 @@
+/* Standalone access pages use the host's ak-surface and Katagami typography. */
+body.ak-access-page { margin:0 }
+ak-access {
+  display:block; box-sizing:border-box; max-inline-size:36rem; margin-inline:auto;
+  padding:clamp(2 * var(--space),5vh,8 * var(--space)) calc(2 * var(--space));
+  font:var(--text-md)/var(--leading-normal) var(--font-interface);
+  color:var(--ink); overflow-wrap:anywhere;
+}
+ak-access *, ak-access *::before, ak-access *::after { box-sizing:border-box }
+ak-access .ak-brand { margin-block-end:calc(2 * var(--space)) }
+ak-access article {
+  padding:clamp(2 * var(--space),5vw,4 * var(--space));
+  border:var(--border); border-radius:calc(2 * var(--radius)); background:var(--panel);
+}
+ak-access .ak-step { color:var(--accent); font-size:var(--text-base); font-weight:var(--weight-semibold) }
+ak-access h1 { font-size:var(--text-2xl); margin:var(--space) 0 calc(2 * var(--space)) }
+ak-access h2 { font-size:var(--text-md); margin:calc(3 * var(--space)) 0 var(--space) }
+ak-access :is(p,footer) { color:var(--muted); margin:calc(2 * var(--space)) 0 0 }
+ak-access strong { color:var(--ink) }
+ak-access :is(footer,.ak-notice) { font-size:var(--text-base) }
+ak-access .ak-notice { margin-block-start:calc(2 * var(--space)); background:var(--base) }
+ak-access code { font:var(--text-sm)/var(--leading-normal) var(--font-code); color:var(--muted) }
+ak-access ul { list-style:none; padding:0; margin:0 }
+ak-access .ak-permissions li {
+  display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap;
+  gap:0 var(--space); padding-block:var(--space); border-block-end:var(--border);
+}
+ak-access :is(.ak-choices,.ak-actions) { display:flex; gap:var(--space); margin-block-start:calc(3 * var(--space)) }
+ak-access .ak-choices { flex-direction:column }
+ak-access .ak-actions { flex-wrap:wrap }
+ak-access :is(button,a) {
+  display:block; text-align:center; text-decoration:none; font:inherit; cursor:pointer;
+  border:1px solid transparent; flex:1 1 auto; min-inline-size:0; max-inline-size:100%;
+}
+ak-access .ak-switch { background:var(--base); color:var(--ink); border-color:var(--edge) }
+ak-access .ak-action { flex-grow:2 }
+ak-access :is(button,a):hover { text-decoration:underline }

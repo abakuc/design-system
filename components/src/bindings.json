@@ -45,6 +45,19 @@
         "mark-small",
         "particle-stream"
       ]
+    },
+    "access": {
+      "api": 1,
+      "element": "ak-access",
+      "styles": [
+        "components/src/surface.css",
+        "components/src/media.css",
+        "components/src/access.css"
+      ],
+      "scripts": [],
+      "visuals": [
+        "mark-small"
+      ]
     }
   },
   "visuals": {
